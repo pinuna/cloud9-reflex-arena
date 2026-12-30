@@ -1,46 +1,74 @@
-# Demo video script — 3:00 max (target 2:45)
+# Demo video — Cloud9 Reflex Arena v1.1 (2:38, 1080p30)
 
-**Title:** Cloud9 Reflex Arena — the 60-second Cloud9 booth mini-game
-**Format:** 1920×1080, screen capture of the live site (https://pinuna.github.io/cloud9-reflex-arena/) + short title cards.
-**Audio:** original voice-over (or on-screen captions) + the game's own synthesized SFX. **No copyrighted music, no third-party footage/logos.** All on-screen art is our original artwork.
-**Rule fit:** shows the project working end-to-end on the devices it was built for (desktop + phone), within 3 minutes, public on YouTube.
+**Public YouTube URL (unlisted? no — Public):** https://youtu.be/FoC09jvZ1dA
+**Title:** Cloud9 Reflex Arena — 60-Second Booth Mini-Game Demo (v1.1) | Daily Seed + Ghost Duel
+**Channel:** 김서현 (`@파이누나`) · published 2026-12-30 · 2:38 · Category: Gaming
+**Files (in `work/cloud9-skys-the-limit/video/`):**
 
-## Pre-record checklist
-
-- [ ] Fresh browser profile / clear `localStorage` so the leaderboard starts clean (or keep 2 old entries for a nicer board — do not fake them; play them).
-- [ ] Window at 1440×900, browser zoom 100%. Second monitor window open at `?display=1` (1920×1080) for the booth-display shot.
-- [ ] Do one warm-up playthrough so the service worker is installed and fonts are cached.
-- [ ] Screen recorder at 60 fps, 1080p; mic check; record game SFX (system audio) at a modest level.
-- [ ] Have `docs/screenshots/16-pycharm-inspection-report.png` and the PyCharm inspection output folder ready to show for 5 seconds.
-
-## Shot list & narration
-
-| Time | Picture (what we see) | Voice-over / caption |
+| File | What | Spec |
 |---|---|---|
-| 0:00–0:08 | **Title card**: REFLEX ARENA logo mark, "AIM. REACT. STEAL." — then cut to full-screen attract screen (`01-attract-desktop.png` view). | "Every booth has a line. Cloud9 Reflex Arena is what people play while they wait — and what decides who comes back to beat the board." |
-| 0:08–0:22 | **Attract screen** slow pan / hover: title, three mode cards (FLICK / REACT / STEAL), player-tag field, top-scores card. Cursor types `ACE`. | "One run takes about 55 seconds and tests three skills every competitive gamer gets: flick aim, reaction speed and timing precision. No tutorial — one hint line and you're playing." |
-| 0:22–0:32 | Click **START RUN ▸**; FLICK starts. Cut in real time: first target pops, hit, streak multiplier climbs, fast multi-hit streak, a miss click (red −30), round banner "ROUND 02 / REACT". | "Round one, FLICK. Click the targets — faster hits score more and a clean streak stacks up to a ×2 multiplier. Twenty seconds on the clock." |
-| 0:32–0:50 | REACT: "HOLD…" pulsing rings → **GO!** flash → immediate click → "188 ms · +912 PTS". One deliberate false start? optional (cuts time) — show a second trial, then the transition banner to STEAL. | "Round two, REACT. Hold… and strike the instant it flashes GO. Jump the gun and that trial is worth zero. Your score is literally your reaction time — 1100 minus milliseconds." |
-| 0:50–1:12 | STEAL: core orb draining, golden window approaching, strike → "GOOD +434" / "PERFECT +582". Show the gauge getting faster and the window narrowing across reps (fast-forward between reps with a 2-second cross-cut if needed to stay honest about timing — caption "6 reps, real time"). | "Round three, STEAL. Strike the core when its gauge hits the golden window. Every rep drains faster and the window gets tighter. Perfect centre timing is worth 600." |
-| 1:12–1:25 | **Result screen** (`03-result-desktop.png`): score counts up to 13,406, tier **ELITE**, "NEW BOOTH RECORD", per-mode breakdown cards, rank "#1 ON THE BOARD · #1 TODAY". | "That's a run: 13,406 points, ELITE tier — 400 points short of the Sky's The Limit tier. The breakdown shows exactly where the run was won or lost." |
-| 1:25–1:40 | Click **▶ WATCH REPLAY**: replay modal shows the ghost cursor replaying the FLICK hits; hover the controls; click **SKIP TO END ⏭** → overlay **REPLAY VERIFIED ✓ · 13,406**. | "Every run is an instant replay. We only store a seed and a tiny input log — the deterministic engine replays the run exactly and verifies the score on the board, no video needed." |
-| 1:40–1:55 | Back on result: click **SHARE CARD** → 1080×1350 card preview (tier, score, stats, tag, URL) → click **DOWNLOAD PNG**. Flip to the downloaded card image. | "Players leave with a share card — generated on the device, no external images, ready for a story or a post." |
-| 1:55–2:15 | **Leaderboard** screen (`07-board-desktop.png`): ALL-TIME / TODAY tabs, replay button on a row. Then cut to the **second monitor — Booth Display mode**, showing Top Challengers and the big "SCORE TO BEAT: ACE 13,406". Play a short second run in another window (or show the toast triggering live) → display flashes "NEW ENTRY · …" with the new score moving up the list. | "At the booth, the board is local: it's stored on the device and works with no Wi-Fi. The second monitor runs the booth display, and new scores appear live across windows without a network." |
-| 2:15–2:30 | Split screen: **phone** (390×844) playing with touch taps (FLICK hit, REACT, STEAL), then the phone result screen. Back to desktop **SETTINGS** modal: reduced motion toggle, **EXPORT CSV** download, fullscreen, booth display. | "It runs the same on a phone with touch, respects reduced motion, and gives operators a settings panel: fullscreen, sound, export all results as CSV, reset the board behind a confirm." |
-| 2:30–2:48 | Cut to **PyCharm Community 2025.3** report screenshot (`16-pycharm-inspection-report.png`): before 979 → after cleanup 289 findings table, then the `.idea/` folder in the repo. Then a fast shot of the repo page: README, 29 unit tests, 45 e2e checks. | "Built and reviewed with PyCharm Community 2025.3 — its inspections flagged unused symbols, CSS hygiene and test-script issues before shipping, and the repo carries that evidence. Twenty-nine unit tests, forty-five end-to-end checks, zero console errors." |
-| 2:48–3:00 | **End card**: REFLEX ARENA mark, "AIM. REACT. STEAL.", URL `pinuna.github.io/cloud9-reflex-arena`, "Cloud9 × JetBrains: Sky's The Limit Hackathon 2026 — Category 3: Event Mini Game". | "Cloud9 Reflex Arena. Play it free, no Wi-Fi needed — and see if you can reach Sky's The Limit." |
+| `cloud9-reflex-arena-demo-master.mp4` | original master | 1920×1080 · 30 fps · H.264 High / AAC 192k 48 kHz stereo · 157.57 s · 19.4 MB · CRF 17 |
+| `cloud9-reflex-arena-demo-youtube.mp4` | YouTube upload copy | 1920×1080 · 30 fps · 2-pass H.264 1060 kbps / AAC 96k · 157.57 s · **23.5 MB** (≤ 24 MB) |
+| `thumbnail.png` | 1280×720 thumbnail artwork (not applied: custom thumbnails need phone verification on this channel; YouTube auto-picked the REACT “GO!” frame) | 1280×720 |
+| `raw/desktop.webm`, `raw/display.webm`, `raw/mobile.webm` (+ `.json` event marks) | live-site Playwright recordings | 25 fps VP9 source, 1920×1080 / 390×844 |
+| `record_demo.py`, `vo_lines.py`, `make_slides.py`, `build_video.py` | full reproducible build pipeline | Python 3 + Playwright + ffmpeg + PIL |
+| `audio/` | 15 TTS voice-over cues (Charon) + original instrumental BGM (`bgm.mp3`, 161.8 s) | mp3 |
+| `slides/` | title / end / PyCharm evidence / card stage / mobile stage (HTML→PNG with the game's fonts) | 1920×1080 |
+| `audio_report.json` | measured loudness, cue timeline | — |
 
-## Recording tips
+**Audio:** original English voice-over (TTS, single voice) + original instrumental BGM (generated for this video, no third-party audio).
+Final mix measured **−14.07 LUFS integrated, −1.49 dBTP true peak, LRA 5.8** (BGM bed ≈ −21.9 dB under the voice's active RMS).
+**Subtitles:** every narration line is burned in at the bottom (34 px, max 2–3 lines, box wider than text by 52 px); all 15 subtitle boxes and 6 chapter chips were checked programmatically to sit fully inside the 1920×1080 frame (0 clipped).
 
-- Record the gameplay run in one take (real time). If the run needs trimming, cut between rounds at the transition banners, not inside a round.
-- Keep the mouse cursor visible for clicks; the game's ghost cursor only appears in the replay.
-- When showing the booth display live update: open the display window first (`BOOTH DISPLAY MODE →` in the attract footer), then play a short second run in the main window. The display shows the "NEW ENTRY · TAG · SCORE" toast for ~3.6 s — time the cut accordingly.
-- For the offline point, you can optionally enable airplane mode / DevTools → Network → Offline after the first load and reload the page to show it still works (service worker).
-- Upload to YouTube as **Public** (required by the rules) with the title and description containing the live URL.
+## What the video shows (all footage is the live v1.1 site, https://pinuna.github.io/cloud9-reflex-arena/)
 
-## Description text for the YouTube page
+| Time | Picture (live recording / slide) | Voice-over (English, also on-screen subtitle) |
+|---|---|---|
+| 0:00–0:05 | **Title card** — REFLEX ARENA · AIM. REACT. STEAL. · v1.1 | “Every esports booth has a line. This is what people play while they wait.” |
+| 0:05–0:14 | **Attract screen** (daily row: `TODAY'S COURSE #2147487360 · GHOST NOVA · 8,652 TO BEAT`, top scores) — chapter chip `01 · DAILY SEED + GHOST DUEL` | “Every day deals one shared course: today's seed. Today's best run becomes your ghost — same targets, live score, live cursor.” |
+| 0:14–0:19 | **Arcade initials keypad** — tap A, C, E → OK → tag field `ACE` · chip `02 · ARCADE INITIALS · TOUCH KEYPAD` | “Pick your initials on the touch keypad — no keyboard needed.” |
+| 0:19–0:34 | **Auto-play attract demo** — after 5 s idle the AI bot plays today's course full-screen (`AUTO DEMO · AI BOT`) · chip `03 · AUTO-PLAY ATTRACT DEMO` | “Leave it idle, and an AI bot plays today's course live, so the booth never looks empty.” |
+| 0:34–1:28 | **Live daily run — real-time, real mouse input** (ACE, seed 2147487360, ghost NOVA 8,652 in the HUD lane): FLICK 20 s → REACT 5 trials → STEAL 6 reps · chip `04 · LIVE RUN · FLICK → REACT → STEAL` | “Round one: FLICK. Snap to the targets. Fast hits and clean streaks stack up to a double multiplier — and the ghost is right there on your lane.” / “Round two: REACT. Hold, then strike the instant it flashes GO. Your score is literally eleven hundred minus your reaction time.” / “Round three: STEAL. Six reps, each faster and tighter. Strike inside the golden window — perfect timing is worth six hundred.” |
+| 1:28–1:36 | **Result screen** — score **12,762 · ELITE**, `★ NEW BOOTH RECORD ★`, `VS GHOST NOVA 8,652 → GHOST BEATEN · +4,110 ★`, TODAY'S COURSE · chip `05 · RESULT · VS THE GHOST` | “Run complete. Twelve thousand seven hundred sixty-two — ELITE tier — and the ghost is beaten by over four thousand.” |
+| 1:36–1:44 | **WATCH REPLAY** → ghost cursor replays FLICK → **SKIP TO END** → `REPLAY VERIFIED ✓ · 12,762` · chip `06 · INSTANT REPLAY · VERIFIED` | “Every run is an instant replay: one seed and a tiny input log, re-run by the same engine and verified. No video needed.” |
+| 1:44–1:52 | **SHARE CARD modal** (the real card of the 12,762 run: QR, seed, TODAY'S COURSE) → cut to the card close-up stage | “Players leave with a QR skill card. Scan it, and the link carries the seed, the tag and the score — same course, same ghost.” |
+| 1:52–2:02 | **Booth Display** (second monitor, 1920×1080): TOP CHALLENGERS · SCORE TO BEAT ACE 12,762 → live `NEW ENTRY · BOLT · 14,042` toast appears from another tab with zero network | “On the second monitor, a live local leaderboard over BroadcastChannel. No Wi-Fi, no server — and new scores pop in instantly.” |
+| 2:02–2:17 | **Mobile 390×844** inside a phone frame: touch FLICK (ghost HUD `GHOST ACE` racing), STEAL with the thumb-zone STRIKE button, result **10,505 ELITE · 2,257 BEHIND THE GHOST** | “Same game on a phone: touch targets, a thumb-zone strike button, and full offline play as a PWA.” / “MOB posts ten thousand five hundred five — still chasing ACE's ghost.” |
+| 2:17–2:29 | **JetBrains tooling slides** — PyCharm Community 2025.3 inspection report (979 → 289 → 381, 0 new actionable) and the three `.idea/runConfigurations` + 39/39 unit · 76/76 e2e · 0 console errors · 52.0 s run | “Built and inspected with PyCharm Community. Run configurations launch the booth server and both test suites: thirty-nine unit tests, seventy-six end-to-end checks, zero console errors.” |
+| 2:29–2:38 | **End card** — logo, URL, source (MIT), category line | “Cloud9 Reflex Arena. Free, offline, no Wi-Fi needed. See if you can reach Sky's The Limit.” |
 
-> Cloud9 Reflex Arena is a ~60-second booth mini-game for the Cloud9 × JetBrains: Sky's The Limit Hackathon 2026 (Category 3: Event Mini Game). AIM. REACT. STEAL. — three pro-gamer micro-skills, instant deterministic replays, a local live leaderboard and booth display (no Wi-Fi needed), a share card, and offline PWA support. Built and inspected with PyCharm Community 2025.3.
-> Play free: https://pinuna.github.io/cloud9-reflex-arena/
-> Source: https://github.com/pinuna/cloud9-reflex-arena (MIT)
-> 0:00 The booth problem · 0:22 FLICK · 0:32 REACT · 0:50 STEAL · 1:12 Result · 1:25 Replay · 1:40 Share card · 1:55 Booth display · 2:15 Mobile + operator settings · 2:30 Built with PyCharm
+## YouTube description (as published)
+
+> Cloud9 Reflex Arena — AIM. REACT. STEAL. A ~60-second booth mini-game for the Cloud9 x JetBrains: Sky's The Limit Hackathon 2026 (Category 3: Event Mini Game).
+>
+> v1.1 adds:
+> - Daily Seed + Ghost Duel: every day deals one shared course; today's #1 run becomes your ghost — same targets, same deterministic engine, live score, live cursor and a live delta meter.
+> - QR take-home skill card: the 1080x1350 share card embeds a QR code of the play/verify link (?seed=...&tag=...&score=...), drawn on-device by a dependency-free QR encoder.
+> - Auto-play attract demo: after 5 seconds idle an AI bot plays today's course full-screen, so the booth never looks empty.
+> - Arcade 3-letter initials keypad: a touch-only player tag picker for kiosk tablets.
+> - Built and inspected with PyCharm Community 2025.3: .idea run configurations, headless inspection audit (979 → 289 → 381 findings, 0 new actionable), 39 unit tests + 76 end-to-end checks, 0 console errors.
+>
+> Play free (no login, works offline as a PWA): https://pinuna.github.io/cloud9-reflex-arena/
+> Source (MIT): https://github.com/pinuna/cloud9-reflex-arena
+>
+> Chapters: 0:00 Intro · 0:05 Daily Seed + Ghost Duel · 0:14 Arcade initials (touch keypad) · 0:19 Auto-play attract demo · 0:34 Live run: FLICK → REACT → STEAL (Ghost Duel) · 1:28 Result · VS the ghost · 1:36 Instant replay · REPLAY VERIFIED · 1:44 QR take-home skill card · 1:52 Booth Display · live local sync (no Wi-Fi) · 2:03 Mobile 390x844 · touch · offline · 2:17 JetBrains tooling · PyCharm Community · tests · 2:29 End card
+>
+> #Cloud9 #JetBrains #GameDev #Hackathon #WebGame #SkyTheLimit
+
+*(Note: YouTube Studio shows a “one-time verification” hint because the channel has not done phone verification; the links are still in the description, and custom thumbnails are locked behind that verification.)*
+
+## How it was produced (reproducible)
+
+```bash
+cd work/cloud9-skys-the-limit/video
+python3 record_demo.py      # Playwright records the live v1.1 site: desktop 1920×1080, display 1920×1080, mobile 390×844
+python3 vo_lines.py         # 15 English TTS voice-over cues (speech --voice Charon) + durations
+music "...instrumental synthwave..." --out audio/bgm.mp3   # original instrumental bed (161.8 s)
+python3 make_slides.py      # 1920×1080 title / end / PyCharm evidence / card / mobile stage slides (HTML→PNG)
+python3 build_video.py      # trims + slow-mo (none needed except 0.85–1.4× holds), chapter chips, subtitles,
+                            # VO placement, BGM bed, −14 LUFS loudness, master + 2-pass YouTube copy
+```
+
+- Recording calibration: each Playwright recording starts with a 0.24 s magenta flash; `build_video.py` reads the recorded `raw/*.json` wall-clock marks and aligns every cut to the flash’s exact frame.
+- The run in the video is a **real-time, real-input playthrough** of the live site by the Playwright “skilled visitor” (51 s incl. the two round banners; 12,762 ELITE, 60 mouse/keyboard inputs). Its ghost (NOVA, 8,652) was produced by the script’s real bot playing the same daily seed and stored as a normal leaderboard entry with replay inputs.
+- Quality checks run on the output: duration 157.57 s (≤ 180), 1920×1080 @ 30 fps H.264/AAC, YouTube copy 23.5 MB (≤ 24 MB), −14.07 LUFS / −1.49 dBTP audio, every subtitle/chip box inside the frame (0 clipped), brightness scan over all 158 seconds shows no black/blank frames except the intended 0.7 s fade-out, and frames across every section were reviewed at full resolution.

@@ -9,3 +9,6 @@ __pycache__/
 # Local tooling
 node_modules/
 .venv/
+
+# Demo video deliverables (large media; kept in the workspace, not in Git)
+video/

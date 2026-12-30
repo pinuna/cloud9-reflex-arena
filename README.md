@@ -20,6 +20,20 @@ Built for the **Cloud9 × JetBrains: Sky's The Limit Hackathon 2026** — **Cate
 
 **https://pinuna.github.io/cloud9-reflex-arena/** — free, no login, works on desktop and mobile, installable as a PWA, plays offline after the first load.
 
+## Demo video (2:38, English voice-over + subtitles)
+
+**YouTube (Public): https://youtu.be/FoC09jvZ1dA** — “Cloud9 Reflex Arena — 60-Second Booth Mini-Game Demo (v1.1) | Daily Seed + Ghost Duel”
+
+Recorded from the live v1.1 site with Playwright (1920×1080 desktop, 1920×1080 booth display, 390×844 touch phone), with an original English TTS voice-over, burned-in English subtitles and an original instrumental bed (−14.07 LUFS).
+
+| File (in the workspace `video/` folder — media files are not committed to Git) | Spec |
+|---|---|
+| `video/cloud9-reflex-arena-demo-youtube.mp4` | upload copy — 1920×1080 · 30 fps · 157.6 s · **23.5 MB** (≤ 24 MB) |
+| `video/cloud9-reflex-arena-demo-master.mp4` | master — 1920×1080 · 30 fps · H.264 CRF 17 · AAC 192k · 19.4 MB |
+| `video/record_demo.py` · `vo_lines.py` · `make_slides.py` · `build_video.py` | reproducible pipeline (record → TTS → slides → compose) |
+
+Full shot list, narration and production notes: [`docs/DEMO_VIDEO_SCRIPT.md`](docs/DEMO_VIDEO_SCRIPT.md).
+
 | FLICK (aim) | REACT (speed) | STEAL (timing) | Result |
 |---|---|---|---|
 | ![FLICK](docs/screenshots/02-desktop-flick-hit.png) | ![REACT](docs/screenshots/02-desktop-react.png) | ![STEAL](docs/screenshots/02-desktop-steal.png) | ![Result](docs/screenshots/03-result-desktop.png) |
@@ -180,7 +194,7 @@ The project model also commits **IDE run configurations** in [`.idea/runConfigur
 - [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md) — approach, category problem, scoring & tier calibration, booth-readiness, limitations
 - [`docs/TOOLING.md`](docs/TOOLING.md) — JetBrains Tooling Explanation
 - [`docs/JETBRAINS_EVIDENCE.md`](docs/JETBRAINS_EVIDENCE.md) — PyCharm usage evidence
-- [`docs/DEMO_VIDEO_SCRIPT.md`](docs/DEMO_VIDEO_SCRIPT.md) — 3-minute demo video script & shot list (to record)
+- [`docs/DEMO_VIDEO_SCRIPT.md`](docs/DEMO_VIDEO_SCRIPT.md) — demo video shot list, narration, YouTube URL & production pipeline (`video/`)
 - [`docs/AI_SHOWCASE.md`](docs/AI_SHOWCASE.md) — optional *Best AI-Powered Workflow Story* case study (honest account of the AI-assisted build + PyCharm review loop)
 
 ## Credits & licenses
