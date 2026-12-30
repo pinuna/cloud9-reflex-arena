@@ -39,8 +39,8 @@ PyCharm's report caught things the tests could not (they don't fail on dead code
 | Metric | Value |
 |---|---:|
 | Source code + tests + docs | ~5,700 lines across 20 files (no dependencies, no build) |
-| Unit tests | 29 / 29 pass |
-| End-to-end booth checks | 45 / 45 pass, 0 console errors |
+| Unit tests | 30 / 30 pass |
+| End-to-end booth checks | 56 / 56 pass, 0 console errors |
 | PyCharm findings: first pass → final audit | 979 → 289 (all remaining explained) |
 | Real-actionable PyCharm findings fixed | 10 inspection categories (see TOOLING.md) |
 | Playtested run length | 52.1 s desktop, 54.3 s mobile |

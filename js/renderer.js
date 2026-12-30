@@ -43,6 +43,14 @@ const CLOUDS = [
   { x: 760, y: 880, s: 1.1, speed: 0.02, alpha: 0.045 },
 ];
 
+// STEAL layout (logical 1000 x 1000 arena units). The HP gauge / STRIKE WINDOW
+// bar sits in the TOP band of the arena so it stays in clear view while the
+// thumb presses the STRIKE button in the screen's bottom thumb zone (outside
+// the canvas). The core orb sits in the centre and score floaters below it.
+const STEAL_GAUGE = { x: 90, y: 160, w: 820, h: 54 };
+const STEAL_CORE = { x: 500, y: 560, r: 128 };
+const STEAL_FLOAT_Y = 860;
+
 export class ArenaRenderer {
   constructor(canvas) {
     this.canvas = canvas;
@@ -173,15 +181,15 @@ export class ArenaRenderer {
         this._shake(7, 200, t);
         break;
       case 'steal_hit':
-        this._burst(500, 360, ev.perfect ? 30 : 18, 340, 560, ev.perfect ? ['#ffd24a', '#fff4c2', '#ffffff'] : ['#7fe0ff', '#ffffff'], 6, t);
-        this._ring(500, 360, 90, 300, 380, ev.perfect ? '#ffd24a' : '#7fe0ff', 5, t);
-        this._float(500, 760, `${ev.label} +${ev.points}`, ev.perfect ? '#ffd24a' : '#7fe0ff', ev.perfect ? 46 : 40, 760, t, -30);
+        this._burst(STEAL_CORE.x, STEAL_CORE.y, ev.perfect ? 30 : 18, 340, 560, ev.perfect ? ['#ffd24a', '#fff4c2', '#ffffff'] : ['#7fe0ff', '#ffffff'], 6, t);
+        this._ring(STEAL_CORE.x, STEAL_CORE.y, 90, 300, 380, ev.perfect ? '#ffd24a' : '#7fe0ff', 5, t);
+        this._float(STEAL_CORE.x, STEAL_FLOAT_Y, `${ev.label} +${ev.points}`, ev.perfect ? '#ffd24a' : '#7fe0ff', ev.perfect ? 46 : 40, 760, t, -30);
         if (ev.perfect) this._shake(7, 200, t);
         break;
       case 'steal_miss':
       case 'steal_expire':
-        this._ring(500, 360, 60, 260, 300, '#ff5470', 5, t);
-        this._float(500, 760, ev.label || 'MISSED', '#ff5470', 38, 700, t, -26);
+        this._ring(STEAL_CORE.x, STEAL_CORE.y, 60, 260, 300, '#ff5470', 5, t);
+        this._float(STEAL_CORE.x, STEAL_FLOAT_Y, ev.label || 'MISSED', '#ff5470', 38, 700, t, -26);
         this._shake(6, 170, t);
         break;
       case 'run_end':
@@ -481,11 +489,11 @@ export class ArenaRenderer {
     else if (s.status === 'done') hp = 0;
 
     const inWindow = Math.abs(hp - s.center) <= s.half && s.status === 'active';
-    const cx = 500, cy = 350, R = 128;
+    const cx = STEAL_CORE.x, cy = STEAL_CORE.y, R = STEAL_CORE.r;
 
     ctx.save();
 
-    // ---- core orb
+    // ---- core orb (centre of the arena, below the top gauge)
     const halo = ctx.createRadialGradient(cx, cy, R * 0.5, cx, cy, R * 2.7);
     halo.addColorStop(0, inWindow ? 'rgba(255,210,74,0.26)' : 'rgba(53,200,255,0.20)');
     halo.addColorStop(1, 'rgba(0,0,0,0)');
@@ -543,8 +551,9 @@ export class ArenaRenderer {
     ctx.fillStyle = 'rgba(255,255,255,0.8)';
     ctx.fillText('CORE HP', cx, cy + 62);
 
-    // ---- gauge bar
-    const bx = 110, bw = 780, by = 620, bh = 46;
+    // ---- gauge bar: TOP band of the arena, in the clear sight line above the
+    // bottom thumb zone (the STRIKE button lives below the canvas).
+    const bx = STEAL_GAUGE.x, bw = STEAL_GAUGE.w, by = STEAL_GAUGE.y, bh = STEAL_GAUGE.h;
     ctx.fillStyle = 'rgba(255,255,255,0.07)';
     roundRectPath(ctx, bx, by, bw, bh, 12);
     ctx.fill();

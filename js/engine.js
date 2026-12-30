@@ -291,14 +291,22 @@ export class ArenaEngine {
   _spawnTarget(t) {
     const f = this.flick;
     const span = 1000 - 2 * FLICK.pad;
+    const r = Math.round(FLICK.minR + this.rng() * (FLICK.maxR - FLICK.minR));
+    const corner = FLICK.safeZone.topRight;
+    const reach = r + FLICK.safeZone.ringMargin;
     let x = 0, y = 0;
-    for (let i = 0; i < 40; i++) {
+    for (let i = 0; i < 60; i++) {
       x = FLICK.pad + this.rng() * span;
       y = FLICK.pad + this.rng() * span;
-      if (!f.lastPos) break;
-      if (Math.hypot(x - f.lastPos.x, y - f.lastPos.y) >= FLICK.minDist) break;
+      const far = !f.lastPos || Math.hypot(x - f.lastPos.x, y - f.lastPos.y) >= FLICK.minDist;
+      const clear = !(x + reach > corner.x && y - reach < corner.y);
+      if (far && clear) break;
     }
-    const r = Math.round(FLICK.minR + this.rng() * (FLICK.maxR - FLICK.minR));
+    // Deterministic last resort (practically never reached): pull the target
+    // into the left half, which is always outside the top-right safe zone.
+    if (x + reach > corner.x && y - reach < corner.y) {
+      x = FLICK.pad + this.rng() * Math.max(1, corner.x - FLICK.pad - reach);
+    }
     f.active = {
       id: ++this._targetId,
       x: round2(x),

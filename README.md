@@ -7,7 +7,7 @@ Built for the **Cloud9 × JetBrains: Sky's The Limit Hackathon 2026** — **Cate
 
 [![Live demo](https://img.shields.io/badge/live%20demo-pinuna.github.io%2Fcloud9--reflex--arena-35c8ff)](https://pinuna.github.io/cloud9-reflex-arena/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-ffd24a)](LICENSE)
-[![Tests](https://img.shields.io/badge/tests-29%20unit%20%2B%2045%20e2e%20checks-4dffa6)](tests/e2e-report.json)
+[![Tests](https://img.shields.io/badge/tests-30%20unit%20%2B%2056%20e2e%20checks-4dffa6)](tests/e2e-report.json)
 [![PyCharm](https://img.shields.io/badge/built%20%26%20inspected%20with-PyCharm%20Community%202025.3-21d789)](docs/JETBRAINS_EVIDENCE.md)
 
 ![Cloud9 Reflex Arena — attract screen](docs/screenshots/01-attract-desktop.png)
@@ -30,9 +30,9 @@ Booth lines move fast, and a booth mini-game has to entertain a fan from the fir
 
 | # | Mode | Skill | Length | How it plays | Max per hit / rep |
 |---|---|---|---|---|---|
-| 01 | **FLICK** | Flick-shot aim | 20 s | Click the glowing targets. Faster hits score more; consecutive hits build a streak multiplier (×1.25 → ×2.0). Clicking empty space costs 30 points and resets the streak. | 120 × mult |
+| 01 | **FLICK** | Flick-shot aim | 20 s | Click the glowing targets. Faster hits score more; consecutive hits build a streak multiplier (×1.25 → ×2.0) shown in the combo lane above the arena. Clicking empty space costs 30 points and resets the streak. Targets never spawn in the top-right safe zone below the HUD buttons. | 120 × mult |
 | 02 | **REACT** | Reaction time (go / no-go) | 5 trials (~13 s) | Wait for `HOLD…`, then click or press SPACE the instant the arena flashes **GO**. Early click = false start, 0 points. Score = 1100 − reaction ms. | 1,000 |
-| 03 | **STEAL** | Timing precision | 6 reps (~16 s) | Strike the core (click or SPACE) while its HP gauge is inside the golden **STRIKE WINDOW**. Each rep drains faster and the window narrows (10% → 5% of HP). Perfect centre = 600, edge = 200. | 600 |
+| 03 | **STEAL** | Timing precision | 6 reps (~16 s) | Tap the big **STRIKE** button in the bottom thumb zone (or click the core / press SPACE) while the HP gauge at the top of the arena moves its edge into the golden **STRIKE WINDOW** — the gauge is in the top band so a thumb on the button never hides it. Each rep drains faster and the window narrows (10% → 5% of HP). Perfect centre = 600, edge = 200. | 600 |
 
 Total run time measured in the automated playtests: **51–54 seconds** (well under the 3-minute booth target). There is no tutorial: one hint line under the arena and a 1.7-second round banner explain everything.
 
@@ -69,7 +69,7 @@ The tiers were tuned with [`tests/simulate.html`](tests/simulate.html) (raw data
 1. Open the demo (or run locally, below) and press **START RUN ▸** (optionally enter an up-to-8-character player tag first).
 2. **FLICK** — click/tap the targets for 20 s.
 3. **REACT** — the instant the arena flashes **GO!**, click/tap or press **SPACE**. Don't jump the gun.
-4. **STEAL** — click/tap or press **SPACE** when the core's gauge reaches the golden **STRIKE WINDOW**.
+4. **STEAL** — tap the **STRIKE** button at the bottom (thumb zone) or press **SPACE** when the gauge's moving edge enters the golden **STRIKE WINDOW** at the top of the arena.
 5. On the result screen: watch the replay, download the share card, view the leaderboard — or walk away; the booth resets itself for the next challenger in 25 s.
 
 ## Running a booth with it
@@ -97,9 +97,9 @@ All tests are runnable with Python 3 + Playwright (Chromium) and need no build s
 
 | Suite | Command | What it covers | Result |
 |---|---|---|---|
-| Unit tests (in-browser) | open `/tests/unit.html` or run e2e | 29 tests: PRNG determinism, scoring tables, tier thresholds, FLICK/REACT/STEAL engine rules, full bot run, **replay reproduces the run byte-for-byte**, tag sanitising, leaderboard sort/ties/top-50/today filter/CSV | **29 / 29 pass** |
+| Unit tests (in-browser) | open `/tests/unit.html` or run e2e | 30 tests: PRNG determinism, scoring tables, tier thresholds, FLICK/REACT/STEAL engine rules, **FLICK top-right spawn safe zone across 300 seeds**, full bot run, **replay reproduces the run byte-for-byte**, tag sanitising, leaderboard sort/ties/top-50/today filter/CSV | **30 / 30 pass** |
 | Calibration | open `/tests/simulate.html` | 6 scripted skill profiles × 24 seeded runs → tier tuning data | see `docs/evidence/simulation-results.json` |
-| End-to-end booth test | `pip install playwright && playwright install chromium && python3 tests/e2e.py [--url https://pinuna.github.io/cloud9-reflex-arena/]` | Drives a real Chromium browser: desktop 1440×900 run with mouse + keyboard, mobile 390×844 run with touch taps, result/tag edit, replay + verification, share card PNG + download, board tabs, attract preview, settings, CSV export, booth display + live cross-tab sync, persistence after reload, no horizontal overflow, zero console errors | **45 / 45 checks, 0 page errors** on the live site (`tests/e2e-report.json`) |
+| End-to-end booth test | `pip install playwright && playwright install chromium && python3 tests/e2e.py [--url https://pinuna.github.io/cloud9-reflex-arena/]` | Drives a real Chromium browser: desktop 1440×900 run with mouse + keyboard, mobile 390×844 run with touch taps, **FLICK combo lane above the arena + zero targets in the top-right safe zone (120 seeds)**, **STEAL STRIKE button below the arena in the bottom thumb zone + gauge drawn in the top band (canvas pixel check) + reps scored through the button**, result/tag edit, replay + verification, share card PNG + download, board tabs, attract preview, settings, CSV export, booth display + live cross-tab sync, persistence after reload, no horizontal overflow, zero console errors | **56 / 56 checks, 0 page errors** on the live site (`tests/e2e-report.json`) |
 | PyCharm static inspection | `bin/pycharm.sh inspect . tools/pycharm/audit-profile.xml out` | PyCharm Community 2025.3 headless code inspection (HTML/CSS/JS/Python) → see [`docs/JETBRAINS_EVIDENCE.md`](docs/JETBRAINS_EVIDENCE.md) | 979 → 289 findings after cleanup |
 
 Run the e2e suite against the deployed site with `python3 tests/e2e.py --url https://pinuna.github.io/cloud9-reflex-arena/`; screenshots land in `docs/screenshots/` and the JSON report in `tests/e2e-report.json`.

@@ -96,7 +96,7 @@ STATE_JS = """() => {
     if (e.phase === 'flick' && e.flick.active) {
       const tg = e.flick.active;
       const p = C.logicalToClient(tg.x, tg.y);
-      out.target = { id: tg.id, x: p.x, y: p.y, spawnT: tg.spawnT };
+      out.target = { id: tg.id, x: p.x, y: p.y, lx: tg.x, ly: tg.y, r: tg.r, spawnT: tg.spawnT };
     }
     if (e.phase === 'react') {
       out.react = { status: e.react.status, trial: e.react.trial, goT: e.react.goT,
@@ -111,7 +111,63 @@ STATE_JS = """() => {
   const cv = document.getElementById('arena-canvas');
   const r = cv.getBoundingClientRect();
   out.arenaCenter = [r.left + r.width / 2, r.top + r.height / 2];
+  out.arenaRect = { x: r.x, y: r.y, w: r.width, h: r.height, bottom: r.bottom, right: r.right };
+  const combo = document.getElementById('combo-chip');
+  out.combo = (combo && !combo.hidden) ? (() => { const b = combo.getBoundingClientRect(); return { x: b.x, y: b.y, w: b.width, h: b.height, bottom: b.bottom, right: b.right }; })() : null;
+  const btn = document.getElementById('btn-strike');
+  out.strike = (btn && !btn.hidden) ? (() => { const b = btn.getBoundingClientRect(); return { x: b.x, y: b.y, w: b.width, h: b.height, bottom: b.bottom, right: b.right }; })() : null;
+  out.phaseAttr = document.getElementById('screen-game').dataset.phase;
+  out.vw = window.innerWidth; out.vh = window.innerHeight;
   return out;
+}"""
+
+
+# Gold pixels of the STEAL gauge band (STRIKE WINDOW fill / label) sampled
+# from the live canvas: tells us where in the arena the gauge is drawn.
+GAUGE_JS = """() => {
+  const c = document.getElementById('arena-canvas');
+  const ctx = c.getContext('2d');
+  const W = c.width, H = c.height;
+  const img = ctx.getImageData(0, 0, W, H).data;
+  let topBand = 0, midBand = 0, bottomBand = 0;
+  for (let y = 0; y < H; y += 2) {
+    for (let x = 0; x < W; x += 2) {
+      const i = (y * W + x) * 4;
+      const R = img[i], G = img[i + 1], B = img[i + 2], A = img[i + 3];
+      if (A > 150 && R > 90 && G > 70 && B < 130 && (R - B) > 45 && (G - B) > 20) {
+        const f = y / H;
+        if (f < 0.30) topBand++;
+        else if (f < 0.55) midBand++;
+        else bottomBand++;
+      }
+    }
+  }
+  return { topBand, midBand, bottomBand, W, H };
+}"""
+
+SAFE_ZONE_JS = """async () => {
+  const { ArenaEngine } = await import('./js/engine.js');
+  const { FLICK } = await import('./js/config.js');
+  const c = FLICK.safeZone.topRight, m = FLICK.safeZone.ringMargin;
+  let total = 0, bad = 0, minDistBad = 0;
+  for (let seed = 1; seed <= 120; seed++) {
+    const e = new ArenaEngine(seed);
+    let t = 0, prev = null;
+    while (e.phase === 'flick' && t <= 20000) {
+      for (const ev of e.step(t)) {
+        if (ev.type === 'target_spawn') {
+          total++;
+          if (ev.x + ev.r + m > c.x && ev.y - ev.r - m < c.y) bad++;
+          if (prev && Math.hypot(ev.x - prev.x, ev.y - prev.y) < FLICK.minDist - 0.01) minDistBad++;
+          prev = ev;
+        }
+      }
+      const tg = e.flick.active;
+      if (tg && t >= tg.spawnT + 120) e.input(t, { kind: 'pointer', x: tg.x, y: tg.y });
+      t += 10;
+    }
+  }
+  return { total, bad, minDistBad, zone: c, margin: m, pad: FLICK.pad };
 }"""
 
 
@@ -124,13 +180,29 @@ def no_horizontal_overflow(page):
 
 
 def play_full_run(page, *, mobile=False, flick_delay=260, react_delay=170, shot_prefix="", max_seconds=110):
-    """Play a whole run with real input events, like a skilled booth visitor."""
+    """Play a whole run with real input events, like a skilled booth visitor.
+
+    While playing it also records the two booth-feedback UX fixes:
+      * FLICK: the streak combo chip lives in its own lane ABOVE the arena and
+        no spawned target ever enters the top-right safe zone.
+      * STEAL: the STRIKE button sits in the bottom thumb zone BELOW the arena,
+        the HP gauge is drawn in the top band of the canvas, and the button
+        press itself is the input that scores the rep.
+    """
     t_start = time.time()
     clicked_targets = set()
     react_done = set()
     steal_done = set()
-    stats = {"flick": 0, "react": 0, "steal": 0, "misses": 0}
+    seen_targets = set()
     shots_taken = set()
+    stats = {
+        "flick": 0, "react": 0, "steal": 0, "misses": 0,
+        "combo_seen": False, "combo_over_arena": None, "combo_gap_px": None,
+        "safe_zone_violations": [], "safe_zone_targets": 0,
+        "strike_seen": False, "strike_below_arena": None, "strike_thumb_zone": None,
+        "strike_box": None, "arena_bottom": None, "steal_gauge_top": None,
+    }
+    safe_zone = page.evaluate("async () => { const m = await import('./js/config.js'); return m.FLICK.safeZone; }")
 
     st = None
     while time.time() - t_start < max_seconds:
@@ -144,6 +216,22 @@ def play_full_run(page, *, mobile=False, flick_delay=260, react_delay=170, shot_
         phase = st.get("phase")
         if phase == "flick" and st.get("target"):
             tg = st["target"]
+            # ---- UX fix 1: no target in the top-right safe zone, combo in its own lane
+            if tg["id"] not in seen_targets:
+                seen_targets.add(tg["id"])
+                stats["safe_zone_targets"] += 1
+                c, m = safe_zone["topRight"], safe_zone["ringMargin"]
+                if tg["lx"] + tg["r"] + m > c["x"] and tg["ly"] - tg["r"] - m < c["y"]:
+                    stats["safe_zone_violations"].append(
+                        {"id": tg["id"], "x": tg["lx"], "y": tg["ly"], "r": tg["r"]})
+            if st.get("combo") and stats["combo_over_arena"] is None:
+                cb, ar = st["combo"], st["arenaRect"]
+                stats["combo_seen"] = True
+                stats["combo_over_arena"] = cb["bottom"] > ar["y"] + 0.5
+                stats["combo_gap_px"] = round(ar["y"] - cb["bottom"], 1)
+                if shot_prefix:
+                    shot(page, f"{shot_prefix}-flick-streak.png")
+                    shots_taken.add("flick-streak")
             if shot_prefix and "flick-live" not in shots_taken and st["t"] >= tg["spawnT"] + 160:
                 shot(page, f"{shot_prefix}-flick.png")
                 shots_taken.add("flick-live")
@@ -184,11 +272,33 @@ def play_full_run(page, *, mobile=False, flick_delay=260, react_delay=170, shot_
                 hp_target = s["center"] + off
                 target_t = s["armT"] + s["drainMs"] * (1 - hp_target / 100)
                 if st["t"] >= target_t - 8:
-                    cx, cy = st["arenaCenter"]
-                    if mobile:
-                        page.touchscreen.tap(cx, cy)
+                    btn = st.get("strike")
+                    ar = st["arenaRect"]
+                    # ---- UX fix 2: button in the bottom thumb zone, below the arena,
+                    # and the HP gauge drawn in the top band of the canvas.
+                    if btn and stats["strike_below_arena"] is None:
+                        stats["strike_seen"] = True
+                        stats["strike_box"] = {k: round(btn[k], 1) for k in ("x", "y", "w", "h", "bottom")}
+                        stats["arena_bottom"] = round(ar["bottom"], 1)
+                        stats["strike_below_arena"] = btn["y"] >= ar["bottom"] - 0.5
+                        btn_cy = btn["y"] + btn["h"] / 2
+                        stats["strike_thumb_zone"] = btn_cy >= st["vh"] * 0.75 and btn["bottom"] <= st["vh"] + 0.5
+                    if stats["steal_gauge_top"] is None:
+                        bands = page.evaluate(GAUGE_JS)
+                        stats["steal_gauge_top"] = bands["topBand"] >= 25
+                        stats["gauge_bands"] = bands
+                    if btn:
+                        bx, by = btn["x"] + btn["w"] / 2, btn["y"] + btn["h"] / 2
+                        if mobile:
+                            page.touchscreen.tap(bx, by)
+                        else:
+                            page.mouse.click(bx, by)
                     else:
-                        page.keyboard.press("Space")
+                        cx, cy = st["arenaCenter"]
+                        if mobile:
+                            page.touchscreen.tap(cx, cy)
+                        else:
+                            page.keyboard.press("Space")
                     steal_done.add(rep)
                     stats["steal"] += 1
                     if shot_prefix and "steal" not in shots_taken:
@@ -270,6 +380,24 @@ def desktop_flow(browser, base):
           ("ON THE BOARD" in page.locator("#res-rank").inner_text()))
     check("desktop: no horizontal overflow on result", no_horizontal_overflow(page))
     shot(page, "03-result-desktop.png")
+
+    # ---- booth-feedback UX fixes (FLICK combo/top-right corner, STEAL thumb zone)
+    check("desktop: FLICK streak combo chip rendered in its own lane ABOVE the arena",
+          stats["combo_seen"] and stats["combo_over_arena"] is False,
+          f"gap {stats['combo_gap_px']}px between chip and arena")
+    check("desktop: no FLICK target entered the top-right safe zone during play",
+          stats["safe_zone_violations"] == [], f"{stats['safe_zone_targets']} targets observed")
+    zone = page.evaluate(SAFE_ZONE_JS)
+    check("desktop: FLICK engine keeps 120 seeds out of the top-right safe zone",
+          zone["bad"] == 0 and zone["minDistBad"] == 0 and zone["total"] > 800,
+          f"{zone['total']} spawns · intruders {zone['bad']} · minDist issues {zone['minDistBad']} · zone x>{zone['zone']['x']}, y<{zone['zone']['y']}, margin {zone['margin']}")
+    check("desktop: STEAL STRIKE button sits below the arena in the bottom thumb zone",
+          stats["strike_seen"] and stats["strike_below_arena"] and stats["strike_thumb_zone"],
+          f"button {stats['strike_box']} vs arena bottom {stats['arena_bottom']}")
+    check("desktop: STEAL HP gauge/STRIKE WINDOW drawn in the top band of the arena",
+          stats["steal_gauge_top"] is True, f"gold pixel bands {stats.get('gauge_bands')}")
+    check("desktop: STEAL reps scored via the STRIKE button input",
+          run and run["breakdown"]["steal"]["hits"] >= 4, f"steal hits {run['breakdown']['steal']['hits'] if run else None}")
 
     board = board_in_storage(page)
     check("desktop: leaderboard persisted with 1 entry", board and len(board["entries"]) == 1)
@@ -453,6 +581,20 @@ def mobile_flow(browser, base):
           f"score={run['score']} ({run['tier']['name']})")
     check("mobile: no horizontal overflow on result", no_horizontal_overflow(page))
     shot(page, "14-result-mobile.png")
+
+    # ---- booth-feedback UX fixes on the 390px phone layout
+    check("mobile: FLICK streak combo chip rendered in its own lane ABOVE the arena",
+          stats["combo_seen"] and stats["combo_over_arena"] is False,
+          f"gap {stats['combo_gap_px']}px between chip and arena")
+    check("mobile: no FLICK target entered the top-right safe zone during play",
+          stats["safe_zone_violations"] == [], f"{stats['safe_zone_targets']} targets observed")
+    check("mobile: STEAL STRIKE button sits below the arena in the bottom thumb zone",
+          stats["strike_seen"] and stats["strike_below_arena"] and stats["strike_thumb_zone"],
+          f"button {stats['strike_box']} vs arena bottom {stats['arena_bottom']} (viewport {390}x844)")
+    check("mobile: STEAL HP gauge/STRIKE WINDOW drawn in the top band of the arena (clear of the thumb)",
+          stats["steal_gauge_top"] is True, f"gold pixel bands {stats.get('gauge_bands')}")
+    check("mobile: STEAL reps scored via STRIKE button touch taps",
+          run and run["breakdown"]["steal"]["hits"] >= 4, f"steal hits {run['breakdown']['steal']['hits'] if run else None}")
 
     page.locator("#btn-board-r").tap()
     wait_for_screen(page, "board")

@@ -34,7 +34,7 @@ for (const id of [
   'btn-sound', 'btn-fullscreen', 'btn-settings', 'tag-input', 'btn-start', 'mode-cards',
   'btn-board-a', 'attract-top3', 'attract-empty', 'btn-display-a',
   'hud-round-num', 'hud-round-name', 'hud-progress-bar', 'hud-score', 'btn-sound-g', 'btn-home-g',
-  'arena-wrap', 'arena-canvas', 'arena-overlay', 'combo-chip', 'hud-hint', 'hud-stats',
+  'arena-wrap', 'arena-canvas', 'arena-overlay', 'combo-chip', 'hud-hint', 'hud-stats', 'btn-strike',
   'res-date', 'res-newbest', 'res-tier', 'res-score', 'res-rank', 'res-tagpill',
   'res-flick-score', 'res-flick-sub', 'res-react-score', 'res-react-sub', 'res-steal-score', 'res-steal-sub',
   'res-tag-input', 'btn-tag-save', 'btn-again', 'btn-replay', 'btn-share', 'btn-board-r', 'btn-home-r',
@@ -358,6 +358,10 @@ function updateRoundHud(modeKey) {
   els.hud_round_num.textContent = m.num;
   els.hud_round_name.textContent = m.name;
   els.hud_hint.textContent = m.hint;
+  // Drives the STEAL-only STRIKE button (bottom thumb zone) and the arena
+  // size that makes room for it.
+  els.screen_game.dataset.phase = modeKey;
+  els.btn_strike.hidden = modeKey !== 'steal';
 }
 
 function updateCombo() {
@@ -969,6 +973,19 @@ function bindEvents() {
   els.arena_canvas.addEventListener('pointerdown', onArenaPointer);
   els.arena_canvas.addEventListener('contextmenu', (e) => e.preventDefault());
   els.btn_home_g.addEventListener('click', () => goAttract());
+  // STRIKE button (bottom thumb zone): respond on pointerdown for a precise
+  // timing input, recorded exactly like a SPACE press so replays rebuild it.
+  els.btn_strike.addEventListener('pointerdown', (e) => {
+    e.preventDefault();
+    if (els.btn_strike.hidden) return;
+    gameKeyInput();
+  });
+  els.btn_strike.addEventListener('click', (e) => {
+    e.preventDefault();
+    // Keyboard activation (Enter) arrives as a click with detail 0; pointer
+    // presses were already handled on pointerdown above.
+    if (e.detail === 0 && !els.btn_strike.hidden) gameKeyInput();
+  });
 
   // result
   els.btn_again.addEventListener('click', () => startRun());

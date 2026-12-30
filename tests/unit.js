@@ -172,6 +172,50 @@ test('engine: FLICK round ends at 20 s and transitions to REACT', () => {
   eq(eng.phase, 'transition');
 });
 
+// Collect every FLICK spawn of one run by hitting each target 120 ms after it
+// appears (so the round keeps spawning at full speed).
+function flickSpawns(seed) {
+  const eng = new Engine(seed);
+  const spawns = [];
+  let t = 0;
+  while (eng.phase === 'flick' && t <= FLICK.duration) {
+    const evs = eng.step(t);
+    for (const ev of evs) if (ev.type === 'target_spawn') spawns.push(ev);
+    const tg = eng.flick.active;
+    if (tg && t >= tg.spawnT + 120) eng.input(t, { kind: 'pointer', x: tg.x, y: tg.y });
+    t += 10;
+  }
+  return spawns;
+}
+
+test('engine: FLICK targets never enter the top-right safe zone (combo/HUD corner)', () => {
+  const corner = FLICK.safeZone.topRight;
+  const margin = FLICK.safeZone.ringMargin;
+  let total = 0, topLeft = 0, bottomLeft = 0, bottomRight = 0, rightBelowCorner = 0;
+  for (let seed = 1; seed <= 300; seed++) {
+    const spawns = flickSpawns(seed);
+    for (let i = 0; i < spawns.length; i++) {
+      const s = spawns[i];
+      total++;
+      ok(s.x >= FLICK.pad && s.x <= 1000 - FLICK.pad, `x within pad (seed ${seed})`);
+      ok(s.y >= FLICK.pad && s.y <= 1000 - FLICK.pad, `y within pad (seed ${seed})`);
+      ok(!(s.x + s.r + margin > corner.x && s.y - s.r - margin < corner.y),
+        `target (${s.x.toFixed(0)}, ${s.y.toFixed(0)}) r${s.r} intrudes into the safe zone (seed ${seed})`);
+      if (i > 0) {
+        const p = spawns[i - 1];
+        ok(Math.hypot(s.x - p.x, s.y - p.y) >= FLICK.minDist - 0.01,
+          `minDist respected (seed ${seed}, spawn ${i})`);
+      }
+      if (s.y < corner.y) { ok(s.x < corner.x, 'top band stays left of the safe zone'); topLeft++; }
+      else if (s.x < corner.x) bottomLeft++;
+      else { bottomRight++; if (s.y > 500) rightBelowCorner++; }
+    }
+  }
+  ok(total > 2000, `sampled ${total} spawns across 300 seeds`);
+  ok(topLeft > 30 && bottomLeft > 100 && bottomRight > 200 && rightBelowCorner > 100,
+    `arena still covered: TL ${topLeft} / BL ${bottomLeft} / BR ${bottomRight} / right-below ${rightBelowCorner}`);
+});
+
 test('engine: REACT waiting input is TOO EARLY and scores zero', () => {
   const eng = new Engine(5);
   eng.step(FLICK.duration + 1700);  // react begins

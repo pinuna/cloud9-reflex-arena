@@ -74,13 +74,13 @@
       </main>
 
       <footer class="attract-foot">
-        <span>Fan-made booth game · original artwork &amp; synthesized audio · v1.0.0</span>
+        <span>Fan-made booth game · original artwork &amp; synthesized audio · v1.0.1</span>
         <button id="btn-display-a" class="link-btn" type="button">BOOTH DISPLAY MODE →</button>
       </footer>
     </section>
 
     <!-- =============================================================== GAME -->
-    <section id="screen-game" class="screen" aria-label="Game">
+    <section id="screen-game" class="screen" data-phase="flick" aria-label="Game">
       <header class="hud">
         <div class="hud-left">
           <div class="hud-round"><span id="hud-round-num">01</span><span id="hud-round-name">FLICK</span></div>
@@ -96,17 +96,25 @@
         </div>
       </header>
 
+      <!-- Streak combo lane: a dedicated strip between the HUD and the arena,
+           outside the target playfield, so a target can never sit under it. -->
+      <div class="combo-lane">
+        <div id="combo-chip" class="combo-chip" hidden><span class="combo-x">x1.0</span><span class="combo-label">STREAK</span></div>
+      </div>
+
       <div class="stage">
         <div class="arena-wrap" id="arena-wrap">
           <canvas id="arena-canvas" aria-label="Reflex Arena playfield"></canvas>
           <div id="arena-overlay" class="arena-overlay" aria-live="polite"></div>
-          <div id="combo-chip" class="combo-chip" hidden><span class="combo-x">x1.0</span><span class="combo-label">STREAK</span></div>
         </div>
       </div>
 
       <footer class="game-foot">
         <div id="hud-hint" class="hud-hint">CLICK THE TARGETS — FAST HITS SCORE MORE</div>
         <div id="hud-stats" class="hud-stats"></div>
+        <!-- STEAL: big STRIKE button in the bottom thumb zone, well below the
+             top-band HP gauge so a finger on the button never hides the gauge. -->
+        <button id="btn-strike" class="btn btn-primary strike-btn" type="button" aria-keyshortcuts="Space" hidden>STRIKE <kbd class="strike-key">SPACE</kbd></button>
       </footer>
     </section>
 
@@ -299,7 +307,7 @@
         <span><kbd>M</kbd> mute</span>
         <span><kbd>F</kbd> fullscreen</span>
         <span><kbd>ESC</kbd> back</span>
-        <span class="settings-version">Cloud9 Reflex Arena v1.0.0 · local-first · zero network</span>
+        <span class="settings-version">Cloud9 Reflex Arena v1.0.1 · local-first · zero network</span>
       </div>
     </div>
   </div>

@@ -1,6 +1,6 @@
 {
-  "base": "https://pinuna.github.io/cloud9-reflex-arena",
-  "when": "2026-12-30 20:14:11",
+  "base": "http://127.0.0.1:39113",
+  "when": "2026-12-30 20:41:56",
   "checks": [
     {
       "name": "desktop: custom fonts loaded",
@@ -40,12 +40,12 @@
     {
       "name": "desktop: score is positive and matches the per-mode sum",
       "ok": true,
-      "detail": "score=13346 (ELITE)"
+      "detail": "score=12840 (ELITE)"
     },
     {
       "name": "desktop: run length is booth-friendly (< 75 s)",
       "ok": true,
-      "detail": "51.9s"
+      "detail": "51.0s"
     },
     {
       "name": "desktop: player tag saved",
@@ -68,6 +68,36 @@
       "detail": ""
     },
     {
+      "name": "desktop: FLICK streak combo chip rendered in its own lane ABOVE the arena",
+      "ok": true,
+      "detail": "gap 9.4px between chip and arena"
+    },
+    {
+      "name": "desktop: no FLICK target entered the top-right safe zone during play",
+      "ok": true,
+      "detail": "48 targets observed"
+    },
+    {
+      "name": "desktop: FLICK engine keeps 120 seeds out of the top-right safe zone",
+      "ok": true,
+      "detail": "10080 spawns · intruders 0 · minDist issues 0 · zone x>620, y<300, margin 26"
+    },
+    {
+      "name": "desktop: STEAL STRIKE button sits below the arena in the bottom thumb zone",
+      "ok": true,
+      "detail": "button {'x': 510, 'y': 830, 'w': 420, 'h': 62, 'bottom': 892} vs arena bottom 772.5"
+    },
+    {
+      "name": "desktop: STEAL HP gauge/STRIKE WINDOW drawn in the top band of the arena",
+      "ok": true,
+      "detail": "gold pixel bands {'topBand': 595, 'midBand': 2281, 'bottomBand': 2900, 'W': 650, 'H': 650}"
+    },
+    {
+      "name": "desktop: STEAL reps scored via the STRIKE button input",
+      "ok": true,
+      "detail": "steal hits 6"
+    },
+    {
       "name": "desktop: leaderboard persisted with 1 entry",
       "ok": true,
       "detail": ""
@@ -75,7 +105,7 @@
     {
       "name": "desktop: entry stores seed + replay inputs",
       "ok": true,
-      "detail": "inputs=61"
+      "detail": "inputs=59"
     },
     {
       "name": "desktop: tag edit updates result pill and storage",
@@ -90,12 +120,12 @@
     {
       "name": "desktop: replay modal opens and is advancing",
       "ok": true,
-      "detail": "rt=3199.899999999994"
+      "detail": "rt=3183.2999999999956"
     },
     {
       "name": "desktop: replay fast-forward ends verified with the same score",
       "ok": true,
-      "detail": "REPLAY VERIFIED ✓ | 13,346 | ELITE · ACE · SEED 424242"
+      "detail": "REPLAY VERIFIED ✓ | 12,840 | ELITE · ACE · SEED 424242"
     },
     {
       "name": "desktop: replay modal closed",
@@ -105,12 +135,12 @@
     {
       "name": "desktop: share card rendered at 1080x1350",
       "ok": true,
-      "detail": "1329284 bytes"
+      "detail": "1326865 bytes"
     },
     {
       "name": "desktop: share card download starts",
       "ok": true,
-      "detail": "cloud9-reflex-arena-ACE-13346.png"
+      "detail": "cloud9-reflex-arena-ACE-12840.png"
     },
     {
       "name": "desktop: board shows the run",
@@ -205,12 +235,37 @@
     {
       "name": "mobile: result screen reached with a completed run",
       "ok": true,
-      "detail": "score=10415 (PRO)"
+      "detail": "score=9499 (PRO)"
     },
     {
       "name": "mobile: no horizontal overflow on result",
       "ok": true,
       "detail": ""
+    },
+    {
+      "name": "mobile: FLICK streak combo chip rendered in its own lane ABOVE the arena",
+      "ok": true,
+      "detail": "gap 159.6px between chip and arena"
+    },
+    {
+      "name": "mobile: no FLICK target entered the top-right safe zone during play",
+      "ok": true,
+      "detail": "37 targets observed"
+    },
+    {
+      "name": "mobile: STEAL STRIKE button sits below the arena in the bottom thumb zone",
+      "ok": true,
+      "detail": "button {'x': 10, 'y': 774, 'w': 370, 'h': 62, 'bottom': 836} vs arena bottom 594.8 (viewport 390x844)"
+    },
+    {
+      "name": "mobile: STEAL HP gauge/STRIKE WINDOW drawn in the top band of the arena (clear of the thumb)",
+      "ok": true,
+      "detail": "gold pixel bands {'topBand': 774, 'midBand': 2913, 'bottomBand': 3563, 'W': 733, 'H': 733}"
+    },
+    {
+      "name": "mobile: STEAL reps scored via STRIKE button touch taps",
+      "ok": true,
+      "detail": "steal hits 5"
     },
     {
       "name": "mobile: board lists the mobile run",
@@ -233,6 +288,7 @@
     "01-attract-desktop.png",
     "02-desktop-flick.png",
     "02-desktop-flick-hit.png",
+    "02-desktop-flick-streak.png",
     "02-desktop-react.png",
     "02-desktop-steal.png",
     "03-result-desktop.png",
@@ -248,6 +304,7 @@
     "12-attract-mobile.png",
     "13-mobile-flick.png",
     "13-mobile-flick-hit.png",
+    "13-mobile-flick-streak.png",
     "13-mobile-react.png",
     "13-mobile-steal.png",
     "14-result-mobile.png",
@@ -255,14 +312,38 @@
   ],
   "desktop": {
     "stats": {
-      "flick": 50,
+      "flick": 48,
       "react": 5,
       "steal": 6,
-      "misses": 0
+      "misses": 0,
+      "combo_seen": true,
+      "combo_over_arena": false,
+      "combo_gap_px": 9.4,
+      "safe_zone_violations": [],
+      "safe_zone_targets": 48,
+      "strike_seen": true,
+      "strike_below_arena": true,
+      "strike_thumb_zone": true,
+      "strike_box": {
+        "x": 510,
+        "y": 830,
+        "w": 420,
+        "h": 62,
+        "bottom": 892
+      },
+      "arena_bottom": 772.5,
+      "steal_gauge_top": true,
+      "gauge_bands": {
+        "topBand": 595,
+        "midBand": 2281,
+        "bottomBand": 2900,
+        "W": 650,
+        "H": 650
+      }
     },
     "run": {
       "tag": "ACE",
-      "score": 13346,
+      "score": 12840,
       "seed": 424242,
       "tier": {
         "key": "S",
@@ -270,20 +351,44 @@
         "min": 10500,
         "color": "#ffb03a"
       },
-      "duration": 51949.7,
-      "inputs": 61
+      "duration": 50990.1,
+      "inputs": 59
     }
   },
   "mobile": {
     "stats": {
-      "flick": 39,
+      "flick": 37,
       "react": 5,
       "steal": 6,
-      "misses": 0
+      "misses": 0,
+      "combo_seen": true,
+      "combo_over_arena": false,
+      "combo_gap_px": 159.6,
+      "safe_zone_violations": [],
+      "safe_zone_targets": 37,
+      "strike_seen": true,
+      "strike_below_arena": true,
+      "strike_thumb_zone": true,
+      "strike_box": {
+        "x": 10,
+        "y": 774,
+        "w": 370,
+        "h": 62,
+        "bottom": 836
+      },
+      "arena_bottom": 594.8,
+      "steal_gauge_top": true,
+      "gauge_bands": {
+        "topBand": 774,
+        "midBand": 2913,
+        "bottomBand": 3563,
+        "W": 733,
+        "H": 733
+      }
     },
     "run": {
       "tag": "MOB1",
-      "score": 10415,
+      "score": 9499,
       "seed": 777001,
       "tier": {
         "key": "A",
@@ -291,12 +396,12 @@
         "min": 8000,
         "color": "#35c8ff"
       },
-      "duration": 54432.1,
-      "inputs": 50
+      "duration": 52257.7,
+      "inputs": 48
     }
   },
   "summary": {
-    "passed": 45,
+    "passed": 56,
     "failed": 0,
     "console_errors": 0
   }

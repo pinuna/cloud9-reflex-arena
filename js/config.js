@@ -2,7 +2,7 @@
 // All timings are in milliseconds; all spatial values are in the logical
 // 1000 x 1000 arena space (see renderer.js).
 
-export const APP_VERSION = '1.0.0';
+export const APP_VERSION = '1.0.1';
 export const APP_NAME = 'Cloud9 Reflex Arena';
 export const APP_URL = 'https://pinuna.github.io/cloud9-reflex-arena/';
 
@@ -29,6 +29,15 @@ export const FLICK = {
   clickPenalty: 30,    // points lost for clicking empty space
   basePoints: 30,
   speedBonus: 45,
+  // Spawn safe zone: the top-right corner of the arena stays clear of targets
+  // (the HUD score / SOUND · EXIT buttons sit right above it, and the streak
+  // combo now lives in its own lane outside the playfield). A target is never
+  // placed where its disc + countdown ring would intrude on this rectangle
+  // [x..1000] x [0..y]; ringMargin adds extra breathing room around the disc.
+  safeZone: {
+    topRight: { x: 620, y: 300 },
+    ringMargin: 26,
+  },
 };
 
 /** Streak multiplier for FLICK. Exported for tests and share card copy. */
@@ -129,8 +138,8 @@ export const MODES = [
     num: '03',
     name: 'STEAL',
     tag: 'TIMING',
-    blurb: 'Strike the core while its gauge is inside the golden window. Later rounds drain faster and tighter. 6 reps.',
-    hint: 'CLICK or SPACE inside the golden window',
+    blurb: 'Tap STRIKE (or click / press SPACE) while the core\'s HP gauge is inside the golden window. Later rounds drain faster and tighter. 6 reps.',
+    hint: 'TAP STRIKE IN THE GOLD WINDOW',
     icon: 'core',
   },
 ];

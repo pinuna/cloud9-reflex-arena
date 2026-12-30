@@ -461,15 +461,22 @@ img, svg, canvas { display: block; }
 .callout.react-result .big.pts { font-family: var(--font-display); font-size: clamp(28px, 4.6vw, 52px); color: var(--gold); }
 .callout.react-result .big.red { font-size: clamp(40px, 8vw, 88px); }
 
-.combo-chip {
-  position: absolute;
-  top: 14px;
-  right: 14px;
+/* Streak combo lane: its own strip between the HUD and the arena — never over
+   the playfield, so a FLICK target can never sit under the combo readout. */
+.combo-lane {
+  flex: 0 0 auto;
+  height: 38px;
   display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  padding: 6px 12px 6px 14px;
-  border-radius: 14px;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+.combo-chip {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 4px 14px 5px;
+  border-radius: 999px;
   background: rgba(4, 12, 26, 0.72);
   border: 1px solid rgba(255, 210, 74, 0.45);
   backdrop-filter: blur(4px);
@@ -477,8 +484,8 @@ img, svg, canvas { display: block; }
   animation: comboPop 0.18s ease-out;
 }
 @keyframes comboPop { from { transform: scale(1.25); } to { transform: scale(1); } }
-.combo-chip .combo-x { font-family: var(--font-display); font-weight: 800; font-size: 34px; color: var(--gold); }
-.combo-chip .combo-label { font-family: var(--font-mono); font-size: 9px; letter-spacing: 0.2em; color: #c9b26a; margin-top: 2px; }
+.combo-chip .combo-x { font-family: var(--font-display); font-weight: 800; font-size: 24px; color: var(--gold); }
+.combo-chip .combo-label { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.2em; color: #c9b26a; }
 .combo-chip.hot { border-color: var(--gold); box-shadow: 0 0 22px rgba(255, 210, 74, 0.35); }
 
 .game-foot {
@@ -490,14 +497,41 @@ img, svg, canvas { display: block; }
   padding-top: 8px;
   min-height: 54px;
 }
+
+/* STEAL: the STRIKE button lives in the screen's bottom thumb zone, below the
+   arena — the HP gauge sits in the top band of the canvas, so a finger on the
+   button never covers the gauge. */
+.strike-btn {
+  width: min(100%, 420px);
+  min-height: 62px;
+  margin-top: 4px;
+  font-size: clamp(24px, 4vw, 30px);
+  letter-spacing: 0.14em;
+  border-radius: 18px;
+  touch-action: manipulation;
+}
+.strike-btn kbd { font-size: 10px; opacity: 0.7; letter-spacing: 0.12em; }
+@media (hover: none) {
+  .strike-btn kbd { display: none; }
+}
 .hud-hint { font-family: var(--font-mono); font-weight: 700; font-size: clamp(11px, 1.5vw, 15px); letter-spacing: 0.12em; color: #cfe6ff; text-align: center; }
 .hud-stats { font-family: var(--font-mono); font-size: clamp(10px, 1.2vw, 12px); letter-spacing: 0.08em; color: #83a4cc; text-align: center; min-height: 16px; }
 
+/* STEAL adds the STRIKE button to the footer, so the arena shrinks slightly to
+   keep HUD + arena + hint/stats + button inside one screen (desktop). */
+#screen-game[data-phase="steal"] .arena-wrap {
+  width: min(94vw, calc(100dvh - 250px), 860px);
+}
+
 @media (max-height: 560px) {
-  .arena-wrap { width: min(92vw, calc(100dvh - 132px), 860px); border-radius: 16px; }
+  .arena-wrap { width: min(92vw, calc(100dvh - 158px), 860px); border-radius: 16px; }
+  #screen-game[data-phase="steal"] .arena-wrap { width: min(92vw, calc(100dvh - 214px), 860px); }
   .hud { padding-bottom: 4px; }
   .hud-round span:last-child { font-size: 20px; }
+  .combo-lane { height: 30px; }
+  .combo-chip .combo-x { font-size: 20px; }
   .game-foot { min-height: 36px; padding-top: 4px; }
+  .strike-btn { min-height: 48px; font-size: 22px; }
 }
 
 /* ------------------------------------------------------------------- result */
