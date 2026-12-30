@@ -64,6 +64,8 @@ export class ArenaRenderer {
     this.flashes = [];
     this.shakes = [];
     this.cursor = null;       // {x, y, born, fixed}
+    this.ghostCursor = null;  // {x, y, born} — today's ghost pointer (Ghost Duel)
+    this.ghostTrail = [];     // recent ghost pointer positions for the trail
     this._stars = [];
     const rnd = mulberry32(20261230);
     for (let i = 0; i < 70; i++) {
@@ -95,6 +97,8 @@ export class ArenaRenderer {
     this.flashes.length = 0;
     this.shakes.length = 0;
     this.cursor = null;
+    this.ghostCursor = null;
+    this.ghostTrail.length = 0;
     this.resize();
   }
 
@@ -206,6 +210,25 @@ export class ArenaRenderer {
     this._ring(x, y, 8, 54, 260, 'rgba(255,255,255,0.85)', 3, t);
   }
 
+  /** Live Ghost Duel: move the violet ghost pointer (trail keeps its path). */
+  ghostPointer(x, y, t) {
+    this.ghostCursor = { x, y, born: t };
+    this.ghostTrail.push({ x, y, t });
+    if (this.ghostTrail.length > 10) this.ghostTrail.shift();
+  }
+
+  /** Live Ghost Duel: faint violet marks for the ghost's own hits. */
+  onGhostEvent(ev) {
+    const t = ev.t;
+    if (ev.type === 'target_hit') {
+      this._ring(ev.x, ev.y, ev.r * 0.8, ev.r * 1.7, 280, 'rgba(198,166,255,0.75)', 3, t);
+    } else if (ev.type === 'steal_hit') {
+      this._ring(STEAL_CORE.x, STEAL_CORE.y, 96, 230, 300, 'rgba(198,166,255,0.7)', 4, t);
+    } else if (ev.type === 'react_hit') {
+      this._ring(500, 470, 70, 250, 300, 'rgba(198,166,255,0.7)', 4, t);
+    }
+  }
+
   // ------------------------------------------------------------------- drawing
 
   render(engine, t, opts = {}) {
@@ -252,6 +275,7 @@ export class ArenaRenderer {
 
     this._drawFx(ctx, t);
     if (opts.replay && this.cursor) this._drawCursor(ctx, t);
+    if (opts.ghost) this._drawGhostCursor(ctx, t);
     ctx.restore();
   }
 
@@ -717,6 +741,44 @@ export class ArenaRenderer {
     ctx.beginPath();
     ctx.arc(c.x, c.y, 4, 0, TAU);
     ctx.fillStyle = '#ffffff';
+    ctx.fill();
+    ctx.restore();
+  }
+
+  _drawGhostCursor(ctx, t) {
+    const trail = this.ghostTrail;
+    if (trail.length > 1) {
+      ctx.save();
+      ctx.lineWidth = 3;
+      ctx.lineCap = 'round';
+      for (let i = 1; i < trail.length; i++) {
+        const a = trail[i - 1];
+        const b = trail[i];
+        if (b.t - a.t > 900) continue;
+        const k = clamp(1 - (t - b.t) / 900, 0, 1);
+        if (k <= 0) continue;
+        ctx.strokeStyle = `rgba(198,166,255,${0.55 * k})`;
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y);
+        ctx.lineTo(b.x, b.y);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+    const c = this.ghostCursor;
+    if (!c) return;
+    const age = Math.max(0, t - c.born);
+    const pulse = age < 260 ? 1 + (1 - age / 260) * 0.6 : 1;
+    ctx.save();
+    ctx.strokeStyle = '#c6a6ff';
+    ctx.fillStyle = 'rgba(198,166,255,0.95)';
+    ctx.lineWidth = 3;
+    ctx.globalAlpha = 0.92;
+    ctx.beginPath();
+    ctx.arc(c.x, c.y, 17 * pulse, 0, TAU);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(c.x, c.y, 4, 0, TAU);
     ctx.fill();
     ctx.restore();
   }

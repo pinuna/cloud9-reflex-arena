@@ -2,7 +2,7 @@
 // All timings are in milliseconds; all spatial values are in the logical
 // 1000 x 1000 arena space (see renderer.js).
 
-export const APP_VERSION = '1.0.1';
+export const APP_VERSION = '1.1.0';
 export const APP_NAME = 'Cloud9 Reflex Arena';
 export const APP_URL = 'https://pinuna.github.io/cloud9-reflex-arena/';
 
@@ -147,4 +147,9 @@ export const MODES = [
 export const DEFAULT_SETTINGS = {
   muted: false,
   reducedMotion: false,
+  dailySeed: true,
 };
+
+// Attract auto-play: after this much idle time on the attract screen the AI
+// bot starts a live demo run of today's course (any touch returns to the menu).
+export const IDLE_DEMO_MS = 5000;

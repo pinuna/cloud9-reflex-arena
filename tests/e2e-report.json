@@ -1,6 +1,6 @@
 {
-  "base": "https://pinuna.github.io/cloud9-reflex-arena",
-  "when": "2026-12-30 20:46:17",
+  "base": "http://127.0.0.1:37963",
+  "when": "2026-12-30 21:17:57",
   "checks": [
     {
       "name": "desktop: custom fonts loaded",
@@ -40,12 +40,12 @@
     {
       "name": "desktop: score is positive and matches the per-mode sum",
       "ok": true,
-      "detail": "score=12500 (ELITE)"
+      "detail": "score=13416 (ELITE)"
     },
     {
       "name": "desktop: run length is booth-friendly (< 75 s)",
       "ok": true,
-      "detail": "51.1s"
+      "detail": "51.6s"
     },
     {
       "name": "desktop: player tag saved",
@@ -75,7 +75,7 @@
     {
       "name": "desktop: no FLICK target entered the top-right safe zone during play",
       "ok": true,
-      "detail": "48 targets observed"
+      "detail": "49 targets observed"
     },
     {
       "name": "desktop: FLICK engine keeps 120 seeds out of the top-right safe zone",
@@ -90,12 +90,12 @@
     {
       "name": "desktop: STEAL HP gauge/STRIKE WINDOW drawn in the top band of the arena",
       "ok": true,
-      "detail": "gold pixel bands {'topBand': 610, 'midBand': 2288, 'bottomBand': 2900, 'W': 650, 'H': 650}"
+      "detail": "gold pixel bands {'topBand': 614, 'midBand': 2318, 'bottomBand': 2891, 'W': 650, 'H': 650}"
     },
     {
       "name": "desktop: STEAL reps scored via the STRIKE button input",
       "ok": true,
-      "detail": "steal hits 5"
+      "detail": "steal hits 6"
     },
     {
       "name": "desktop: leaderboard persisted with 1 entry",
@@ -105,7 +105,7 @@
     {
       "name": "desktop: entry stores seed + replay inputs",
       "ok": true,
-      "detail": "inputs=59"
+      "detail": "inputs=60"
     },
     {
       "name": "desktop: tag edit updates result pill and storage",
@@ -120,12 +120,12 @@
     {
       "name": "desktop: replay modal opens and is advancing",
       "ok": true,
-      "detail": "rt=3149.9000000000015"
+      "detail": "rt=3199.800000000003"
     },
     {
       "name": "desktop: replay fast-forward ends verified with the same score",
       "ok": true,
-      "detail": "REPLAY VERIFIED ✓ | 12,500 | ELITE · ACE · SEED 424242"
+      "detail": "REPLAY VERIFIED ✓ | 13,416 | ELITE · ACE · SEED 424242"
     },
     {
       "name": "desktop: replay modal closed",
@@ -135,12 +135,12 @@
     {
       "name": "desktop: share card rendered at 1080x1350",
       "ok": true,
-      "detail": "1321518 bytes"
+      "detail": "1349658 bytes"
     },
     {
       "name": "desktop: share card download starts",
       "ok": true,
-      "detail": "cloud9-reflex-arena-ACE-12500.png"
+      "detail": "cloud9-reflex-arena-ACE-13416.png"
     },
     {
       "name": "desktop: board shows the run",
@@ -235,7 +235,7 @@
     {
       "name": "mobile: result screen reached with a completed run",
       "ok": true,
-      "detail": "score=9953 (PRO)"
+      "detail": "score=9987 (PRO)"
     },
     {
       "name": "mobile: no horizontal overflow on result",
@@ -245,12 +245,12 @@
     {
       "name": "mobile: FLICK streak combo chip rendered in its own lane ABOVE the arena",
       "ok": true,
-      "detail": "gap 159.6px between chip and arena"
+      "detail": "gap 159.1px between chip and arena"
     },
     {
       "name": "mobile: no FLICK target entered the top-right safe zone during play",
       "ok": true,
-      "detail": "37 targets observed"
+      "detail": "39 targets observed"
     },
     {
       "name": "mobile: STEAL STRIKE button sits below the arena in the bottom thumb zone",
@@ -260,12 +260,12 @@
     {
       "name": "mobile: STEAL HP gauge/STRIKE WINDOW drawn in the top band of the arena (clear of the thumb)",
       "ok": true,
-      "detail": "gold pixel bands {'topBand': 772, 'midBand': 2912, 'bottomBand': 3563, 'W': 733, 'H': 733}"
+      "detail": "gold pixel bands {'topBand': 747, 'midBand': 3043, 'bottomBand': 3595, 'W': 733, 'H': 733}"
     },
     {
       "name": "mobile: STEAL reps scored via STRIKE button touch taps",
       "ok": true,
-      "detail": "steal hits 6"
+      "detail": "steal hits 5"
     },
     {
       "name": "mobile: board lists the mobile run",
@@ -279,6 +279,106 @@
     },
     {
       "name": "mobile: clear-board confirm empties the board",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "v1.1: daily seed is shown on the attract screen",
+      "ok": true,
+      "detail": "seed 2147487360"
+    },
+    {
+      "name": "v1.1: no ghost before anyone plays today's course",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "v1.1: daily seed toggle switches OFF",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "v1.1: daily seed toggle switches back ON",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "v1.1: on-screen initials keypad has 26 letter keys",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "v1.1: initials keypad fills the 3 slots",
+      "ok": true,
+      "detail": "['A', 'C', 'E']"
+    },
+    {
+      "name": "v1.1: initials OK sets the player tag",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "v1.1: attract shows today's ghost to beat",
+      "ok": true,
+      "detail": "GHOST RVL · 8,652 TO BEAT"
+    },
+    {
+      "name": "v1.1: default run uses today's daily seed",
+      "ok": true,
+      "detail": "seed 2147487360"
+    },
+    {
+      "name": "v1.1: Ghost Duel HUD shows the ghost tag",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "v1.1: ghost replay advances alongside the live engine",
+      "ok": true,
+      "detail": "{'tag': 'RVL', 'score': 59, 'entryScore': 8652}"
+    },
+    {
+      "name": "v1.1: live delta chip shows ahead/behind",
+      "ok": true,
+      "detail": "-59"
+    },
+    {
+      "name": "v1.1: player hits score while the ghost keeps racing (live delta)",
+      "ok": true,
+      "detail": "hits 3 · you 192 · ghost 117 · delta +75"
+    },
+    {
+      "name": "v1.1: idle attract starts the auto-play demo after ~5 s",
+      "ok": true,
+      "detail": "after 5.0s · {'running': True, 't': 1511.800000000745, 'phase': 'flick', 'score': 128, 'seed': 2147487360}"
+    },
+    {
+      "name": "v1.1: auto-play demo overlay covers the viewport",
+      "ok": true,
+      "detail": "{'x': 0, 'y': 0, 'width': 1440, 'height': 900}"
+    },
+    {
+      "name": "v1.1: touching the demo returns to the attract menu",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "v1.1: share-card URL carries seed + tag + score",
+      "ok": true,
+      "detail": "https://pinuna.github.io/cloud9-reflex-arena/?seed=2819473021&tag=ACE&score=12500"
+    },
+    {
+      "name": "v1.1: QR code embedded in the share card decodes to the link",
+      "ok": true,
+      "detail": "https://pinuna.github.io/cloud9-reflex-arena/?seed=2819473021&tag=ACE&score=1250"
+    },
+    {
+      "name": "v1.1: challenge link shows the challenge banner on attract",
+      "ok": true,
+      "detail": "CHALLENGE LINK ACE SCORED 12,345 ON THIS COURSE — BEAT IT ▸"
+    },
+    {
+      "name": "v1.1: challenge link starts the challenger's course with its ghost",
       "ok": true,
       "detail": ""
     }
@@ -308,11 +408,14 @@
     "13-mobile-react.png",
     "13-mobile-steal.png",
     "14-result-mobile.png",
-    "15-board-mobile.png"
+    "15-board-mobile.png",
+    "01b-attract-v11.png",
+    "02b-game-ghost-duel.png",
+    "04b-attract-demo.png"
   ],
   "desktop": {
     "stats": {
-      "flick": 48,
+      "flick": 49,
       "react": 5,
       "steal": 6,
       "misses": 0,
@@ -320,7 +423,7 @@
       "combo_over_arena": false,
       "combo_gap_px": 9.4,
       "safe_zone_violations": [],
-      "safe_zone_targets": 48,
+      "safe_zone_targets": 49,
       "strike_seen": true,
       "strike_below_arena": true,
       "strike_thumb_zone": true,
@@ -334,16 +437,16 @@
       "arena_bottom": 772.5,
       "steal_gauge_top": true,
       "gauge_bands": {
-        "topBand": 610,
-        "midBand": 2288,
-        "bottomBand": 2900,
+        "topBand": 614,
+        "midBand": 2318,
+        "bottomBand": 2891,
         "W": 650,
         "H": 650
       }
     },
     "run": {
       "tag": "ACE",
-      "score": 12500,
+      "score": 13416,
       "seed": 424242,
       "tier": {
         "key": "S",
@@ -351,21 +454,21 @@
         "min": 10500,
         "color": "#ffb03a"
       },
-      "duration": 51051.7,
-      "inputs": 59
+      "duration": 51646.7,
+      "inputs": 60
     }
   },
   "mobile": {
     "stats": {
-      "flick": 37,
+      "flick": 39,
       "react": 5,
       "steal": 6,
       "misses": 0,
       "combo_seen": true,
       "combo_over_arena": false,
-      "combo_gap_px": 159.6,
+      "combo_gap_px": 159.1,
       "safe_zone_violations": [],
-      "safe_zone_targets": 37,
+      "safe_zone_targets": 39,
       "strike_seen": true,
       "strike_below_arena": true,
       "strike_thumb_zone": true,
@@ -379,16 +482,16 @@
       "arena_bottom": 594.8,
       "steal_gauge_top": true,
       "gauge_bands": {
-        "topBand": 772,
-        "midBand": 2912,
-        "bottomBand": 3563,
+        "topBand": 747,
+        "midBand": 3043,
+        "bottomBand": 3595,
         "W": 733,
         "H": 733
       }
     },
     "run": {
       "tag": "MOB1",
-      "score": 9953,
+      "score": 9987,
       "seed": 777001,
       "tier": {
         "key": "A",
@@ -396,12 +499,20 @@
         "min": 8000,
         "color": "#35c8ff"
       },
-      "duration": 52171.2,
-      "inputs": 48
+      "duration": 53603.6,
+      "inputs": 50
     }
   },
+  "v11": {
+    "ghost": {
+      "seed": 2147487360,
+      "score": 8652,
+      "inputs": 43
+    },
+    "idle_wait": 5.01
+  },
   "summary": {
-    "passed": 56,
+    "passed": 76,
     "failed": 0,
     "console_errors": 0
   }

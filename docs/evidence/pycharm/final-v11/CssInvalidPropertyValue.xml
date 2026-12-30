@@ -1,0 +1,25 @@
+<problems is_local_tool="true">
+<problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>656</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="CssInvalidPropertyValue" severity="ERROR" attribute_key="ERRORS_ATTRIBUTES">Invalid property value</problem_class>
+  <description>Mismatched property value (initial | inherit | unset | revert | revert-layer)</description>
+  <highlighted_element>EXTERNAL_FRAGMENT</highlighted_element>
+  <language>CSS</language>
+  <offset>39</offset>
+  <length>1</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>656</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="CssInvalidPropertyValue" severity="ERROR" attribute_key="ERRORS_ATTRIBUTES">Invalid property value</problem_class>
+  <description>Mismatched property value &lt;color&gt;(&amp;lt;color&amp;gt;)</description>
+  <highlighted_element>EXTERNAL_FRAGMENT</highlighted_element>
+  <language>CSS</language>
+  <offset>39</offset>
+  <length>1</length>
+</problem>
+</problems>

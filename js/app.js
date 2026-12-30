@@ -3,8 +3,8 @@
 // local leaderboard, instant replay, share card and booth display together.
 
 import {
-  APP_NAME, APP_VERSION, APP_URL, STORAGE_KEYS, BOARD_SHOW,
-  FLICK, REACT, MODES, DEFAULT_SETTINGS, tierFor,
+  APP_NAME, APP_VERSION, STORAGE_KEYS, BOARD_SHOW,
+  FLICK, REACT, MODES, DEFAULT_SETTINGS, IDLE_DEMO_MS, tierFor,
 } from './config.js';
 import { randomSeed } from './rng.js';
 import { ArenaEngine, encodeInput, decodeInput } from './engine.js';
@@ -15,6 +15,9 @@ import {
   topEntries, rankInBoard, exportCsv, timeAgo, onBoardChange, emptyBoard,
 } from './leaderboard.js';
 import { drawShareCard, cardBlob } from './sharecard.js';
+import { dailySeed, ghostForDay, isDailySeed, ghostVerdict, shareUrlFor, parseChallenge } from './daily.js';
+import { GhostRunner } from './ghost.js';
+import { LiveBot, DEMO_PROFILE } from './demo.js';
 
 const $ = (id) => document.getElementById(id);
 const fmt = (n) => Number(n || 0).toLocaleString('en-US');
@@ -33,19 +36,24 @@ for (const id of [
   'screen-attract', 'screen-game', 'screen-result', 'screen-board', 'screen-display',
   'btn-sound', 'btn-fullscreen', 'btn-settings', 'tag-input', 'btn-start', 'mode-cards',
   'btn-board-a', 'attract-top3', 'attract-empty', 'btn-display-a',
+  'challenge-banner', 'btn-initials', 'btn-daily', 'daily-state', 'daily-seed', 'daily-ghost',
+  'attract-demo', 'demo-course', 'demo-score', 'demo-canvas', 'demo-overlay',
   'hud-round-num', 'hud-round-name', 'hud-progress-bar', 'hud-score', 'btn-sound-g', 'btn-home-g',
   'arena-wrap', 'arena-canvas', 'arena-overlay', 'combo-chip', 'hud-hint', 'hud-stats', 'btn-strike',
-  'res-date', 'res-newbest', 'res-tier', 'res-score', 'res-rank', 'res-tagpill',
+  'duel-ghost', 'duel-ghost-tag', 'duel-ghost-score', 'duel-delta', 'duel-delta-text', 'duel-meter-fill',
+  'res-date', 'res-newbest', 'res-tier', 'res-score', 'res-rank', 'res-tagpill', 'res-course', 'res-ghost',
   'res-flick-score', 'res-flick-sub', 'res-react-score', 'res-react-sub', 'res-steal-score', 'res-steal-sub',
   'res-tag-input', 'btn-tag-save', 'btn-again', 'btn-replay', 'btn-share', 'btn-board-r', 'btn-home-r',
+  'btn-initials-r',
   'res-countdown', 'res-autobar',
   'btn-board-back', 'btn-display-b', 'btn-clear-board', 'board-list', 'board-empty', 'btn-play-b',
   'display-clock', 'display-day', 'display-list', 'display-empty', 'display-hero',
   'display-hero-tag', 'display-hero-score', 'display-hero-tier', 'display-hero-break',
   'btn-display-exit', 'display-toast',
   'modal-replay', 'replay-title', 'replay-canvas', 'replay-overlay', 'replay-restart', 'replay-pause', 'replay-skip', 'replay-seed',
-  'modal-share', 'share-preview', 'share-download', 'share-native', 'share-canvas',
+  'modal-share', 'share-preview', 'share-download', 'share-native', 'share-canvas', 'share-link',
   'modal-settings', 'set-sound', 'set-motion', 'set-fullscreen', 'set-display', 'set-export', 'set-reset',
+  'modal-initials', 'initials-slots', 'initials-grid', 'initials-del', 'initials-clear', 'initials-ok',
   'modal-confirm', 'confirm-title', 'confirm-text', 'confirm-ok', 'confirm-cancel',
   'toast',
 ]) {
@@ -76,6 +84,12 @@ const state = {
   toastTimer: null,
   hudCache: {},
   overlayKey: '',
+  ghost: null,          // { entry, runner } while a Ghost Duel run is live
+  duelCache: { ghost: -1, delta: null },
+  demo: null,           // attract auto-play state
+  demoRenderer: null,
+  idleTimer: null,
+  initials: { target: 'attract', value: '' },
 };
 
 // ------------------------------------------------------------------- settings
@@ -89,6 +103,7 @@ function loadSettings() {
   state.settings = {
     muted: !!(stored && stored.muted),
     reducedMotion: stored && typeof stored.reducedMotion === 'boolean' ? stored.reducedMotion : prefersReduced,
+    dailySeed: stored && typeof stored.dailySeed === 'boolean' ? stored.dailySeed : true,
   };
   applySettings();
 }
@@ -132,6 +147,7 @@ function showScreen(name) {
   if (prev === 'game' && name !== 'game') cancelAnimationFrame(state.raf);
   if (prev === 'display' && name !== 'display') stopDisplay();
   if (prev === 'result' && name !== 'result') stopResultCountdown();
+  if (name !== 'attract') { stopDemo(); clearIdleDemo(); }
   if (state.replay) closeReplay();
   closeAllModals();
   state.screen = name;
@@ -142,7 +158,7 @@ function showScreen(name) {
   if (name === 'game') requestAnimationFrame(() => state.renderer && state.renderer.resize());
   if (name === 'board') renderBoard();
   if (name === 'display') startDisplay();
-  if (name === 'attract') renderAttract();
+  if (name === 'attract') { renderAttract(); resetIdleDemo(); }
   if (name === 'attract' || name === 'board') document.title = `${APP_NAME} — Booth Mini-Game`;
   if (name === 'display') document.title = `Booth Display — ${APP_NAME}`;
 }
@@ -194,6 +210,30 @@ function renderAttract() {
       <span class="g">${escapeHtml(tierFor(e.score).name)}</span>
       <span class="s">${fmt(e.score)}</span>
     </li>`).join('');
+  renderDaily();
+}
+
+function renderDaily() {
+  if (!els.daily_seed) return;
+  const day = dayKey();
+  const seed = dailySeed(day);
+  const ghost = ghostForDay(state.board, day);
+  const on = state.settings.dailySeed !== false;
+  els.daily_seed.textContent = `#${seed}`;
+  els.daily_state.textContent = on ? 'ON' : 'OFF';
+  els.btn_daily.setAttribute('aria-pressed', String(on));
+  if (ghost) {
+    els.daily_ghost.innerHTML = `GHOST <b>${escapeHtml(ghost.tag)}</b> · ${fmt(ghost.score)} TO BEAT`;
+  } else {
+    els.daily_ghost.textContent = 'NO GHOST YET — SET THE PACE';
+  }
+}
+
+function toggleDailySeed() {
+  state.settings.dailySeed = state.settings.dailySeed === false;
+  saveSettings();
+  state.sfx.ui();
+  renderDaily();
 }
 
 function escapeHtml(s) {
@@ -201,6 +241,17 @@ function escapeHtml(s) {
 }
 
 // ------------------------------------------------------------------- game loop
+
+// Seed order: explicit seed > ?seed= URL param (challenge / test links) >
+// today's daily course (default) > random seed when the daily toggle is off.
+function resolveRunSeed(explicit) {
+  if (explicit) return (Number(explicit) >>> 0) || 1;
+  const params = new URLSearchParams(location.search);
+  const q = params.get('seed');
+  if (q !== null && q !== '') return (Number(q) >>> 0) || 1;
+  if (state.settings.dailySeed !== false) return dailySeed(dayKey());
+  return randomSeed();
+}
 
 function startRun(opts = {}) {
   state.sfx.unlock();
@@ -210,12 +261,7 @@ function startRun(opts = {}) {
   const rawTag = els.tag_input ? els.tag_input.value : '';
   state.runTag = sanitizeTag(rawTag);
 
-  let seed = opts.seed;
-  if (!seed) {
-    const params = new URLSearchParams(location.search);
-    const q = params.get('seed');
-    seed = q !== null && q !== '' ? (Number(q) >>> 0) || 1 : randomSeed();
-  }
+  const seed = resolveRunSeed(opts.seed);
 
   stopResultCountdown();
   state.engine = new ArenaEngine(seed);
@@ -228,6 +274,22 @@ function startRun(opts = {}) {
   state.renderer.reset();
   updateRoundHud('flick');
 
+  // ---- Ghost Duel (daily course only): today's #1 run races alongside us
+  state.isDaily = isDailySeed(seed, dayKey());
+  const ghostEntry = state.isDaily ? ghostForDay(state.board, dayKey()) : null;
+  state.ghost = ghostEntry ? { entry: ghostEntry, runner: new GhostRunner(ghostEntry), lastPosT: -1 } : null;
+  state.duelCache = { ghost: -1, delta: null };
+  els.screen_game.classList.toggle('has-ghost', !!state.ghost);
+  els.duel_ghost.hidden = !state.ghost;
+  els.duel_delta.hidden = !state.ghost;
+  if (state.ghost) {
+    els.duel_ghost_tag.textContent = ghostEntry.tag;
+    els.duel_ghost_score.textContent = '0';
+    els.duel_delta.className = 'duel-chip delta tied';
+    els.duel_delta_text.textContent = '±0';
+    els.duel_meter_fill.style.width = '0';
+  }
+
   showScreen('game');
   state.renderer.resize();
   state.t0 = performance.now();
@@ -235,13 +297,47 @@ function startRun(opts = {}) {
   state.raf = requestAnimationFrame(tick);
 }
 
+function advanceGhost(t) {
+  const g = state.ghost;
+  if (!g) return;
+  const evs = g.runner.advance(t);
+  if (evs.length) {
+    for (const ev of evs) state.renderer.onGhostEvent(ev);
+  }
+  if (g.runner.pos && g.runner.pos.t !== g.lastPosT) {
+    g.lastPosT = g.runner.pos.t;
+    state.renderer.ghostPointer(g.runner.pos.x, g.runner.pos.y, t);
+  }
+}
+
+function updateDuelHud() {
+  const g = state.ghost;
+  const eng = state.engine;
+  if (!g || !eng) return;
+  const gs = g.runner.score();
+  if (state.duelCache.ghost !== gs) {
+    state.duelCache.ghost = gs;
+    els.duel_ghost_score.textContent = fmt(gs);
+  }
+  const delta = eng.totalScore() - gs;
+  if (state.duelCache.delta === delta) return;
+  state.duelCache.delta = delta;
+  els.duel_delta.className = 'duel-chip delta ' + (delta > 0 ? 'ahead' : delta < 0 ? 'behind' : 'tied');
+  els.duel_delta_text.textContent = delta > 0 ? `+${fmt(delta)}` : delta < 0 ? `-${fmt(-delta)}` : '±0';
+  const pct = Math.round((Math.abs(delta) / (Math.abs(delta) + 600)) * 100);
+  els.duel_meter_fill.style.width = `${pct}%`;
+  els.duel_meter_fill.style.left = delta < 0 ? `${100 - pct}%` : '0';
+}
+
 function tick(now) {
   if (state.screen !== 'game' || !state.engine) return;
   const t = Math.max(0, now - state.t0);
   const evs = state.engine.step(t);
   if (evs.length) handleGameEvents(evs);
-  state.renderer.render(state.engine, t);
+  if (state.ghost) advanceGhost(t);
+  state.renderer.render(state.engine, t, { ghost: !!state.ghost });
   updateLiveHud(t);
+  if (state.ghost) updateDuelHud();
   if (state.engine.completed && t > state.engine.endT + 850) {
     finishRun();
     return;
@@ -273,52 +369,66 @@ function vibrate(ms) {
   try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) { /* ignore */ }
 }
 
+// Shared callout markup for the live game and the attract auto-play demo.
+// Returns null when the event does not change the arena overlay.
+function calloutFor(ev) {
+  switch (ev.type) {
+    case 'transition': {
+      const m = MODES.find(x => x.key === ev.next);
+      if (!m) return null;
+      return {
+        round: ev.next,
+        hideCombo: true,
+        html: `<div class="callout transition">
+    <div class="num">ROUND ${m.num} / 03</div>
+    <div class="big">${m.name}</div>
+    <div class="k">${m.tag}</div>
+    <div class="tip">${m.blurb}</div>
+  </div>`,
+      };
+    }
+    case 'round_start':
+      return { round: ev.mode, html: '' };
+    case 'react_wait':
+      return {
+        html: `<div class="callout react-wait">
+          <div class="k">TRIAL ${ev.trial + 1} / ${REACT.trials}</div>
+          <div class="big">HOLD…</div>
+          <div class="tip">Click or press SPACE the instant it flashes GO</div>
+        </div>`,
+      };
+    case 'react_go':
+      return { vibrate: 20, html: '<div class="callout react-go"><div class="big">GO!</div></div>' };
+    case 'react_hit':
+      return {
+        html: `<div class="callout react-result">
+          <div class="big ms${ev.ms <= 200 ? ' gold' : ''}">${ev.ms} ms</div>
+          <div class="big pts">+${ev.points} PTS</div>
+        </div>`,
+      };
+    case 'react_early':
+      return { html: '<div class="callout react-result"><div class="big red">TOO EARLY</div><div class="tip">0 pts — wait for the flash</div></div>' };
+    case 'react_timeout':
+      return { html: '<div class="callout react-result"><div class="big red">TIMEOUT</div><div class="tip">0 pts</div></div>' };
+    case 'steal_arm':
+      return { html: '' };
+    default:
+      return null;
+  }
+}
+
 function handleGameEvents(evs) {
   for (const ev of evs) {
     state.sfx.onEvent(ev);
     state.renderer.onEvent(ev);
-    switch (ev.type) {
-      case 'transition':
-        showTransition(ev.next);
-        break;
-      case 'round_start':
-        clearOverlay();
-        updateRoundHud(ev.mode);
-        break;
-      case 'target_hit':
-      case 'miss_click':
-      case 'target_expire':
-        updateCombo();
-        break;
-      case 'react_wait':
-        setOverlay(`<div class="callout react-wait">
-          <div class="k">TRIAL ${ev.trial + 1} / ${REACT.trials}</div>
-          <div class="big">HOLD…</div>
-          <div class="tip">Click or press SPACE the instant it flashes GO</div>
-        </div>`);
-        break;
-      case 'react_go':
-        setOverlay('<div class="callout react-go"><div class="big">GO!</div></div>');
-        vibrate(20);
-        break;
-      case 'react_hit':
-        setOverlay(`<div class="callout react-result">
-          <div class="big ms${ev.ms <= 200 ? ' gold' : ''}">${ev.ms} ms</div>
-          <div class="big pts">+${ev.points} PTS</div>
-        </div>`);
-        break;
-      case 'react_early':
-        setOverlay('<div class="callout react-result"><div class="big red">TOO EARLY</div><div class="tip">0 pts — wait for the flash</div></div>');
-        break;
-      case 'react_timeout':
-        setOverlay('<div class="callout react-result"><div class="big red">TIMEOUT</div><div class="tip">0 pts</div></div>');
-        break;
-      case 'steal_arm':
-        clearOverlay();
-        break;
-      default:
-        break;
+    const c = calloutFor(ev);
+    if (c) {
+      if (c.round) updateRoundHud(c.round);
+      if (c.hideCombo) hideCombo();
+      if (c.vibrate) vibrate(c.vibrate);
+      setOverlay(c.html);
     }
+    if (ev.type === 'target_hit' || ev.type === 'miss_click' || ev.type === 'target_expire') updateCombo();
   }
 }
 
@@ -328,28 +438,9 @@ function setOverlay(html) {
   els.arena_overlay.innerHTML = html;
 }
 
-function clearOverlay() {
-  if (state.overlayKey === '') return;
-  state.overlayKey = '';
-  els.arena_overlay.innerHTML = '';
-}
-
 function closeOverlay() {
   state.overlayKey = '';
   els.arena_overlay.innerHTML = '';
-}
-
-function showTransition(next) {
-  const m = MODES.find(x => x.key === next);
-  if (!m) return;
-  updateRoundHud(next);
-  hideCombo();
-  setOverlay(`<div class="callout transition">
-    <div class="num">ROUND ${m.num} / 03</div>
-    <div class="big">${m.name}</div>
-    <div class="k">${m.tag}</div>
-    <div class="tip">${m.blurb}</div>
-  </div>`);
 }
 
 function updateRoundHud(modeKey) {
@@ -486,7 +577,14 @@ function finishRun() {
     result = { rank: 1, board: state.board, isBest: true };
   }
   state.board = result.board;
-  state.run = { entry, summary, rank: result.rank, isBest: result.isBest, ts };
+
+  // Ghost Duel verdict: let today's ghost finish its own replay and compare
+  // the two verified final scores.
+  let ghostResult = null;
+  if (state.ghost) {
+    ghostResult = { id: state.ghost.entry.id, tag: state.ghost.entry.tag, score: state.ghost.runner.finish() };
+  }
+  state.run = { entry, summary, rank: result.rank, isBest: result.isBest, ts, ghost: ghostResult, isDaily: state.isDaily };
   showResult();
 }
 
@@ -521,6 +619,17 @@ function showResult() {
   els.res_steal_sub.textContent = `${s.perfects} perfect · ${s.goods} good · ${s.misses} missed`;
 
   els.res_tag_input.value = entry.tag === 'GUEST' ? '' : entry.tag;
+  els.res_course.hidden = !state.run.isDaily;
+
+  const gh = state.run.ghost;
+  if (gh) {
+    const v = ghostVerdict(entry.score, gh.score);
+    els.res_ghost.hidden = false;
+    els.res_ghost.className = 'res-ghost ' + (v.ahead ? 'ahead' : v.tied ? 'tied' : 'behind');
+    els.res_ghost.innerHTML = `<span class="k">VS GHOST</span> <b>${escapeHtml(gh.tag)}</b> <span class="gs">${fmt(gh.score)}</span> <span aria-hidden="true">→</span> <span class="v">${v.text}</span>${v.ahead ? ' <span class="star" aria-hidden="true">★</span>' : ''}`;
+  } else {
+    els.res_ghost.hidden = true;
+  }
 
   showScreen('result');
   startResultCountdown(25);
@@ -840,6 +949,7 @@ async function openShare() {
   if (!state.run) return;
   const e = state.run.entry;
   state.sfx.ui();
+  const url = shareUrlFor(e);
   const data = {
     tag: e.tag,
     score: e.score,
@@ -848,6 +958,9 @@ async function openShare() {
     react: e.breakdown.react,
     steal: e.breakdown.steal,
     ts: e.ts,
+    seed: e.seed,
+    url,
+    daily: isDailySeed(e.seed, dayKey(e.ts)),
   };
   try {
     await Promise.all([
@@ -865,6 +978,7 @@ async function openShare() {
   state.shareUrl = URL.createObjectURL(blob);
   state.shareFile = new File([blob], `cloud9-reflex-arena-${e.tag}-${e.score}.png`, { type: 'image/png' });
   els.share_preview.src = state.shareUrl;
+  els.share_link.textContent = url;
   const canNative = typeof navigator.canShare === 'function' && navigator.canShare({ files: [state.shareFile] });
   els.share_native.hidden = !canNative;
   openModal('modal-share');
@@ -889,7 +1003,7 @@ async function nativeShare() {
     await navigator.share({
       files: [state.shareFile],
       title: 'Cloud9 Reflex Arena',
-      text: `I scored ${fmt(e.score)} (${tierFor(e.score).name}) in Cloud9 Reflex Arena — ${APP_URL}`,
+      text: `I scored ${fmt(e.score)} (${tierFor(e.score).name}) in Cloud9 Reflex Arena — beat it: ${shareUrlFor(e)}`,
     });
   } catch (err) { /* user cancelled */ }
 }
@@ -956,6 +1070,171 @@ function toast(msg, ms = 2200) {
   state.toastTimer = setTimeout(() => els.toast.classList.remove('show'), ms);
 }
 
+// ------------------------------------------------------------------- initials
+
+function buildInitialsGrid() {
+  if (!els.initials_grid) return;
+  const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+  els.initials_grid.innerHTML = letters.map(ch =>
+    `<button type="button" data-letter="${ch}" aria-label="Letter ${ch}">${ch}</button>`).join('');
+}
+
+function openInitials(target) {
+  state.initials.target = target;
+  const cur = target === 'result' ? (state.run ? state.run.entry.tag : '') : (els.tag_input ? els.tag_input.value : '');
+  const clean = sanitizeTag(cur);
+  state.initials.value = clean === 'GUEST' ? '' : clean.slice(0, 3);
+  renderInitials();
+  openModal('modal-initials');
+}
+
+function renderInitials() {
+  const v = state.initials.value;
+  const slots = els.initials_slots.querySelectorAll('.init-slot');
+  slots.forEach((slot, i) => {
+    slot.textContent = v[i] || '·';
+    slot.classList.toggle('filled', !!v[i]);
+    slot.classList.toggle('active', i === v.length);
+  });
+  els.initials_ok.disabled = v.length === 0;
+}
+
+function initialsPress(letter) {
+  if (state.initials.value.length >= 3) return;
+  state.initials.value += letter;
+  state.sfx.ui();
+  renderInitials();
+}
+
+function initialsDel() {
+  state.initials.value = state.initials.value.slice(0, -1);
+  state.sfx.ui();
+  renderInitials();
+}
+
+function applyInitials() {
+  const tag = state.initials.value;
+  if (!tag) return;
+  if (state.initials.target === 'result') {
+    if (!state.run) return;
+    els.res_tag_input.value = tag;
+    saveResultTag();
+  } else {
+    els.tag_input.value = tag;
+    state.sfx.ui();
+  }
+  closeModal('modal-initials');
+}
+
+// -------------------------------------------------------------- attract demo
+
+function clearIdleDemo() {
+  if (state.idleTimer) clearTimeout(state.idleTimer);
+  state.idleTimer = null;
+}
+
+function resetIdleDemo() {
+  clearIdleDemo();
+  if (state.screen !== 'attract' || state.demo) return;
+  state.idleTimer = setTimeout(maybeStartDemo, IDLE_DEMO_MS);
+}
+
+function maybeStartDemo() {
+  state.idleTimer = null;
+  if (state.screen !== 'attract' || state.demo) return;
+  if (document.querySelector('.modal.open') || document.hidden) { resetIdleDemo(); return; }
+  startDemo();
+}
+
+function startDemo() {
+  if (state.demo) return;
+  if (!state.demoRenderer) state.demoRenderer = new ArenaRenderer(els.demo_canvas);
+  const renderer = state.demoRenderer;
+  renderer.reset();
+  const daily = state.settings.dailySeed !== false;
+  const seed = daily ? dailySeed(dayKey()) : randomSeed();
+  els.demo_course.textContent = daily ? "TODAY'S COURSE" : 'OPEN COURSE';
+  els.demo_score.textContent = '0';
+  els.demo_overlay.innerHTML = '';
+  els.attract_demo.hidden = false;
+  state.demo = {
+    engine: new ArenaEngine(seed),
+    bot: new LiveBot(seed, DEMO_PROFILE),
+    renderer, seed, t0: performance.now(), raf: 0, overlayKey: '', score: 0,
+  };
+  requestAnimationFrame(() => {
+    renderer.resize();
+    if (state.demo) state.demo.raf = requestAnimationFrame(demoLoop);
+  });
+}
+
+function restartDemoRun() {
+  const d = state.demo;
+  if (!d) return;
+  d.seed = state.settings.dailySeed !== false ? dailySeed(dayKey()) : randomSeed();
+  d.engine = new ArenaEngine(d.seed);
+  d.bot = new LiveBot(d.seed, DEMO_PROFILE);
+  d.renderer.reset();
+  d.t0 = performance.now();
+  d.overlayKey = '';
+  d.score = 0;
+  els.demo_overlay.innerHTML = '';
+  els.demo_score.textContent = '0';
+  d.raf = requestAnimationFrame(demoLoop);
+}
+
+function setDemoOverlay(html) {
+  const d = state.demo;
+  if (!d || d.overlayKey === html) return;
+  d.overlayKey = html;
+  els.demo_overlay.innerHTML = html;
+}
+
+function handleDemoEvents(evs) {
+  const d = state.demo;
+  if (!d) return;
+  for (const ev of evs) {
+    d.renderer.onEvent(ev);
+    const c = calloutFor(ev);
+    if (c) setDemoOverlay(c.html);
+  }
+}
+
+function demoLoop(now) {
+  const d = state.demo;
+  if (!d) return;
+  const t = Math.max(0, now - d.t0);
+  const evs = d.engine.step(t);
+  if (evs.length) handleDemoEvents(evs);
+  d.bot.observe(d.engine);
+  const inp = d.bot.due(t);
+  if (inp) {
+    const more = d.engine.input(t, { kind: inp.kind, x: inp.x, y: inp.y });
+    if (more.length) handleDemoEvents(more);
+  }
+  d.renderer.render(d.engine, t, { ghost: false });
+  const score = d.engine.totalScore();
+  if (score !== d.score) {
+    d.score = score;
+    els.demo_score.textContent = fmt(score);
+  }
+  if (d.engine.completed && t > d.engine.endT + 1700) {
+    restartDemoRun();
+    return;
+  }
+  d.raf = requestAnimationFrame(demoLoop);
+}
+
+function stopDemo() {
+  const d = state.demo;
+  if (!d) return;
+  state.demo = null;
+  cancelAnimationFrame(d.raf);
+  els.attract_demo.hidden = true;
+  els.demo_overlay.innerHTML = '';
+  d.renderer.reset();
+}
+
 // --------------------------------------------------------------------- events
 
 function bindEvents() {
@@ -968,6 +1247,25 @@ function bindEvents() {
   els.btn_board_a.addEventListener('click', () => { state.sfx.ui(); showScreen('board'); });
   els.btn_display_a.addEventListener('click', openDisplayWindow);
   els.btn_display_b.addEventListener('click', openDisplayWindow);
+  els.btn_daily.addEventListener('click', toggleDailySeed);
+  els.btn_initials.addEventListener('click', () => { state.sfx.ui(); openInitials('attract'); });
+  els.btn_initials_r.addEventListener('click', () => { state.sfx.ui(); openInitials('result'); });
+  els.initials_grid.addEventListener('click', (e) => {
+    const b = e.target.closest('button[data-letter]');
+    if (b) initialsPress(b.getAttribute('data-letter'));
+  });
+  els.initials_del.addEventListener('click', initialsDel);
+  els.initials_clear.addEventListener('click', () => { state.initials.value = ''; state.sfx.ui(); renderInitials(); });
+  els.initials_ok.addEventListener('click', applyInitials);
+
+  // idle auto-play demo: any activity on the attract screen resets the timer
+  const activity = () => {
+    if (state.demo) stopDemo();
+    if (state.screen === 'attract') resetIdleDemo();
+  };
+  for (const evt of ['pointerdown', 'keydown', 'input', 'focusin']) {
+    document.addEventListener(evt, activity, true);
+  }
 
   // game
   els.arena_canvas.addEventListener('pointerdown', onArenaPointer);
@@ -1085,6 +1383,13 @@ function bindEvents() {
     const tagName = (tgt && tgt.tagName) || '';
     const typing = tagName === 'INPUT' || tagName === 'TEXTAREA' || (tgt && tgt.isContentEditable);
 
+    // On-screen initials picker accepts the keyboard too
+    if (document.getElementById('modal-initials').classList.contains('open') && !typing) {
+      if (/^[a-zA-Z]$/.test(e.key)) { e.preventDefault(); initialsPress(e.key.toUpperCase()); return; }
+      if (e.key === 'Backspace') { e.preventDefault(); initialsDel(); return; }
+      if (e.key === 'Enter') { e.preventDefault(); applyInitials(); return; }
+    }
+
     if (e.key === 'Escape') {
       const open = document.querySelector('.modal.open');
       if (open) { closeModal(open.id); return; }
@@ -1148,6 +1453,7 @@ function boot() {
   state.renderer = new ArenaRenderer(els.arena_canvas);
   state.renderer.reducedMotion = !!state.settings.reducedMotion;
   buildModeCards();
+  buildInitialsGrid();
   bindEvents();
   renderAttract();
   applySettings();
@@ -1163,6 +1469,12 @@ function boot() {
       const t = sanitizeTag(qtag);
       els.tag_input.value = t === 'GUEST' ? '' : t;
     }
+    const challenge = parseChallenge(location.search);
+    if (challenge && challenge.score !== null) {
+      els.challenge_banner.hidden = false;
+      const who = challenge.tag ? `<b>${escapeHtml(challenge.tag)}</b> SCORED` : 'SOMEONE SCORED';
+      els.challenge_banner.innerHTML = `<span class="k">CHALLENGE LINK</span> ${who} <b>${fmt(challenge.score)}</b> ON THIS COURSE — BEAT IT ▸`;
+    }
   }
 
   registerServiceWorker();
@@ -1177,6 +1489,11 @@ function boot() {
     getBoard: () => state.board,
     getReplay: () => state.replay,
     getSettings: () => state.settings,
+    getDaily: () => ({ seed: dailySeed(dayKey()), ghost: ghostForDay(state.board, dayKey()), dailyMode: state.settings.dailySeed !== false }),
+    getGhost: () => (state.ghost ? { tag: state.ghost.entry.tag, score: state.ghost.runner.score(), entryScore: state.ghost.entry.score } : null),
+    getDemo: () => (state.demo ? { running: true, t: performance.now() - state.demo.t0, phase: state.demo.engine.phase, score: state.demo.score, seed: state.demo.seed } : { running: false }),
+    openInitials,
+    shareUrlFor,
     startRun,
     goAttract,
     showScreen,

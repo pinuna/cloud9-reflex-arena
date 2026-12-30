@@ -31,7 +31,14 @@ Why three skills instead of one? The judging criteria reward **Quality of the Id
 
 ### Round flow
 
-`FLICK (20 s)` → **1.7 s transition banner** announcing the next round and its one-line rule → `REACT (5 trials)` → **1.7 s banner** → `STEAL (6 reps)` → **result screen** (score count-up, tier, breakdown, rank, share card / replay / board). In the automated test runs the complete run lasted **51.1 s (desktop)** and **52.2 s (mobile)** — comfortably under the 3-minute limit.
+`FLICK (20 s)` → **1.7 s transition banner** announcing the next round and its one-line rule → `REACT (5 trials)` → **1.7 s banner** → `STEAL (6 reps)` → **result screen** (score count-up, tier, breakdown, rank, share card / replay / board). In the automated test runs the complete run lasted **51–54 s** — comfortably under the 3-minute limit.
+
+### v1.1 — Daily Seed + Ghost Duel, take-home QR card, auto-play booth mode
+
+- **Daily Seed**: every calendar day hashes to one 32-bit course seed (`dailySeed('YYYY-MM-DD')`, FNV-1a over the day key). By default every player at the booth plays the same target order, REACT delays and STEAL windows that day (the attract screen shows `TODAY'S COURSE #…`; a toggle switches to a random seed). Ties on the daily course are genuinely comparable, and the booth can announce "today's course" over the PA.
+- **Ghost Duel**: the highest-scoring run recorded today on the daily course becomes "today's ghost". During a daily run the app runs a second, shadow `ArenaEngine(seed)` that consumes the ghost's recorded input log in lockstep (`js/ghost.js`); the HUD lane shows the ghost's live score on the left, your streak in the centre and your live delta (with a lead meter) on the right, while the canvas draws the ghost's violet cursor + trail and faint rings for its hits. At the finish the ghost is fast-forwarded to the end of its run and the result screen shows `VS GHOST · TAG score → GHOST BEATEN / N BEHIND`. No new engine code is needed: the ghost is exactly the deterministic replay player, running beside the live run.
+- **QR take-home skill card**: the 1080×1350 share card now embeds a QR code of the play/verify link `https://pinuna.github.io/cloud9-reflex-arena/?seed=<seed>&tag=<tag>&score=<score>`. The QR is generated on-device by a small dependency-free encoder (`js/qr.js`, byte mode, level M, versions 1–10, Reed–Solomon over GF(256), 8-mask penalty selection) so the booth stays offline. Scanning the card opens the site with a `CHALLENGE LINK · TAG SCORED n ON THIS COURSE — BEAT IT` banner and starts the same course (and its ghost) — the e2e suite decodes the card's QR pixels with OpenCV and asserts the URL matches.
+- **Attract auto-play + initials keypad**: after 5 s with no input on the attract screen, an AI bot (`js/demo.js`, a scripted "Pro" profile) plays today's course live behind an `AUTO DEMO · AI BOT` overlay with the real renderer and score readout; any touch returns to the menu. A touch-only 3-letter initials keypad (`A–Z`, DEL, CLEAR, OK) lets visitors set an arcade tag on a kiosk tablet without the OS keyboard, before or after a run.
 
 ## 3. Scoring & tier calibration (data-driven)
 
@@ -62,13 +69,16 @@ The first calibration pass showed FLICK dominating the total (a high-skill bot e
 ### Fairness & determinism
 
 - Reaction time is measured from the render-loop timestamp of the GO event to the pointer/space event (`performance.now()`), so it includes the player's own reaction only — no animation-frame quantisation beyond one frame.
-- Every run uses a fresh 32-bit seed (`crypto.getRandomValues`); target positions, REACT delays and STEAL window centres are drawn from a seeded `mulberry32` PRNG inside the engine. `?seed=…` reproduces any run (used by the e2e tests).
+- Every run uses a fresh 32-bit seed (`crypto.getRandomValues`) or today's daily seed; target positions, REACT delays and STEAL window centres are drawn from a seeded `mulberry32` PRNG inside the engine. `?seed=…` reproduces any run (used by the e2e tests and by the QR challenge links).
 - Input times and coordinates are quantised to 2 decimals before they are both **applied** and **stored**, so a live run and its replay are bit-for-bit identical (asserted in the unit tests).
 
 ## 4. Booth-readiness
 
 | Requirement | Implementation |
 |---|---|
+| Idle attraction (v1.1) | After 5 s idle on the attract screen the **AI auto-play demo** takes over the full screen: the bot plays today's course in real time with the live renderer, score and callouts. Any touch returns to the attract menu. |
+| Zero-keyboard kiosks (v1.1) | The 3-letter **initials keypad** sets a player tag with big touch keys (`A–Z`, DEL, CLEAR, OK) — no OS keyboard needed on a tablet booth. |
+| Take-home result (v1.1) | The share card carries a **QR code** of the `?seed=…&tag=…&score=…` link, so a visitor's phone opens the same course as a challenge (`CHALLENGE LINK … BEAT IT`). |
 | Reset cleanly between players | Result screen has a 25-second **auto-reset countdown** back to the attract screen; the countdown is held while a modal (replay / share / settings) is open or the tab is hidden, and restarted when the player interacts. Starting a new run clears the canvas effects, HUD cache and tag field. |
 | Stay responsive during sustained use | No counts are unbounded: top 50 entries in `localStorage`, particles/floaters are culled by age every frame, canvas is a single DPR-capped square (max 860 CSS px), all module code is loaded once. e2e measured 51–52 s runs with zero console errors. |
 | No Wi-Fi / unreliable event network | Everything is local: fonts, icons, audio (WebAudio synthesis), artwork (SVG/canvas) and data (`localStorage`). A service worker caches the app shell after the first visit (network-first with a 1.5 s timeout, then cache) and the manifest makes it installable. The leaderboard works from `localStorage`; the second-monitor display syncs via `BroadcastChannel` + `storage` events — no server, no network. |
@@ -79,7 +89,7 @@ The first calibration pass showed FLICK dominating the total (a high-skill bot e
 
 ## 5. Deterministic replay & integrity ("Instant Replay")
 
-Every saved run stores `{ seed, inputs: [[t, kind, x, y], …] }`. The replay player builds a fresh `ArenaEngine(seed)`, advances it on a virtual clock, feeds each recorded input at its original timestamp, draws the ghost cursor and click ripples over the same canvas renderer, and compares the recomputed final score with the leaderboard entry: only then does it display **REPLAY VERIFIED ✓**. This is the booth's "how did they do that?" moment and a small integrity check that leaderboard scores really came from a legal input timeline.
+Every saved run stores `{ seed, inputs: [[t, kind, x, y], …] }`. The replay player builds a fresh `ArenaEngine(seed)`, advances it on a virtual clock, feeds each recorded input at its original timestamp, draws the ghost cursor and click ripples over the same canvas renderer, and compares the recomputed final score with the leaderboard entry: only then does it display **REPLAY VERIFIED ✓**. This is the booth's "how did they do that?" moment and a small integrity check that leaderboard scores really came from a legal input timeline. The **Ghost Duel** (v1.1) is the same mechanism used live: a second engine replays today's best run beside the player's run, which is why the ghost can never "cheat" — it is a verified input log on the same seed.
 
 - Unit test: *"replay from seed + recorded inputs reproduces the run exactly"* compares the total, FLICK breakdown, and every REACT and STEAL result.
 - e2e test: opens the replay from the result screen, fast-forwards to the end and asserts the overlay text contains `REPLAY VERIFIED` and the original score.
@@ -92,22 +102,24 @@ Every saved run stores `{ seed, inputs: [[t, kind, x, y], …] }`. The replay pl
 
 ## 7. Testing methodology
 
-1. **30 in-browser unit tests** (`tests/unit.html`) — PRNG determinism, scoring helpers, tier thresholds, each engine rule (first spawn, hit scoring, miss click, streak multiplier, round end, early click, timeout, STEAL expiry/centre strike, idle run duration), scripted-bot full run, **exact replay reproduction**, same-seed byte-equality, skill ordering, input-code round-trip, tag sanitising, leaderboard sort/ties/top-50/today filter/tag edit/CSV/clear.
+1. **39 in-browser unit tests** (`tests/unit.html`) — PRNG determinism, scoring helpers, tier thresholds, each engine rule (first spawn, hit scoring, miss click, streak multiplier, round end, early click, timeout, STEAL expiry/centre strike, idle run duration), scripted-bot full run, **exact replay reproduction**, same-seed byte-equality, skill ordering, input-code round-trip, tag sanitising, leaderboard sort/ties/top-50/today filter/tag edit/CSV/clear — plus the v1.1 set: daily seed stability, ghost selection on the daily course, verdict copy, challenge-link round-trip, `GhostRunner` replaying a recorded run to the same score (and its FLICK checkpoint), the `LiveBot` auto-play bot completing a real run, QR matrix shape/finder patterns/determinism and QR version selection.
 2. **Calibration harness** (`tests/simulate.html`) — 6 profiles × 24 runs for tier tuning (saved JSON).
-3. **56-check end-to-end booth test** (`tests/e2e.py`, Playwright + Chromium) — real mouse, keyboard and touch input across desktop (1440×900) and mobile (390×844): full run → result → tag edit → replay + verification → share card PNG + download → board tabs → attract preview → settings (reduced motion, CSV export) → booth display on 1920×1080 → live cross-tab update → persistence after reload → no overflow → zero console/page errors. Screenshots in `docs/screenshots/`, report in `tests/e2e-report.json`.
-4. **PyCharm Community 2025.3 static inspection** — headless CLI with the project audit profile; 979 → 289 findings after fixing the real ones; details in [`JETBRAINS_EVIDENCE.md`](JETBRAINS_EVIDENCE.md).
+3. **76-check end-to-end booth test** (`tests/e2e.py`, Playwright + Chromium) — real mouse, keyboard and touch input across desktop (1440×900) and mobile (390×844): full run → result → tag edit → replay + verification → share card PNG + download → board tabs → attract preview → settings (reduced motion, CSV export) → booth display on 1920×1080 → live cross-tab update → persistence after reload → no overflow → zero console/page errors; and the v1.1 flow: daily-seed row + toggle, initials keypad → tag, ghost injection via the real bot, ghost duel HUD + live delta, idle auto-play demo (starts after ~5 s, covers the viewport, touch exits), QR decoded from the rendered card with OpenCV, challenge link banner + same-course start. Screenshots in `docs/screenshots/`, report in `tests/e2e-report.json`.
+4. **PyCharm Community 2025.3 static inspection** — headless CLI with the project audit profile; 979 → 289 findings after fixing the real ones (v1.0.1) and a v1.1 re-audit at 381 findings with 0 new actionable items (two false-positive classes grew with the new CSS/els fields); details in [`JETBRAINS_EVIDENCE.md`](JETBRAINS_EVIDENCE.md).
 
 ## 8. What we would do next
 
-- **Optional online layer**: the game is intentionally local-first; a Cloud9-hosted relay could merge booth boards across venues into a global daily board without changing gameplay (the entry format is already portable JSON).
+- **Optional online layer**: the game is intentionally local-first; a Cloud9-hosted relay could merge booth boards across venues into a global daily board without changing gameplay (the entry format is already portable JSON, and the daily seed + ghost already define a shared course).
 - **More drills**: e.g. a tracking/trace mode or a two-target "double-tap" FLICK variant; the engine already supports adding a mode as a phase.
+- **2P hot-seat**: the same daily seed already makes two runs directly comparable — a two-player pass-the-tablet mode is a small UI layer on top.
+- **Real field data**: a booth pilot with anonymous run counts / retry rates on top of the on-device CSV export.
 - **Sound/voice**: short original announcer lines, or an operator-configurable tournament timer ("beat the pro" challenge).
-- **Physical booth ideas**: printed QR card to the demo URL, a "beat the creator" ghost target using a recorded elite seed, and top-3 name callouts on the display monitor.
-- **AI workflow**: with a JetBrains AI license (e.g. Junie or JetBrains Air) the same PyCharm inspection loop could run continuously inside the editor; see [`AI_SHOWCASE.md`](AI_SHOWCASE.md).
+- **AI workflow**: JetBrains Air + Junie Lite (free) or a non-commercial WebStorm/Rider license could run the same inspection loop continuously inside the editor; see [`AI_SHOWCASE.md`](AI_SHOWCASE.md).
 
 ## 9. Limitations (honest list)
 
-- Leaderboards and replays are per-device (localStorage). Two booth devices don't share a board without an added relay (deliberate trade-off for offline reliability).
+- Leaderboards and replays are per-device (localStorage). Two booth devices don't share a board without an added relay (deliberate trade-off for offline reliability). The daily seed and ghost are therefore per-device as well: "today's ghost" is today's best run on that device, and a QR challenge link works on any device because it carries the seed.
+- The ghost Duel needs at least one completed run on today's daily course; until then the attract screen shows `NO GHOST YET — SET THE PACE`.
 - The display mode requires a second window/tab on the same browser profile (same origin) to sync; a separate machine won't see it.
 - Touch latency varies by device; the game uses `pointerdown` (not `click`) to keep response immediate.
 - The headless PyCharm audit run could not attach a Python SDK, so three `PyInterpreterInspection` notes remain (environmental, not code).

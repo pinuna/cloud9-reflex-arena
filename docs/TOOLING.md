@@ -4,7 +4,17 @@
 **JetBrains tool used:** **PyCharm Community 2025.3** (Build #PY-253.28294.336, JetBrains Runtime 21.0.8, Linux x64)
 **License:** free and open-source JetBrains Community edition (Apache 2.0) — downloaded from the official JetBrains release archive; **no paid license, no trial code, no payment**. (The hackathon's All Products Pack / AI Ultimate codes were out of supply as of 2026-12-29 per the Official Rules, so the Community IDE was the no-cost JetBrains tool.)
 
-The rule asks for at least one JetBrains tool — a JetBrains IDE (IntelliJ IDEA, PyCharm, WebStorm, Rider, DataGrip), JetBrains Air, or AI Coding Agent Junie. We used **PyCharm Community** as the project's IDE configuration and as the **static code-analysis gate** for the whole repository (HTML, CSS, ES-module JavaScript, and the Python test/tooling scripts).
+The rule asks for at least one JetBrains tool — a JetBrains IDE (IntelliJ IDEA, PyCharm, WebStorm, Rider, DataGrip), JetBrains Air, or AI Coding Agent Junie. We used **PyCharm Community** as the project's IDE configuration and as the **static code-analysis gate** for the whole repository (HTML, CSS, ES-module JavaScript, and the Python test/tooling scripts), and committed the project's run configurations under [`.idea/runConfigurations/`](../.idea/runConfigurations) so the local server and both e2e suites launch from the IDE with one click.
+
+### Free JetBrains options — accurate facts (v1.1 correction)
+
+An earlier version of this file said that Junie, JetBrains Air and other JetBrains IDEs were "not available without cost". That was inaccurate and is corrected here:
+
+- **Junie Lite is free for every JetBrains account** (no card required) and works in JetBrains Air and the Junie CLI — JetBrains' product page listed the Junie Lite offer as valid until 31 Dec 2026, and the Junie docs describe the free Lite tier as the entry tier (`junie.jetbrains.com/docs/junie-lite.html`).
+- **WebStorm and Rider are free for non-commercial use** (`jetbrains.com/non-commercial/`) — Rider is the IDE Category 3 "highly recommends" for game development.
+- **PyCharm Community** (the tool actually used here) is free and open source (Apache 2.0) with no account at all.
+
+This build ran in an offline headless container that already had PyCharm Community 2025.3 installed and could run its CLI inspection end-to-end, so it stayed with that tool and does not claim Junie / Air / WebStorm / Rider usage. The free options above are recorded so judges and readers have the correct cost picture.
 
 ## What PyCharm did, step by step
 
@@ -15,6 +25,8 @@ The rule asks for at least one JetBrains tool — a JetBrains IDE (IntelliJ IDEA
 | 3. Triage & fixes driven by the report | The findings were read and the real ones fixed in the source: see the table below | Code changes in `js/app.js`, `js/engine.js`, `js/renderer.js`, `js/rng.js`, `js/audio.js`, `js/leaderboard.js`, `css/main.css`, `index.html`, `tests/unit.js`, `tests/e2e.py`, `tools/serve.py`, plus new shared modules `tests/bot.js` |
 | 4. Headless inspection (run 2, project audit profile) | `bin/pycharm.sh inspect <project> tools/pycharm/audit-profile.xml <out>` — profile lists the 18 code-quality inspections relevant to this repo (JS unused symbols/imports/assignments, Css redundant unit / non-integer px / unused selector, RequiredAttributes, HtmlUnknownAttribute, JSCheckFunctionSignatures, UnnecessaryLocalVariableJS, UnnecessaryReturnJS, Py unused imports/local/unbound-local/unresolved references) and switches spell/style-checking off | 12 report files; unused-local-symbols 4→0, unused imports 11→5, unused assignments 4→1, CSS unit/length warnings 5→0, Python lint warnings 3→0, RequiredAttributes 1→0, redundant returns 2→0 |
 | 5. Final audit (after the last cleanup, fresh index) | Same command after clearing PyCharm's index cache (`system/`) so every edited file was re-analysed from disk | **289 findings total**, none of them actionable defects — details in [`JETBRAINS_EVIDENCE.md`](JETBRAINS_EVIDENCE.md) and [`docs/evidence/pycharm/summary.json`](evidence/pycharm/summary.json) |
+| 6. **v1.1 re-audit** (after Daily Seed + Ghost Duel, QR share card, auto-play demo, initials keypad and the run configurations) | Same `inspect` command on the v1.1 tree (`docs/evidence/pycharm/final-v11/`) | **381 findings, 0 new actionable** — the growth is two false-positive classes: `CssNoGenericFontName` 83→166 (new CSS rules use the same `var(--font-*)` custom properties, which the analyser cannot follow) and `JSUnresolvedReference` 131→141 (new runtime-built `els.*` fields). Unused symbols/imports/assignments stay at 0 |
+| 7. IDE run configurations | [`.idea/runConfigurations/`](../.idea/runConfigurations): `Serve booth (localhost:8000)` → `tools/serve.py 8000`; `E2E booth test (local server)` → `tests/e2e.py`; `E2E booth test (live GitHub Pages)` → `tests/e2e.py --url https://pinuna.github.io/cloud9-reflex-arena/` | Three shared Python run configurations committed with the project model, so the booth server and both test suites run from the IDE Run gutter |
 
 ### Findings PyCharm caught → fixes applied
 
@@ -35,8 +47,8 @@ The rule asks for at least one JetBrains tool — a JetBrains IDE (IntelliJ IDEA
 
 | Finding | Count | Why it is not a defect |
 |---|---|---|
-| `JSUnresolvedReference` | 131 | PyCharm cannot statically see the property names of the runtime-built `els` lookup table (`els = {}` filled from an id list, e.g. `els.arena_overlay`) or the prefixed `webkitAudioContext`; behaviour is covered by 29 unit tests and 45 e2e checks |
-| `CssNoGenericFontName` | 83 | The generic family is inside the CSS custom properties (`--font-display: … sans-serif`); the static analyser cannot follow `var()` |
+| `JSUnresolvedReference` | 141 (v1.1) | PyCharm cannot statically see the property names of the runtime-built `els` lookup table (`els = {}` filled from an id list, e.g. `els.arena_overlay`, `els.demo_canvas`) or the prefixed `webkitAudioContext`; behaviour is covered by 39 unit tests and 76 e2e checks |
+| `CssNoGenericFontName` | 166 (v1.1) | The generic family is inside the CSS custom properties (`--font-display: … sans-serif`); the static analyser cannot follow `var()` |
 | `CssUnusedSymbol` | 36 | Selectors applied from JavaScript template strings (board rows, replay buttons, callout variants) are invisible to the CSS analyser |
 | `CssInvalidPropertyValue` 2 + `HtmlUnknownAttribute` 1 | 3 | False positives from an inline `style="background:${tier.color}"` inside a JS template literal, reported as `EXTERNAL_FRAGMENT` |
 | `JSUnusedGlobalSymbols` | 19 | The `window.__CRA__` automation surface and the in-memory `localStorage` test double are consumed by `tests/e2e.py` / `tests/unit.js`, not by app code |
@@ -55,8 +67,8 @@ $PYCHARM_HOME/bin/pycharm.sh inspect \
     /tmp/pycharm-out
 ```
 
-Raw inspection XML of the final run is committed under [`docs/evidence/pycharm/final/`](evidence/pycharm/final), with the before/after summary in [`docs/evidence/pycharm/summary.json`](evidence/pycharm/summary.json) and a rendered report screenshot in [`docs/screenshots/16-pycharm-inspection-report.png`](screenshots/16-pycharm-inspection-report.png).
+Raw inspection XML of the v1.0.1 final run is committed under [`docs/evidence/pycharm/final/`](evidence/pycharm/final) and of the v1.1 re-audit under [`docs/evidence/pycharm/final-v11/`](evidence/pycharm/final-v11), with the before/after summary in [`docs/evidence/pycharm/summary.json`](evidence/pycharm/summary.json) and a rendered report screenshot in [`docs/screenshots/16-pycharm-inspection-report.png`](screenshots/16-pycharm-inspection-report.png).
 
 ## Honest note on how the code was written
 
-The game code was authored in this build by an AI coding assistant writing the files directly (see [`AI_SHOWCASE.md`](AI_SHOWCASE.md)); **PyCharm Community was the JetBrains IDE that defined the project model and performed the static-analysis review loop** that found and drove the cleanup of real defects (unused symbols, redundant code, CSS/Python lint, duplicated PRNG/bot logic). No Junie, JetBrains Air, or paid JetBrains licenses were used, because they were not available without cost in this environment — we did not claim them. Other free, non-JetBrains tools used alongside PyCharm: Python 3.12, Playwright + Chromium for the end-to-end booth test, Git and the GitHub CLI for publishing the repository and GitHub Pages.
+The game code was authored in this build by an AI coding assistant writing the files directly (see [`AI_SHOWCASE.md`](AI_SHOWCASE.md)); **PyCharm Community was the JetBrains IDE that defined the project model and performed the static-analysis review loop** that found and drove the cleanup of real defects (unused symbols, redundant code, CSS/Python lint, duplicated PRNG/bot logic), and `.idea/runConfigurations/` now carries the project's run configurations. **No Junie, JetBrains Air, WebStorm, Rider or paid JetBrains licenses were used in this build** — we do not claim them. They were not used because this build ran in an offline headless container that already had PyCharm Community installed (see the free-options note above for the accurate cost facts). Other free, non-JetBrains tools used alongside PyCharm: Python 3.12, Playwright + Chromium for the end-to-end booth test, ffmpeg/Python-PIL for the demo video, Git and the GitHub CLI for publishing the repository and GitHub Pages.

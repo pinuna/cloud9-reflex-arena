@@ -1,0 +1,213 @@
+<problems is_local_tool="true">
+<problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>1156</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnusedGlobalSymbols" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused global symbol</problem_class>
+  <description>Unused property getScreen</description>
+  <highlighted_element>getScreen</highlighted_element>
+  <language>JavaScript</language>
+  <offset>4</offset>
+  <length>9</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>1157</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnusedGlobalSymbols" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused global symbol</problem_class>
+  <description>Unused property getEngine</description>
+  <highlighted_element>getEngine</highlighted_element>
+  <language>JavaScript</language>
+  <offset>4</offset>
+  <length>9</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>1158</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnusedGlobalSymbols" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused global symbol</problem_class>
+  <description>Unused property getRenderer</description>
+  <highlighted_element>getRenderer</highlighted_element>
+  <language>JavaScript</language>
+  <offset>4</offset>
+  <length>11</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>1159</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnusedGlobalSymbols" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused global symbol</problem_class>
+  <description>Unused property getRun</description>
+  <highlighted_element>getRun</highlighted_element>
+  <language>JavaScript</language>
+  <offset>4</offset>
+  <length>6</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>1160</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnusedGlobalSymbols" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused global symbol</problem_class>
+  <description>Unused property getBoard</description>
+  <highlighted_element>getBoard</highlighted_element>
+  <language>JavaScript</language>
+  <offset>4</offset>
+  <length>8</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>1161</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnusedGlobalSymbols" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused global symbol</problem_class>
+  <description>Unused property getReplay</description>
+  <highlighted_element>getReplay</highlighted_element>
+  <language>JavaScript</language>
+  <offset>4</offset>
+  <length>9</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>1162</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnusedGlobalSymbols" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused global symbol</problem_class>
+  <description>Unused property getSettings</description>
+  <highlighted_element>getSettings</highlighted_element>
+  <language>JavaScript</language>
+  <offset>4</offset>
+  <length>11</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>1163</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnusedGlobalSymbols" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused global symbol</problem_class>
+  <description>Unused property startRun</description>
+  <highlighted_element>startRun</highlighted_element>
+  <language>ECMAScript 6</language>
+  <offset>4</offset>
+  <length>8</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>1164</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnusedGlobalSymbols" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused global symbol</problem_class>
+  <description>Unused property goAttract</description>
+  <highlighted_element>goAttract</highlighted_element>
+  <language>ECMAScript 6</language>
+  <offset>4</offset>
+  <length>9</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>1165</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnusedGlobalSymbols" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused global symbol</problem_class>
+  <description>Unused property showScreen</description>
+  <highlighted_element>showScreen</highlighted_element>
+  <language>ECMAScript 6</language>
+  <offset>4</offset>
+  <length>10</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>1166</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnusedGlobalSymbols" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused global symbol</problem_class>
+  <description>Unused property enterDisplay</description>
+  <highlighted_element>enterDisplay</highlighted_element>
+  <language>JavaScript</language>
+  <offset>4</offset>
+  <length>12</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>1167</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnusedGlobalSymbols" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused global symbol</problem_class>
+  <description>Unused property openReplay</description>
+  <highlighted_element>openReplay</highlighted_element>
+  <language>ECMAScript 6</language>
+  <offset>4</offset>
+  <length>10</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>1168</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnusedGlobalSymbols" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused global symbol</problem_class>
+  <description>Unused property openShare</description>
+  <highlighted_element>openShare</highlighted_element>
+  <language>ECMAScript 6</language>
+  <offset>4</offset>
+  <length>9</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>1169</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnusedGlobalSymbols" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused global symbol</problem_class>
+  <description>Unused property renderBoard</description>
+  <highlighted_element>renderBoard</highlighted_element>
+  <language>ECMAScript 6</language>
+  <offset>4</offset>
+  <length>11</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>1171</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnusedGlobalSymbols" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused global symbol</problem_class>
+  <description>Unused property setTag</description>
+  <highlighted_element>setTag</highlighted_element>
+  <language>JavaScript</language>
+  <offset>4</offset>
+  <length>6</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>1172</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnusedGlobalSymbols" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused global symbol</problem_class>
+  <description>Unused property flushSave</description>
+  <highlighted_element>flushSave</highlighted_element>
+  <language>JavaScript</language>
+  <offset>4</offset>
+  <length>9</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/tests/unit.js</file>
+  <line>303</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/tests/unit.js" />
+  <problem_class id="JSUnusedGlobalSymbols" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused global symbol</problem_class>
+  <description>Unused property getItem</description>
+  <highlighted_element>getItem</highlighted_element>
+  <language>JavaScript</language>
+  <offset>4</offset>
+  <length>7</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/tests/unit.js</file>
+  <line>304</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/tests/unit.js" />
+  <problem_class id="JSUnusedGlobalSymbols" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused global symbol</problem_class>
+  <description>Unused property setItem</description>
+  <highlighted_element>setItem</highlighted_element>
+  <language>JavaScript</language>
+  <offset>4</offset>
+  <length>7</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/tests/unit.js</file>
+  <line>305</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/tests/unit.js" />
+  <problem_class id="JSUnusedGlobalSymbols" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Unused global symbol</problem_class>
+  <description>Unused property removeItem</description>
+  <highlighted_element>removeItem</highlighted_element>
+  <language>JavaScript</language>
+  <offset>4</offset>
+  <length>10</length>
+</problem>
+</problems>

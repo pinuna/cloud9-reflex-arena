@@ -9,3 +9,7 @@ export {
   sanitizeTag, dayKey, loadBoard, saveBoard, addEntry, updateEntryTag, clearBoard,
   topEntries, rankInBoard, exportCsv, timeAgo, onBoardChange, emptyBoard,
 } from '../js/leaderboard.js';
+export { dailySeed, isDailySeed, ghostForDay, ghostVerdict, shareUrlFor, parseChallenge } from '../js/daily.js';
+export { GhostRunner } from '../js/ghost.js';
+export { encodeQr, qrVersionFor, QR_MAX_BYTES } from '../js/qr.js';
+export { LiveBot, DEMO_PROFILE } from '../js/demo.js';

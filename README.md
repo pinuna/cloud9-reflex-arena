@@ -1,16 +1,20 @@
 # Cloud9 Reflex Arena
 
 **AIM. REACT. STEAL.** — a juicy ~60-second booth mini-game for Cloud9 event booths.
-One run, three pro-gamer micro-skills (flick aim, reaction time, timing precision), a local live leaderboard, instant deterministic replays and a share card. No Wi-Fi required.
+One run, three pro-gamer micro-skills (flick aim, reaction time, timing precision), a **Daily Seed + Ghost Duel** against today's #1 run, a **QR take-home skill card**, an **AI auto-play attract mode**, a local live leaderboard, instant deterministic replays and a share card. No Wi-Fi required — **v1.1.0**.
 
 Built for the **Cloud9 × JetBrains: Sky's The Limit Hackathon 2026** — **Category 3: Event Mini Game**.
 
 [![Live demo](https://img.shields.io/badge/live%20demo-pinuna.github.io%2Fcloud9--reflex--arena-35c8ff)](https://pinuna.github.io/cloud9-reflex-arena/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-ffd24a)](LICENSE)
-[![Tests](https://img.shields.io/badge/tests-30%20unit%20%2B%2056%20e2e%20checks-4dffa6)](tests/e2e-report.json)
+[![Tests](https://img.shields.io/badge/tests-39%20unit%20%2B%2076%20e2e%20checks-4dffa6)](tests/e2e-report.json)
 [![PyCharm](https://img.shields.io/badge/built%20%26%20inspected%20with-PyCharm%20Community%202025.3-21d789)](docs/JETBRAINS_EVIDENCE.md)
 
 ![Cloud9 Reflex Arena — attract screen](docs/screenshots/01-attract-desktop.png)
+
+| Daily Seed + Ghost Duel (v1.1) | QR take-home share card (v1.1) | Attract auto-play demo (v1.1) |
+|---|---|---|
+| ![Ghost Duel](docs/screenshots/02b-game-ghost-duel.png) | ![QR share card](docs/screenshots/share-card.png) | ![Auto demo](docs/screenshots/04b-attract-demo.png) |
 
 ## Live demo
 
@@ -53,11 +57,14 @@ The tiers were tuned with [`tests/simulate.html`](tests/simulate.html) (raw data
 
 ## Feature tour
 
+- **Daily Seed + Ghost Duel (v1.1)** — every day hashes to one shared course (`TODAY'S COURSE #…`); the best run on today's course becomes the ghost. During a daily run the ghost's recorded input log is replayed in lockstep on the same deterministic engine: the HUD lane shows the ghost's live score, its violet cursor + trail, and your live delta with a lead meter; the result screen declares `VS GHOST · TAG score → GHOST BEATEN / N BEHIND`. A toggle switches between the daily course and a random one.
+- **QR take-home skill card (v1.1)** — the 1080×1350 share card embeds a QR code of `…/?seed=<seed>&tag=<tag>&score=<score>`, drawn on-device with a dependency-free QR encoder (`js/qr.js`). Scanning it opens a `CHALLENGE LINK · TAG SCORED n ON THIS COURSE — BEAT IT` banner and starts the same course (with its ghost).
+- **Attract auto-play + arcade initials (v1.1)** — after 5 s idle the AI bot plays today's course full-screen (`AUTO DEMO · AI BOT`); any touch returns to the menu. A touch-only 3-letter initials keypad (`A–Z`, DEL, CLEAR, OK) sets a player tag without an OS keyboard.
 - **Complete booth loop** — attract screen → tag entry → 3-round run → clear score screen → auto-reset (25 s countdown, paused while any modal is open or the tab is hidden) back to the attract screen for the next player. "PLAY AGAIN" starts a fresh run in one click.
 - **Local-first leaderboard** — top 50 runs in `localStorage`, top 10 shown, **ALL-TIME** / **TODAY** tabs, per-entry replay button, `CLEAR BOARD` behind a two-step confirm. No accounts, no server, no network calls.
 - **Booth Display mode for a second monitor** — open `?display=1` (or **BOOTH DISPLAY MODE →** in the footer / settings). Shows a big "Top Challengers" board and a "SCORE TO BEAT" hero panel. New runs from another tab appear live via `BroadcastChannel` + `storage` events — still zero network — with a "NEW ENTRY · TAG · SCORE" toast.
 - **Instant deterministic replays** — every run stores a 32-bit seed and a compact input log (`[t, kind, x, y]`). The replay re-runs the same engine on a virtual clock, draws the ghost cursor over the canvas and **verifies the recomputed score equals the stored score** (`REPLAY VERIFIED ✓`). Play / pause / restart / skip to end.
-- **Share card** — a 1080×1350 PNG generated entirely on a canvas (no external images), with tier, score, breakdown, tag and URL. Download or native share (`navigator.share` with files) on supported devices.
+- **Share card** — a 1080×1350 PNG generated entirely on a canvas (no external images), with tier, score, breakdown, tag, URL and the **QR take-home link**. Download or native share (`navigator.share` with files) on supported devices.
 - **Juicy game feel** — particles, shockwave rings, floating score text, streak multiplier chip, screen shake (with a reduced-motion mode), WebAudio-synthesised hits/beeps/chimes (zero audio assets, no copyrighted music), haptics on supported phones.
 - **Accessible & responsive** — mouse, touch and keyboard (SPACE to strike/react, Enter to start/save, ESC to go back, M mute, F fullscreen), 44 px+ targets, focus rings, `prefers-reduced-motion` respected by default, portrait-first mobile layout and a landscape/desktop layout. No horizontal scroll at 390 px or 1440 px (checked in the e2e suite).
 - **Booth operator settings** — sound toggle, reduced motion, fullscreen, booth display, export all runs as CSV, reset leaderboard, keyboard reference.
@@ -97,10 +104,10 @@ All tests are runnable with Python 3 + Playwright (Chromium) and need no build s
 
 | Suite | Command | What it covers | Result |
 |---|---|---|---|
-| Unit tests (in-browser) | open `/tests/unit.html` or run e2e | 30 tests: PRNG determinism, scoring tables, tier thresholds, FLICK/REACT/STEAL engine rules, **FLICK top-right spawn safe zone across 300 seeds**, full bot run, **replay reproduces the run byte-for-byte**, tag sanitising, leaderboard sort/ties/top-50/today filter/CSV | **30 / 30 pass** |
+| Unit tests (in-browser) | open `/tests/unit.html` or run e2e | 39 tests: PRNG determinism, scoring tables, tier thresholds, FLICK/REACT/STEAL engine rules, **FLICK top-right spawn safe zone across 300 seeds**, full bot run, **replay reproduces the run byte-for-byte**, tag sanitising, leaderboard sort/ties/top-50/today filter/CSV, **daily seed + ghost selection + verdict, GhostRunner replay parity, LiveBot demo bot run, QR matrix/version tests** | **39 / 39 pass** |
 | Calibration | open `/tests/simulate.html` | 6 scripted skill profiles × 24 seeded runs → tier tuning data | see `docs/evidence/simulation-results.json` |
-| End-to-end booth test | `pip install playwright && playwright install chromium && python3 tests/e2e.py [--url https://pinuna.github.io/cloud9-reflex-arena/]` | Drives a real Chromium browser: desktop 1440×900 run with mouse + keyboard, mobile 390×844 run with touch taps, **FLICK combo lane above the arena + zero targets in the top-right safe zone (120 seeds)**, **STEAL STRIKE button below the arena in the bottom thumb zone + gauge drawn in the top band (canvas pixel check) + reps scored through the button**, result/tag edit, replay + verification, share card PNG + download, board tabs, attract preview, settings, CSV export, booth display + live cross-tab sync, persistence after reload, no horizontal overflow, zero console errors | **56 / 56 checks, 0 page errors** on the live site (`tests/e2e-report.json`) |
-| PyCharm static inspection | `bin/pycharm.sh inspect . tools/pycharm/audit-profile.xml out` | PyCharm Community 2025.3 headless code inspection (HTML/CSS/JS/Python) → see [`docs/JETBRAINS_EVIDENCE.md`](docs/JETBRAINS_EVIDENCE.md) | 979 → 289 findings after cleanup |
+| End-to-end booth test | `pip install playwright && playwright install chromium && python3 tests/e2e.py [--url https://pinuna.github.io/cloud9-reflex-arena/]` | Drives a real Chromium browser: desktop 1440×900 run with mouse + keyboard, mobile 390×844 run with touch taps, **FLICK combo lane above the arena + zero targets in the top-right safe zone (120 seeds)**, **STEAL STRIKE button below the arena in the bottom thumb zone + gauge drawn in the top band (canvas pixel check) + reps scored through the button**, result/tag edit, replay + verification, share card PNG + download, board tabs, attract preview, settings, CSV export, booth display + live cross-tab sync, persistence after reload, no horizontal overflow, zero console errors — **plus the v1.1 flow**: daily seed row/toggle, initials keypad → tag, ghost-injection via the real bot, Ghost Duel HUD + live delta, idle auto-play demo (~5 s), **QR decoded from the rendered share card with OpenCV**, challenge-link banner + same-course start | **76 / 76 checks, 0 page errors** (`tests/e2e-report.json`) |
+| PyCharm static inspection | `bin/pycharm.sh inspect . tools/pycharm/audit-profile.xml out` | PyCharm Community 2025.3 headless code inspection (HTML/CSS/JS/Python) → see [`docs/JETBRAINS_EVIDENCE.md`](docs/JETBRAINS_EVIDENCE.md) | 979 → 289 (v1.0.1) → 381 (v1.1, 0 new actionable) |
 
 Run the e2e suite against the deployed site with `python3 tests/e2e.py --url https://pinuna.github.io/cloud9-reflex-arena/`; screenshots land in `docs/screenshots/` and the JSON report in `tests/e2e-report.json`.
 
@@ -108,7 +115,8 @@ Run the e2e suite against the deployed site with `python3 tests/e2e.py --url htt
 
 - Desktop: enters tag `ACE`, starts a run with `?seed=424242`, plays **all three rounds with real `page.mouse.click` input** (FLICK targets, REACT click, and the STEAL STRIKE button — reads engine state to aim like a player would), verifies the combo lane / safe zone / thumb-zone layout checks, waits for the result screen, edits the tag, opens the replay, fast-forwards to **REPLAY VERIFIED**, generates + downloads the share card, opens the board, checks TODAY/ALL-TIME, opens the display page (1920×1080), injects a new run from another tab and verifies the live toast + hero update, then reloads to confirm persistence.
 - Mobile: fresh context at 390×844 with touch; plays the whole run with `touchscreen.tap` (FLICK targets, REACT, STEAL STRIKE button), checks the arena fits, checks the combo lane above the arena, no target in the top-right safe zone, the STRIKE button below the arena in the bottom thumb zone, the gauge drawn in the top band of the canvas (gold-pixel check), checks no horizontal overflow on every screen, opens the board and clears it through the custom confirm dialog.
-- Live-site run results (`tests/e2e-report.json`, base `https://pinuna.github.io/cloud9-reflex-arena`, 2026-12-30): desktop score **12,500 (ELITE)** in 51.1 s (59 inputs), mobile score **9,953 (PRO)** in 52.2 s (48 touch inputs). The same suite also passed 56/56 on the local server before deployment.
+- v1.1: fresh context at 1440×900; checks the daily-seed row + toggle, picks `ACE` on the on-screen initials keypad, injects today's ghost by running the real scripted bot on the daily seed, starts the default (daily) run, verifies the Ghost Duel HUD/ghost score/live delta after real mouse hits, lets the attract screen idle into the auto-play demo and touches it away, renders a share card and **decodes its QR with OpenCV** to assert the exact challenge URL, then opens `?seed=<daily>&tag=ACE&score=12345` and checks the challenge banner + same-course start.
+- Live-site run results (`tests/e2e-report.json`, base `https://pinuna.github.io/cloud9-reflex-arena`, 2026-12-30): desktop score **13,416 (ELITE)** in 51.6 s (60 inputs), mobile score **9,987 (PRO)** in 53.6 s (50 touch inputs); ghost run score 8,652. The same suite also passed 76/76 on the local server before deployment.
 
 ## How it works
 
@@ -121,7 +129,11 @@ js/engine.js          Deterministic state machine: FLICK → REACT → STEAL, in
 js/renderer.js        Canvas 2D renderer in a logical 1000×1000 space (live + replay + FX)
 js/audio.js           Synthesised WebAudio SFX (zero audio files)
 js/leaderboard.js     localStorage board, ranking, today filter, CSV export, tab sync
-js/sharecard.js       1080×1350 canvas share card + PNG blob
+js/sharecard.js       1080×1350 canvas share card + QR take-home link + PNG blob
+js/qr.js              dependency-free QR encoder (byte mode, level M, v1–10, Reed–Solomon)
+js/daily.js           daily seed, today's ghost selection, ghost verdict, challenge links
+js/ghost.js           Ghost Duel runtime (replays today's #1 run in lockstep)
+js/demo.js            attract auto-play bot (scripted "Pro" profile)
 js/app.js             Screens, HUD, replay player, modals, settings, keyboard, boot
 sw.js                 Service worker (network-first 1.5 s → cached app shell)
 manifest.webmanifest  PWA manifest + icons
@@ -129,7 +141,7 @@ tests/                unit.html/unit.js, bot.js, simulate.html/js, helpers.js, e
 tools/                serve.py, make_assets.py, og.html, icon.html, pycharm/audit-profile.xml
 docs/                 METHODOLOGY, TOOLING, JETBRAINS_EVIDENCE, DEMO_VIDEO_SCRIPT, AI_SHOWCASE,
                       evidence/ (PyCharm reports, simulation data), screenshots/
-.idea/                PyCharm project config (module, VCS mapping, inspection profile)
+.idea/                PyCharm project config (module, VCS mapping, inspection profile, run configurations)
 ```
 
 ### The deterministic engine
@@ -152,14 +164,16 @@ No accounts, no analytics, no cookies, no third-party requests, no network calls
 
 ## JetBrains tooling
 
-The project was built and reviewed with **PyCharm Community 2025.3** (Build #PY-253.28294.336, JetBrains Runtime 21.0.8) — the free, open-source (Apache 2.0) JetBrains IDE, installed from the official JetBrains download with no paid license or payment. The hackathon's free All Products Pack / AI Ultimate codes were announced as out of supply on 2026-12-29, so the Community edition was the no-cost route.
+The project was built and reviewed with **PyCharm Community 2025.3** (Build #PY-253.28294.336, JetBrains Runtime 21.0.8) — the free, open-source (Apache 2.0) JetBrains IDE, installed from the official JetBrains download with no paid license or payment. The hackathon's free All Products Pack / AI Ultimate codes were announced as out of supply on 2026-12-29, so the Community edition was the no-cost route. (For the accurate cost picture: **Junie Lite is free for every JetBrains account** and **WebStorm/Rider are free for non-commercial use** — this offline headless build did not exercise them and does not claim them; see [`docs/TOOLING.md`](docs/TOOLING.md).)
 
-PyCharm's headless inspection engine (`bin/pycharm.sh inspect <project> tools/pycharm/audit-profile.xml <out>`) ran the project's audit profile over the HTML, CSS, ES-module JavaScript and Python tooling, producing per-inspection XML reports. The first pass surfaced 979 findings; fixing the real ones (unused symbols/imports/assignments, redundant returns, CSS length/unit hygiene, a missing `img src`, Python lint in `tests/e2e.py`, duplicated PRNG code, duplicated bot code) brought the final audit to 289 findings, all of which are either dynamic-pattern limitations or false positives that are individually explained in [`docs/JETBRAINS_EVIDENCE.md`](docs/JETBRAINS_EVIDENCE.md).
+PyCharm's headless inspection engine (`bin/pycharm.sh inspect <project> tools/pycharm/audit-profile.xml <out>`) ran the project's audit profile over the HTML, CSS, ES-module JavaScript and Python tooling, producing per-inspection XML reports. The first pass surfaced 979 findings; fixing the real ones (unused symbols/imports/assignments, redundant returns, CSS length/unit hygiene, a missing `img src`, Python lint in `tests/e2e.py`, duplicated PRNG code, duplicated bot code) brought the v1.0.1 audit to 289 findings; the **v1.1 re-audit** (new QR/daily/ghost/demo modules, auto-play, initials keypad) reports 381 findings and **0 new actionable items** — the delta is two explained false-positive classes (`CssNoGenericFontName` from CSS `var(--font-*)` families, `JSUnresolvedReference` from runtime-built `els.*` fields), detailed in [`docs/JETBRAINS_EVIDENCE.md`](docs/JETBRAINS_EVIDENCE.md).
+
+The project model also commits **IDE run configurations** in [`.idea/runConfigurations/`](.idea/runConfigurations): `Serve booth (localhost:8000)`, `E2E booth test (local server)` and `E2E booth test (live GitHub Pages)`.
 
 - [`docs/TOOLING.md`](docs/TOOLING.md) — Tooling Explanation (which JetBrains tool, how, what each part did)
 - [`docs/JETBRAINS_EVIDENCE.md`](docs/JETBRAINS_EVIDENCE.md) — commands, before/after reports, screenshots, reproducibility
-- [`docs/evidence/pycharm/`](docs/evidence/pycharm) — raw inspection XML (final run), `summary.json`, HTML report
-- [`.idea/`](.idea) — PyCharm project configuration (module, VCS mapping, inspection profile)
+- [`docs/evidence/pycharm/`](docs/evidence/pycharm) — raw inspection XML (v1.0.1 `final/` + v1.1 `final-v11/`), `summary.json`, HTML report
+- [`.idea/`](.idea) — PyCharm project configuration (module, VCS mapping, inspection profile, run configurations)
 
 ## Submission documents (English)
 

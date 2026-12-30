@@ -1,96 +1,126 @@
 {
-  "pycharm": {
-    "product": "PyCharm Community 2025.3",
-    "build": "PY-253.28294.336",
-    "jdk": "JetBrains Runtime 21.0.8",
-    "license": "Apache 2.0 (free Community edition; no paid license or payment)"
+ "pycharm": {
+  "product": "PyCharm Community 2025.3",
+  "build": "PY-253.28294.336",
+  "jdk": "JetBrains Runtime 21.0.8",
+  "license": "Apache 2.0 (free Community edition; no paid license or payment)"
+ },
+ "command": "bin/pycharm.sh inspect <project> tools/pycharm/audit-profile.xml <output-dir>",
+ "runs": [
+  {
+   "stage": "1 - before (built-in default profile, first scan)",
+   "profile": "built-in default",
+   "total": 979,
+   "counts": {
+    "CssInvalidPropertyValue": 2,
+    "CssNoGenericFontName": 83,
+    "CssNonIntegerLengthInPixels": 4,
+    "CssRedundantUnit": 1,
+    "CssUnusedSymbol": 37,
+    "DuplicatedCode": 6,
+    "DuplicatedCode_aggregate": 0,
+    "ES6UnusedImports": 11,
+    "GrazieStyle": 10,
+    "HtmlUnknownAttribute": 1,
+    "JSCheckFunctionSignatures": 8,
+    "JSUnresolvedReference": 741,
+    "JSUnusedAssignment": 4,
+    "JSUnusedGlobalSymbols": 20,
+    "JSUnusedLocalSymbols": 4,
+    "JSVoidFunctionReturnValueUsed": 1,
+    "PyUnboundLocalVariableInspection": 1,
+    "PyUnresolvedReferencesInspection": 4,
+    "PyUnusedImportsInspection": 1,
+    "PyUnusedLocalInspection": 1,
+    "RequiredAttributes": 1,
+    "SpellCheckingInspection": 35,
+    "UnnecessaryLocalVariableJS": 1,
+    "UnnecessaryReturnJS": 2
+   }
   },
-  "command": "bin/pycharm.sh inspect <project> tools/pycharm/audit-profile.xml <output-dir>",
-  "runs": [
-    {
-      "stage": "1 - before (built-in default profile, first scan)",
-      "profile": "built-in default",
-      "total": 979,
-      "counts": {
-        "CssInvalidPropertyValue": 2,
-        "CssNoGenericFontName": 83,
-        "CssNonIntegerLengthInPixels": 4,
-        "CssRedundantUnit": 1,
-        "CssUnusedSymbol": 37,
-        "DuplicatedCode": 6,
-        "DuplicatedCode_aggregate": 0,
-        "ES6UnusedImports": 11,
-        "GrazieStyle": 10,
-        "HtmlUnknownAttribute": 1,
-        "JSCheckFunctionSignatures": 8,
-        "JSUnresolvedReference": 741,
-        "JSUnusedAssignment": 4,
-        "JSUnusedGlobalSymbols": 20,
-        "JSUnusedLocalSymbols": 4,
-        "JSVoidFunctionReturnValueUsed": 1,
-        "PyUnboundLocalVariableInspection": 1,
-        "PyUnresolvedReferencesInspection": 4,
-        "PyUnusedImportsInspection": 1,
-        "PyUnusedLocalInspection": 1,
-        "RequiredAttributes": 1,
-        "SpellCheckingInspection": 35,
-        "UnnecessaryLocalVariableJS": 1,
-        "UnnecessaryReturnJS": 2
-      }
-    },
-    {
-      "stage": "2 - after cleanup (audit profile)",
-      "profile": "tools/pycharm/audit-profile.xml",
-      "total": 922,
-      "counts": {
-        "CssInvalidPropertyValue": 2,
-        "CssNoGenericFontName": 83,
-        "CssUnusedSymbol": 36,
-        "ES6UnusedImports": 5,
-        "HtmlUnknownAttribute": 1,
-        "JSCheckFunctionSignatures": 8,
-        "JSUnresolvedReference": 762,
-        "JSUnusedAssignment": 1,
-        "JSUnusedGlobalSymbols": 19,
-        "JSVoidFunctionReturnValueUsed": 1,
-        "PyInterpreterInspection": 3,
-        "PyTypeCheckerInspection": 1
-      }
-    },
-    {
-      "stage": "3 - final (audit profile, fresh index)",
-      "profile": "tools/pycharm/audit-profile.xml",
-      "total": 289,
-      "counts": {
-        "CssInvalidPropertyValue": 2,
-        "CssNoGenericFontName": 83,
-        "CssUnusedSymbol": 36,
-        "HtmlUnknownAttribute": 1,
-        "JSCheckFunctionSignatures": 13,
-        "JSUnresolvedReference": 131,
-        "JSUnusedGlobalSymbols": 19,
-        "JSValidateTypes": 1,
-        "PyInterpreterInspection": 3
-      }
-    }
-  ],
-  "fixed": [
-    "JSUnusedLocalSymbols 4 -> 0: removed unused near() helper (tests), PALETTE constant (renderer), tierColor() helper and unused summary destructuring (app).",
-    "ES6UnusedImports 11 -> 0: removed STEAL / TRANSITION / TIERS imports that were no longer referenced after refactoring.",
-    "JSUnusedAssignment 4 -> 0: removed redundant initializers in rng.js and app.js.",
-    "UnnecessaryLocalVariableJS 1 -> 0, UnnecessaryReturnJS 2 -> 0: inlined star alpha, dropped trailing returns in engine.js.",
-    "CssRedundantUnit 1 -> 0, CssNonIntegerLengthInPixels 4 -> 0: CSS values normalised (0% -> 0, 13.5px -> 14px, ...).",
-    "RequiredAttributes 1 -> 0: share-card <img> now has a placeholder src attribute.",
-    "PyUnusedImportsInspection 1 -> 0, PyUnusedLocalInspection 1 -> 0, PyUnboundLocalVariableInspection 1 -> 0: tests/e2e.py cleanup (unused os import, unused ok variable, st initialised before the loop).",
-    "DuplicatedCode: renderer no longer carries its own PRNG copy (imports mulberry32 from rng.js); scripted bots shared via tests/bot.js."
-  ],
-  "remaining_noted": {
-    "JSUnresolvedReference (131)": "PyCharm cannot statically resolve dynamic property names on the els lookup table built at runtime (e.g. els.arena_overlay) and webkitAudioContext; runtime behaviour is covered by tests/unit.html (29 tests) and tests/e2e.py (45 checks).",
-    "CssNoGenericFontName (83)": "Static analyser cannot see the generic family inside the CSS custom properties (--font-display ends in sans-serif etc.).",
-    "CssUnusedSymbol (36)": "Selectors applied from JS template strings (board rows, replay buttons, callouts) are not visible to the CSS analyser.",
-    "CssInvalidPropertyValue (2) / HtmlUnknownAttribute (1)": "False positives from an inline style attribute inside a JS template literal (style=\"background:${tier.color}\") reported as EXTERNAL_FRAGMENT.",
-    "JSUnusedGlobalSymbols (19)": "The window.__CRA__ automation surface and localStorage test doubles are consumed by tests/e2e.py and tests/unit.js, not by app code.",
-    "JSCheckFunctionSignatures (13)": "Tests pass a lightweight in-memory storage double where the DOM Storage type is declared; harmless.",
-    "PyInterpreterInspection (3)": "No Python SDK is registered in this headless PyCharm config; scripts were run with the system Python 3.12 instead."
+  {
+   "stage": "2 - after cleanup (audit profile)",
+   "profile": "tools/pycharm/audit-profile.xml",
+   "total": 922,
+   "counts": {
+    "CssInvalidPropertyValue": 2,
+    "CssNoGenericFontName": 83,
+    "CssUnusedSymbol": 36,
+    "ES6UnusedImports": 5,
+    "HtmlUnknownAttribute": 1,
+    "JSCheckFunctionSignatures": 8,
+    "JSUnresolvedReference": 762,
+    "JSUnusedAssignment": 1,
+    "JSUnusedGlobalSymbols": 19,
+    "JSVoidFunctionReturnValueUsed": 1,
+    "PyInterpreterInspection": 3,
+    "PyTypeCheckerInspection": 1
+   }
+  },
+  {
+   "stage": "3 - final (audit profile, fresh index)",
+   "profile": "tools/pycharm/audit-profile.xml",
+   "total": 289,
+   "counts": {
+    "CssInvalidPropertyValue": 2,
+    "CssNoGenericFontName": 83,
+    "CssUnusedSymbol": 36,
+    "HtmlUnknownAttribute": 1,
+    "JSCheckFunctionSignatures": 13,
+    "JSUnresolvedReference": 131,
+    "JSUnusedGlobalSymbols": 19,
+    "JSValidateTypes": 1,
+    "PyInterpreterInspection": 3
+   }
+  },
+  {
+   "stage": "4 - v1.1 final (audit profile, after daily seed + ghost duel + QR + autoplay + initials)",
+   "profile": "tools/pycharm/audit-profile.xml",
+   "total": 381,
+   "counts": {
+    "CssInvalidPropertyValue": 2,
+    "CssNoGenericFontName": 166,
+    "CssUnusedSymbol": 36,
+    "HtmlUnknownAttribute": 1,
+    "JSCheckFunctionSignatures": 13,
+    "JSUnresolvedReference": 141,
+    "JSUnusedGlobalSymbols": 19,
+    "PyInterpreterInspection": 3
+   }
   }
+ ],
+ "fixed": [
+  "JSUnusedLocalSymbols 4 -> 0: removed unused near() helper (tests), PALETTE constant (renderer), tierColor() helper and unused summary destructuring (app).",
+  "ES6UnusedImports 11 -> 0: removed STEAL / TRANSITION / TIERS imports that were no longer referenced after refactoring.",
+  "JSUnusedAssignment 4 -> 0: removed redundant initializers in rng.js and app.js.",
+  "UnnecessaryLocalVariableJS 1 -> 0, UnnecessaryReturnJS 2 -> 0: inlined star alpha, dropped trailing returns in engine.js.",
+  "CssRedundantUnit 1 -> 0, CssNonIntegerLengthInPixels 4 -> 0: CSS values normalised (0% -> 0, 13.5px -> 14px, ...).",
+  "RequiredAttributes 1 -> 0: share-card <img> now has a placeholder src attribute.",
+  "PyUnusedImportsInspection 1 -> 0, PyUnusedLocalInspection 1 -> 0, PyUnboundLocalVariableInspection 1 -> 0: tests/e2e.py cleanup (unused os import, unused ok variable, st initialised before the loop).",
+  "DuplicatedCode: renderer no longer carries its own PRNG copy (imports mulberry32 from rng.js); scripted bots shared via tests/bot.js."
+ ],
+ "remaining_noted": {
+  "JSUnresolvedReference (131)": "PyCharm cannot statically resolve dynamic property names on the els lookup table built at runtime (e.g. els.arena_overlay) and webkitAudioContext; runtime behaviour is covered by tests/unit.html (29 tests) and tests/e2e.py (45 checks).",
+  "CssNoGenericFontName (83)": "Static analyser cannot see the generic family inside the CSS custom properties (--font-display ends in sans-serif etc.).",
+  "CssUnusedSymbol (36)": "Selectors applied from JS template strings (board rows, replay buttons, callouts) are not visible to the CSS analyser.",
+  "CssInvalidPropertyValue (2) / HtmlUnknownAttribute (1)": "False positives from an inline style attribute inside a JS template literal (style=\"background:${tier.color}\") reported as EXTERNAL_FRAGMENT.",
+  "JSUnusedGlobalSymbols (19)": "The window.__CRA__ automation surface and localStorage test doubles are consumed by tests/e2e.py and tests/unit.js, not by app code.",
+  "JSCheckFunctionSignatures (13)": "Tests pass a lightweight in-memory storage double where the DOM Storage type is declared; harmless.",
+  "PyInterpreterInspection (3)": "No Python SDK is registered in this headless PyCharm config; scripts were run with the system Python 3.12 instead."
+ },
+ "v11_changes": {
+  "new_modules": [
+   "js/qr.js",
+   "js/daily.js",
+   "js/ghost.js",
+   "js/demo.js"
+  ],
+  "new_run_configurations": [
+   ".idea/runConfigurations/Serve_booth_localhost_8000.xml",
+   ".idea/runConfigurations/E2E_booth_test_local.xml",
+   ".idea/runConfigurations/E2E_booth_test_live_pages.xml"
+  ],
+  "new_actionable_findings": 0,
+  "delta_explained": "Total 289 -> 381. CssNoGenericFontName +83: v1.1 added CSS rules whose font-family uses the existing var(--font-*) custom properties (the analyser cannot follow var(), same false positive as before). JSUnresolvedReference +10: new runtime-built els.* lookup fields (els.demo_canvas, els.initials_grid, ...). No unused symbols, imports, assignments or Python lint findings."
+ }
 }

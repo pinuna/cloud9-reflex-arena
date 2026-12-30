@@ -8,6 +8,8 @@ import {
   flickMultiplier, reactScore, stealScore, tierFor, encodeInput, decodeInput,
   Engine, sanitizeTag, dayKey, loadBoard, addEntry, updateEntryTag, clearBoard,
   topEntries, rankInBoard, exportCsv,
+  dailySeed, isDailySeed, ghostForDay, ghostVerdict, shareUrlFor, parseChallenge,
+  GhostRunner, encodeQr, qrVersionFor, QR_MAX_BYTES, LiveBot, DEMO_PROFILE,
 } from './helpers.js';
 import { SIM_PROFILES, runBot } from './bot.js';
 
@@ -423,6 +425,137 @@ test('leaderboard: clearBoard empties everything', () => {
   addEntry(makeEntry('a', 5000, 1000), st);
   clearBoard(st);
   eq(loadBoard(st).entries.length, 0);
+});
+
+// ------------------------------------------------------- v1.1 daily + ghost
+
+test('daily: dailySeed is stable per day, differs across days, never zero', () => {
+  const a = dailySeed('2026-12-30');
+  eq(a, dailySeed('2026-12-30'));
+  ok(a !== 0, 'seed must be non-zero');
+  ok(a >= 0 && a <= 0xffffffff, 'seed fits 32 bits');
+  ok(a !== dailySeed('2026-12-31'), 'next day is a different course');
+  ok(isDailySeed(a, '2026-12-30'));
+  ok(!isDailySeed(a, '2026-12-31'));
+});
+
+test('daily: ghostForDay picks today\'s top run on the daily course only', () => {
+  const st = memStorage();
+  const day = '2026-12-30';
+  const seed = dailySeed(day);
+  const today = new Date(2026, 11, 30, 12, 0, 0).getTime();
+  const yest = new Date(2026, 11, 29, 12, 0, 0).getTime();
+  addEntry({ ...makeEntry('dailyLow', 7000, today), seed }, st);
+  addEntry({ ...makeEntry('dailyTop', 11000, today + 10), seed }, st);
+  addEntry({ ...makeEntry('otherSeed', 13000, today + 20), seed: 424242 }, st);
+  addEntry({ ...makeEntry('yesterday', 12000, yest), seed }, st);
+  const board = loadBoard(st);
+  const ghost = ghostForDay(board, day);
+  ok(ghost, 'expected a ghost');
+  eq(ghost.id, 'dailyTop');
+  eq(ghostForDay(loadBoard(memStorage()), day), null, 'empty board has no ghost');
+});
+
+test('daily: ghostVerdict reports ahead, behind and tie', () => {
+  const a = ghostVerdict(12000, 11500);
+  eq(a.ahead, true); eq(a.delta, 500); ok(a.text.includes('+500'));
+  const b = ghostVerdict(9000, 11500);
+  eq(b.ahead, false); eq(b.delta, -2500); ok(b.text.includes('2,500'));
+  const c = ghostVerdict(11500, 11500);
+  eq(c.tied, true);
+});
+
+test('daily: shareUrlFor encodes seed/tag/score and parseChallenge round-trips', () => {
+  const url = shareUrlFor({ seed: 2819473, tag: 'ACE', score: 12500 });
+  ok(url.startsWith('https://pinuna.github.io/cloud9-reflex-arena/?seed=2819473'), url);
+  ok(url.includes('tag=ACE') && url.includes('score=12500'));
+  const q = url.slice(url.indexOf('?'));
+  const ch = parseChallenge(q);
+  eq(ch.seed, 2819473); eq(ch.tag, 'ACE'); eq(ch.score, 12500);
+  const guest = shareUrlFor({ seed: 5, tag: 'GUEST', score: 100 });
+  ok(!guest.includes('tag='), 'GUEST tag is omitted from the link');
+  const seedOnly = parseChallenge('?seed=42');
+  eq(seedOnly.seed, 42);
+  eq(seedOnly.score, null);
+  eq(parseChallenge('?display=1'), null);
+});
+
+test('ghost: GhostRunner replays a recorded bot run to the same score', () => {
+  const run = runBot(20261230, BOT_PROFILES[1]);
+  const entry = { id: 'g', tag: 'BOT', seed: run.summary.seed, score: run.summary.score, inputs: run.inputs.map(encodeInput) };
+  const gr = new GhostRunner(entry);
+  eq(gr.score(), 0);
+  gr.advance(20000);
+  eq(gr.score(), run.summary.flick.score, 'score at the end of FLICK');
+  ok(gr.pos, 'ghost pointer has moved during FLICK');
+  const final = gr.finish();
+  eq(final, run.summary.score, 'finish equals the recorded score');
+  ok(gr.done);
+  eq(gr.score(), final);
+});
+
+test('ghost: two GhostRunners on the same entry advance identically', () => {
+  const run = runBot(555, BOT_PROFILES[2]);
+  const entry = { id: 'g2', tag: 'BOT', seed: run.summary.seed, score: run.summary.score, inputs: run.inputs.map(encodeInput) };
+  const a = new GhostRunner(entry);
+  const b = new GhostRunner(entry);
+  for (let t = 0; t <= 60000; t += 250) { a.advance(t); b.advance(t); eq(a.score(), b.score(), `t=${t}`); }
+  eq(a.finish(), b.finish());
+});
+
+test('demo: LiveBot plays a whole run through the live engine', () => {
+  const seed = dailySeed('2026-12-30');
+  const eng = new Engine(seed);
+  const bot = new LiveBot(seed, DEMO_PROFILE);
+  let t = 0;
+  while (!eng.completed && t < 90000) {
+    t += 16;
+    eng.step(t);
+    bot.observe(eng);
+    const inp = bot.due(t);
+    if (inp) eng.input(t, { kind: inp.kind, x: inp.x, y: inp.y });
+  }
+  ok(eng.completed, 'bot run completes');
+  const s = eng.summary();
+  ok(s.score > 6000, `demo bot score ${s.score}`);
+  ok(s.flick.hits >= 10 && s.react.hits >= 4 && s.steal.hits >= 4,
+    `hits flick ${s.flick.hits} react ${s.react.hits} steal ${s.steal.hits}`);
+});
+
+// ------------------------------------------------------------- v1.1 QR code
+
+test('qr: encodeQr builds a square matrix with three finder patterns', () => {
+  const q = encodeQr('https://pinuna.github.io/cloud9-reflex-arena/?seed=2819473&tag=ACE&score=12500');
+  eq(q.size, q.version * 4 + 17);
+  eq(q.modules.length, q.size);
+  ok(q.modules.every(row => row.length === q.size));
+  const finder = (r0, c0) => {
+    for (let r = 0; r < 7; r++) for (let c = 0; c < 7; c++) {
+      const edge = r === 0 || r === 6 || c === 0 || c === 6;
+      const core = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+      if (q.modules[r0 + r][c0 + c] !== (edge || core)) return false;
+    }
+    return true;
+  };
+  ok(finder(0, 0) && finder(0, q.size - 7) && finder(q.size - 7, 0), 'finder patterns');
+  eq(q.modules[q.size - 8][8], true, 'dark module');
+
+  const again = encodeQr('https://pinuna.github.io/cloud9-reflex-arena/?seed=2819473&tag=ACE&score=12500');
+  eq(JSON.stringify(again.modules), JSON.stringify(q.modules), 'deterministic');
+});
+
+test('qr: version grows with the payload and oversized text throws', () => {
+  eq(qrVersionFor(1), 1);
+  eq(qrVersionFor(14), 1);
+  eq(qrVersionFor(15), 2);
+  eq(qrVersionFor(42), 3);
+  eq(qrVersionFor(62), 4);
+  eq(qrVersionFor(84), 5);
+  eq(qrVersionFor(QR_MAX_BYTES), 10);
+  let threw = false;
+  try { encodeQr('x'.repeat(QR_MAX_BYTES + 1)); } catch (e) { threw = true; }
+  ok(threw, 'too long text should throw');
+  eq(encodeQr('HELLO!').version, 1);
 });
 
 // ------------------------------------------------------------------- done

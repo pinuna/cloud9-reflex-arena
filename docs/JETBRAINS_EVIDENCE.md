@@ -25,9 +25,15 @@ The rules encourage committing `.idea` / `.junie` / `.air` folders. This reposit
   vcs.xml                         Git mapping for $PROJECT_DIR$
   inspectionProfiles/
     Project_Default.xml           the inspection profile (18 code-quality inspections enabled)
+  runConfigurations/              (v1.1) shared Python run configurations
+    Serve_booth_localhost_8000.xml        tools/serve.py 8000
+    E2E_booth_test_local.xml              tests/e2e.py (local server)
+    E2E_booth_test_live_pages.xml         tests/e2e.py --url https://pinuna.github.io/cloud9-reflex-arena/
 cloud9-reflex-arena.iml           module root (+ tests as test source, .git excluded)
 tools/pycharm/audit-profile.xml   the same profile in CLI `inspect` format
 ```
+
+Free-option note (v1.1): PyCharm Community was the only JetBrains tool run in this build. **Junie Lite is free for every JetBrains account** (JetBrains Air / Junie CLI) and **WebStorm and Rider are free for non-commercial use** — that was not possible to exercise in the offline headless container, so no Junie/Air/WebStorm/Rider usage is claimed (see [`TOOLING.md`](TOOLING.md)).
 
 ## 3. Commands run
 
@@ -86,9 +92,23 @@ Run 1 used PyCharm's built-in default profile (which also includes spell-check s
 | `SpellCheckingInspection` | 35 | 0* | 0* |
 | `UnnecessaryLocalVariableJS` | 1 | 0 | 0 |
 | `UnnecessaryReturnJS` | 2 | 0 | 0 |
-| **Total reported** | **979** | **922** | **289** |
+| **Total reported** | **979** | **922** | **289** | **381 (v1.1)** |
 
 \* `DuplicatedCode`, `SpellCheckingInspection` and `GrazieStyle` are not part of the audit profile, so runs 2–3 do not report them. (The real duplicate-code items were still fixed — see below.)
+
+**v1.1 re-audit (run 4, 2026-12-30 21:17 KST):** after adding `js/qr.js`, `js/daily.js`, `js/ghost.js`, `js/demo.js`, the ghost-duel HUD, initials keypad and auto-play demo, the same command reports **381 findings and 0 new actionable items**:
+
+| Inspection | v1.0.1 final | v1.1 final | Why it changed |
+|---|---:|---:|---|
+| `CssNoGenericFontName` | 83 | 166 | new CSS rules set `font-family` through the existing `var(--font-*)` custom properties; the analyser cannot follow `var()` (same false positive) |
+| `JSUnresolvedReference` | 131 | 141 | new runtime-built `els.*` lookup fields (`els.demo_canvas`, `els.initials_grid`, …) and the same `webkitAudioContext` |
+| `CssUnusedSymbol` | 36 | 36 | unchanged (JS-template selectors) |
+| `JSUnusedGlobalSymbols` / `JSCheckFunctionSignatures` / `PyInterpreterInspection` | 19 / 13 / 3 | 19 / 13 / 3 | unchanged |
+| `CssInvalidPropertyValue` / `HtmlUnknownAttribute` | 2 / 1 | 2 / 1 | unchanged false positives |
+| `JSUnusedLocalSymbols`, `ES6UnusedImports`, `JSUnusedAssignment`, all Python lint | 0 | **0** | no new dead code |
+| **Total** | **289** | **381** | all of the delta is the two false-positive classes above |
+
+Raw XML: [`docs/evidence/pycharm/final-v11/`](evidence/pycharm/final-v11). The rendered report screenshot (`docs/screenshots/16-pycharm-inspection-report.png`) shows all four runs side by side.
 
 **Like-for-like on the 18 audit-profile inspections:** 843 findings before → 200 after (plus 89 findings from three default-enabled CSS/Python inspections that the profile did not switch off: `CssNoGenericFontName` 83, `CssInvalidPropertyValue` 2, `PyInterpreterInspection` 3, `JSValidateTypes` 1 = 289 total).
 
@@ -114,8 +134,8 @@ Run 1 used PyCharm's built-in default profile (which also includes spell-check s
 
 | Finding | Count | Explanation |
 |---|---:|---|
-| `JSUnresolvedReference` | 131 | `els.arena_overlay`, `els.replay_pause`, … are properties of a lookup table populated at runtime from an id list; PyCharm's static analyser only knows the empty object literal. Plus `webkitAudioContext` prefix fallback. Covered by tests (`29 unit`, `45 e2e checks`). |
-| `CssNoGenericFontName` | 83 | generic family is inside CSS custom properties (`--font-display: … sans-serif`); static analysis cannot follow `var()` |
+| `JSUnresolvedReference` | 141 | `els.arena_overlay`, `els.replay_pause`, … are properties of a lookup table populated at runtime from an id list; PyCharm's static analyser only knows the empty object literal. Plus `webkitAudioContext` prefix fallback. Covered by tests (`39 unit`, `76 e2e checks`). |
+| `CssNoGenericFontName` | 166 | generic family is inside CSS custom properties (`--font-display: … sans-serif`); static analysis cannot follow `var()` |
 | `CssUnusedSymbol` | 36 | classes applied from JS template strings (`mini-row`, `board-row`, `d-row`, `callout`, …) |
 | `CssInvalidPropertyValue` 2 + `HtmlUnknownAttribute` 1 | 3 | false positive on `style="background:${tier.color}"` inside a JS template literal (reported as `EXTERNAL_FRAGMENT`) |
 | `JSUnusedGlobalSymbols` | 19 | `window.__CRA__` test/automation surface and the in-memory `localStorage` double used by the test suites |
@@ -125,7 +145,8 @@ Run 1 used PyCharm's built-in default profile (which also includes spell-check s
 ## 5. Raw evidence files
 
 - [`docs/evidence/pycharm/summary.json`](evidence/pycharm/summary.json) — machine-readable counts for all three runs + fixed/remaining analysis
-- [`docs/evidence/pycharm/final/`](evidence/pycharm/final) — PyCharm's raw XML for the final run (9 inspection reports with findings)
+- [`docs/evidence/pycharm/final-v11/`](evidence/pycharm/final-v11) — PyCharm's raw XML for the v1.1 final run (8 inspection reports)
+- [`docs/evidence/pycharm/final/`](evidence/pycharm/final) — PyCharm's raw XML for the v1.0.1 final run (9 inspection reports with findings)
 - [`docs/evidence/pycharm/inspection-report.html`](evidence/pycharm/inspection-report.html) — rendered summary table
 - [`docs/screenshots/16-pycharm-inspection-report.png`](screenshots/16-pycharm-inspection-report.png) — screenshot of that report
 - [`docs/evidence/pycharm/headless-vmoptions.txt`](evidence/pycharm/headless-vmoptions.txt) — exact JVM flags used in the headless container
@@ -141,3 +162,4 @@ Run 1 used PyCharm's built-in default profile (which also includes spell-check s
 | 19:55–19:57 | **Inspection run 2** (audit profile) completed |
 | 19:58–20:00 | final cleanup round (unused imports, redundant assignments, `serve.py`), `.idea/` + audit profile committed, index cache cleared |
 | 20:00–20:03 | **Inspection run 3** (final, fresh index) completed — 289 findings, all explained |
+| 21:17 (v1.1) | **Inspection run 4** on the v1.1 tree (daily seed + ghost duel, QR share card, auto-play demo, initials keypad, `.idea/runConfigurations`) — 381 findings, 0 new actionable; XML in `final-v11/` |

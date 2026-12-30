@@ -44,6 +44,7 @@
 
       <main class="attract-main">
         <div class="hero">
+          <div id="challenge-banner" class="challenge-banner" hidden></div>
           <div class="eyebrow">CLOUD9 x JETBRAINS · SKY'S THE LIMIT HACKATHON 2026 · CATEGORY 3</div>
           <h1 class="title" aria-label="Reflex Arena"><span>REFLEX</span><span>ARENA</span></h1>
           <p class="tagline">AIM. REACT. STEAL.<em>One ~60-second run. Three pro-gamer micro-skills.</em></p>
@@ -53,7 +54,19 @@
               <span>PLAYER TAG</span>
               <input id="tag-input" maxlength="8" placeholder="ACE" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Player tag">
             </label>
+            <button id="btn-initials" class="btn btn-ghost initials-btn" type="button" title="Pick your 3-letter initials on screen" aria-label="Pick 3-letter initials on screen">A B C</button>
             <button id="btn-start" class="btn btn-primary btn-xl" type="button">START RUN <span aria-hidden="true">▸</span></button>
+          </div>
+          <div class="daily-row">
+            <button id="btn-daily" class="daily-toggle" type="button" aria-pressed="true" title="Everyone plays the same course today">
+              <i class="dot" aria-hidden="true"></i><span>DAILY SEED</span><b id="daily-state">ON</b>
+            </button>
+            <div class="daily-info">
+              <span class="k">TODAY'S COURSE</span>
+              <code id="daily-seed">#0</code>
+              <span class="sep" aria-hidden="true">·</span>
+              <span id="daily-ghost" class="ghost-line">NO GHOST YET — SET THE PACE</span>
+            </div>
           </div>
           <div class="hero-meta">
             <span>~60 SEC</span><span>MOUSE · TOUCH · SPACE</span><span>NO WI-FI NEEDED</span>
@@ -74,9 +87,25 @@
       </main>
 
       <footer class="attract-foot">
-        <span>Fan-made booth game · original artwork &amp; synthesized audio · v1.0.1</span>
+        <span>Fan-made booth game · original artwork &amp; synthesized audio · v1.1.0</span>
         <button id="btn-display-a" class="link-btn" type="button">BOOTH DISPLAY MODE →</button>
       </footer>
+
+      <!-- Auto-play demo: after a few idle seconds the AI bot plays today's course live. -->
+      <div id="attract-demo" class="attract-demo" hidden aria-label="Auto-play demo">
+        <div class="demo-top">
+          <span class="demo-badge"><i class="live-dot"></i>AUTO DEMO · AI BOT</span>
+          <span id="demo-course" class="demo-course">TODAY'S COURSE</span>
+          <span id="demo-score" class="demo-score">0</span>
+        </div>
+        <div class="demo-stage">
+          <div class="arena-wrap demo-arena">
+            <canvas id="demo-canvas" aria-label="Auto-play demo arena"></canvas>
+            <div id="demo-overlay" class="arena-overlay"></div>
+          </div>
+        </div>
+        <div class="demo-foot">TOUCH TO PLAY <span aria-hidden="true">▸</span> <em>~60 seconds · no tutorial · mouse, touch or SPACE</em></div>
+      </div>
     </section>
 
     <!-- =============================================================== GAME -->
@@ -97,9 +126,13 @@
       </header>
 
       <!-- Streak combo lane: a dedicated strip between the HUD and the arena,
-           outside the target playfield, so a target can never sit under it. -->
+           outside the target playfield, so a target can never sit under it.
+           In Ghost Duel the same lane carries the ghost's score (left) and the
+           live delta against it (right). -->
       <div class="combo-lane">
+        <div id="duel-ghost" class="duel-chip ghost" hidden><span class="k">GHOST</span><b id="duel-ghost-tag">ACE</b><span id="duel-ghost-score">0</span></div>
         <div id="combo-chip" class="combo-chip" hidden><span class="combo-x">x1.0</span><span class="combo-label">STREAK</span></div>
+        <div id="duel-delta" class="duel-chip delta" hidden><span id="duel-delta-text">+0</span><i class="duel-meter"><b id="duel-meter-fill"></b></i></div>
       </div>
 
       <div class="stage">
@@ -122,7 +155,7 @@
     <section id="screen-result" class="screen" aria-label="Run result">
       <div class="result-wrap">
         <div class="result-top">
-          <div class="eyebrow">RUN COMPLETE · <span id="res-date"></span></div>
+          <div class="eyebrow">RUN COMPLETE · <span id="res-date"></span><span id="res-course" hidden> · TODAY'S COURSE</span></div>
           <div id="res-newbest" class="newbest" hidden>★ NEW BOOTH RECORD ★</div>
         </div>
 
@@ -135,6 +168,7 @@
               <span id="res-rank">#1 TODAY</span>
               <span id="res-tagpill">GUEST</span>
             </div>
+            <div id="res-ghost" class="res-ghost" hidden></div>
           </div>
           <div class="result-cards">
             <article class="res-card" data-mode="flick">
@@ -160,6 +194,7 @@
             <label for="res-tag-input">PLAYER TAG</label>
             <input id="res-tag-input" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false">
             <button id="btn-tag-save" class="btn btn-ghost btn-s" type="button">SAVE</button>
+            <button id="btn-initials-r" class="btn btn-ghost btn-s" type="button" title="Pick your 3-letter initials on screen" aria-label="Pick 3-letter initials on screen">A B C</button>
           </div>
           <div class="action-row">
             <button id="btn-again" class="btn btn-primary" type="button">PLAY AGAIN</button>
@@ -261,6 +296,7 @@
         <button class="modal-x" type="button" data-close="modal-share" aria-label="Close share card">✕</button>
       </header>
       <div class="share-preview-wrap"><img id="share-preview" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Share card preview"></div>
+      <div id="share-link" class="share-link"></div>
       <div class="share-actions">
         <button id="share-download" class="btn btn-primary" type="button">DOWNLOAD PNG</button>
         <button id="share-native" class="btn" type="button" hidden>SHARE…</button>
@@ -307,7 +343,25 @@
         <span><kbd>M</kbd> mute</span>
         <span><kbd>F</kbd> fullscreen</span>
         <span><kbd>ESC</kbd> back</span>
-        <span class="settings-version">Cloud9 Reflex Arena v1.0.1 · local-first · zero network</span>
+        <span class="settings-version">Cloud9 Reflex Arena v1.1.0 · local-first · zero network</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-initials" class="modal" role="dialog" aria-modal="true" aria-labelledby="initials-title">
+    <div class="modal-card initials-card">
+      <header class="modal-head">
+        <div><div class="modal-eyebrow">ARCADE INITIALS · TOUCH TO PICK</div><h3 id="initials-title">Your 3-letter tag</h3></div>
+        <button class="modal-x" type="button" data-close="modal-initials" aria-label="Close initials picker">✕</button>
+      </header>
+      <div class="initials-display" id="initials-slots" aria-live="polite">
+        <span class="init-slot"></span><span class="init-slot"></span><span class="init-slot"></span>
+      </div>
+      <div class="initials-grid" id="initials-grid"></div>
+      <div class="initials-actions">
+        <button id="initials-del" class="btn btn-s" type="button">⌫ DEL</button>
+        <button id="initials-clear" class="btn btn-s btn-ghost" type="button">CLEAR</button>
+        <button id="initials-ok" class="btn btn-s btn-primary" type="button">OK ▸</button>
       </div>
     </div>
   </div>

@@ -4,7 +4,9 @@
 Drives a real Chromium browser through desktop and mobile full playthroughs
 using actual mouse / touch / keyboard input, verifies the deterministic
 replay, share card, local leaderboard, live booth display sync and the
-operator settings, and saves screenshots to docs/screenshots/.
+operator settings, then covers the v1.1 features (daily seed + ghost duel,
+3-letter initials keypad, idle auto-play demo, QR take-home link).
+and saves screenshots to docs/screenshots/.
 
 Requirements:
     pip install playwright && playwright install chromium
@@ -613,6 +615,193 @@ def mobile_flow(browser, base):
     return {"stats": stats, "run": {k: run[k] for k in ("tag", "score", "seed", "tier", "duration", "inputs")}}
 
 
+# ------------------------------------------------------------ v1.1 flow
+
+def v11_flow(browser, base):
+    """v1.1: daily seed + ghost duel, on-screen initials keypad, QR share card
+    and the idle auto-play demo."""
+    print("\n== v1.1 daily seed · ghost duel · initials · QR · auto demo ==")
+    ctx = browser.new_context(viewport={"width": 1440, "height": 900}, device_scale_factor=1)
+    page = ctx.new_page()
+    page.on("pageerror", lambda e: ERRORS.append(f"v11 pageerror: {e}"))
+    page.on("console", lambda m: ERRORS.append(f"v11 console.error: {m.text}") if m.type == "error" else None)
+
+    page.goto(f"{base}/", wait_until="networkidle")
+    page.wait_for_function("window.__CRA__ && document.fonts.status === 'loaded'", timeout=15000)
+    page.wait_for_timeout(300)
+
+    daily = page.evaluate("window.__CRA__.getDaily()")
+    check("v1.1: daily seed is shown on the attract screen",
+          page.locator("#daily-seed").inner_text().strip() == f"#{daily['seed']}" and daily["dailyMode"],
+          f"seed {daily['seed']}")
+    check("v1.1: no ghost before anyone plays today's course",
+          daily["ghost"] is None and "NO GHOST YET" in page.locator("#daily-ghost").inner_text())
+
+    page.click("#btn-daily")
+    check("v1.1: daily seed toggle switches OFF",
+          page.locator("#daily-state").inner_text().strip() == "OFF" and page.evaluate("window.__CRA__.getSettings().dailySeed") is False)
+    page.click("#btn-daily")
+    check("v1.1: daily seed toggle switches back ON", page.locator("#daily-state").inner_text().strip() == "ON")
+
+    # ---- 3-letter initials touch keypad
+    page.click("#btn-initials")
+    page.wait_for_selector("#modal-initials.open", timeout=3000)
+    check("v1.1: on-screen initials keypad has 26 letter keys",
+          page.locator("#initials-grid button[data-letter]").count() == 26)
+    for ch in "ACE":
+        page.click(f"#initials-grid button[data-letter='{ch}']")
+    slots = [s.strip() for s in page.locator("#initials-slots .init-slot").all_inner_texts()]
+    check("v1.1: initials keypad fills the 3 slots", slots == ["A", "C", "E"], str(slots))
+    page.click("#initials-ok")
+    page.wait_for_timeout(150)
+    check("v1.1: initials OK sets the player tag", page.input_value("#tag-input") == "ACE")
+    shot(page, "01b-attract-v11.png")
+
+    # ---- today's ghost: the real bot plays the daily course, stored like any run
+    ghost = page.evaluate("""async () => {
+      const eng = await import('./js/engine.js');
+      const daily = await import('./js/daily.js');
+      const lb = await import('./js/leaderboard.js');
+      const bot = await import('./tests/bot.js');
+      const cfg = await import('./js/config.js');
+      const day = lb.dayKey();
+      const seed = daily.dailySeed(day);
+      const run = bot.runBot(seed, bot.SIM_PROFILES[2]);
+      const s = run.summary;
+      lb.addEntry({
+        id: 'ghost-daily-1', tag: 'RVL', score: s.score, tier: cfg.tierFor(s.score).key, seed,
+        inputs: run.inputs.map(eng.encodeInput), ts: Date.now(),
+        breakdown: {
+          flick: { score: s.flick.score, hits: s.flick.hits, missClicks: s.flick.missClicks, expires: s.flick.expires, bestStreak: s.flick.bestStreak, avgMs: s.flick.avgMs, accuracy: Number(s.flick.accuracy.toFixed(3)) },
+          react: { score: s.react.score, avgMs: s.react.avgMs, bestMs: s.react.bestMs, hits: s.react.hits, early: s.react.early, timeouts: s.react.timeouts, trials: s.react.trials },
+          steal: { score: s.steal.score, perfects: s.steal.perfects, goods: s.steal.goods, misses: s.steal.misses, hits: s.steal.hits, reps: s.steal.reps },
+        },
+      });
+      return { seed, score: s.score, inputs: run.inputs.length };
+    }""")
+    page.reload(wait_until="networkidle")
+    page.wait_for_function("window.__CRA__ && document.fonts.status === 'loaded'", timeout=15000)
+    page.wait_for_timeout(250)
+    ghost_line = page.locator("#daily-ghost").inner_text()
+    check("v1.1: attract shows today's ghost to beat",
+          "RVL" in ghost_line and f"{ghost['score']:,}" in ghost_line, ghost_line)
+
+    # ---- Ghost Duel: default run is the daily course, ghost races in lockstep
+    page.fill("#tag-input", "ACE")
+    page.click("#btn-start")
+    wait_for_screen(page, "game")
+    page.wait_for_timeout(800)
+    try:
+        page.wait_for_function("window.__CRA__.getGhost() && window.__CRA__.getGhost().score > 0", timeout=6000)
+    except Exception:
+        pass
+    run_seed = page.evaluate("window.__CRA__.getEngine().seed")
+    gh = page.evaluate("window.__CRA__.getGhost()")
+    check("v1.1: default run uses today's daily seed", run_seed == daily["seed"], f"seed {run_seed}")
+    check("v1.1: Ghost Duel HUD shows the ghost tag",
+          page.locator("#duel-ghost").is_visible() and "RVL" in page.locator("#duel-ghost").inner_text())
+    check("v1.1: ghost replay advances alongside the live engine", gh is not None and gh["score"] > 0,
+          str(gh))
+    check("v1.1: live delta chip shows ahead/behind",
+          page.locator("#duel-delta").is_visible() and
+          ("+" in page.locator("#duel-delta-text").inner_text() or "-" in page.locator("#duel-delta-text").inner_text() or "±" in page.locator("#duel-delta-text").inner_text()),
+          page.locator("#duel-delta").inner_text().replace("\n", " "))
+
+    # hit a few FLICK targets like a player: own score + delta move together
+    clicked = set()
+    t_end = time.time() + 6
+    while len(clicked) < 3 and time.time() < t_end:
+        st = read_state(page)
+        if st and st.get("phase") == "flick" and st.get("target"):
+            tg = st["target"]
+            if tg["id"] not in clicked and st["t"] >= tg["spawnT"] + 220:
+                page.mouse.click(tg["x"], tg["y"])
+                clicked.add(tg["id"])
+        page.wait_for_timeout(12)
+    page.wait_for_timeout(120)
+    me = page.evaluate("window.__CRA__.getEngine().totalScore()")
+    gh2 = page.evaluate("window.__CRA__.getGhost()")
+    delta_txt = page.locator("#duel-delta-text").inner_text().strip()
+    check("v1.1: player hits score while the ghost keeps racing (live delta)",
+          len(clicked) >= 2 and me > 0 and gh2["score"] >= gh["score"] and
+          (delta_txt.startswith("+") or delta_txt.startswith("-")),
+          f"hits {len(clicked)} · you {me} · ghost {gh2['score']} · delta {delta_txt}")
+    shot(page, "02b-game-ghost-duel.png")
+
+    page.evaluate("window.__CRA__.goAttract()")
+    wait_for_screen(page, "attract")
+
+    # ---- idle auto-play demo (AI bot plays today's course)
+    t0 = time.time()
+    page.wait_for_function("window.__CRA__.getDemo().running", timeout=9000)
+    idle_wait = time.time() - t0
+    page.wait_for_timeout(1500)
+    demo = page.evaluate("window.__CRA__.getDemo()")
+    box = page.locator("#attract-demo").bounding_box()
+    check("v1.1: idle attract starts the auto-play demo after ~5 s",
+          idle_wait < 7.5 and demo["running"] and demo["t"] > 1200 and demo["score"] > 0,
+          f"after {idle_wait:.1f}s · {demo}")
+    check("v1.1: auto-play demo overlay covers the viewport",
+          box is not None and box["width"] >= 1439 and box["height"] >= 899, str(box))
+    shot(page, "04b-attract-demo.png")
+    page.mouse.click(720, 450)
+    page.wait_for_timeout(250)
+    check("v1.1: touching the demo returns to the attract menu",
+          page.evaluate("window.__CRA__.getScreen()") == "attract" and
+          page.evaluate("window.__CRA__.getDemo().running") is False and page.locator("#attract-demo").is_hidden())
+
+    # ---- QR take-home link on the share card (rendered + decoded)
+    card = page.evaluate("""async () => {
+      const sc = await import('./js/sharecard.js');
+      const daily = await import('./js/daily.js');
+      const cfg = await import('./js/config.js');
+      const canvas = document.createElement('canvas');
+      document.body.appendChild(canvas);
+      const entry = { seed: 2819473021, tag: 'ACE', score: 12500 };
+      const url = daily.shareUrlFor(entry);
+      await sc.drawShareCard(canvas, {
+        tag: 'ACE', score: 12500, tier: cfg.tierFor(12500), ts: Date.now(), seed: entry.seed, url, daily: true,
+        flick: { score: 5375, hits: 47, accuracy: 0.96, avgMs: 284 },
+        react: { score: 4535, avgMs: 193, bestMs: 183 },
+        steal: { score: 2590, perfects: 3, goods: 2, misses: 1 },
+      });
+      const data = canvas.toDataURL('image/png');
+      canvas.remove();
+      return { url, data };
+    }""")
+    png = base64.b64decode(card["data"].split(",", 1)[1])
+    check("v1.1: share-card URL carries seed + tag + score",
+          card["url"].endswith("?seed=2819473021&tag=ACE&score=12500"), card["url"])
+    decoded = ""
+    try:
+        import cv2
+        import numpy as np
+        img = cv2.imdecode(np.frombuffer(png, np.uint8), cv2.IMREAD_COLOR)
+        decoded, _pts, _ = cv2.QRCodeDetector().detectAndDecode(img)
+    except ImportError:
+        log_event("cv2 not installed — QR pixels not decoded here (matrix covered by unit tests)")
+    if decoded or "cv2" in sys.modules:
+        check("v1.1: QR code embedded in the share card decodes to the link",
+              decoded == card["url"], decoded[:80])
+
+    # ---- challenge link from the QR boots straight into the same course
+    page.goto(f"{base}/?seed={daily['seed']}&tag=ACE&score=12345", wait_until="networkidle")
+    page.wait_for_function("window.__CRA__ && document.fonts.status === 'loaded'", timeout=15000)
+    page.wait_for_timeout(200)
+    banner = page.locator("#challenge-banner")
+    check("v1.1: challenge link shows the challenge banner on attract",
+          banner.is_visible() and "ACE" in banner.inner_text() and "12,345" in banner.inner_text(),
+          banner.inner_text().replace("\n", " "))
+    page.click("#btn-start")
+    wait_for_screen(page, "game")
+    page.wait_for_timeout(300)
+    check("v1.1: challenge link starts the challenger's course with its ghost",
+          page.evaluate("window.__CRA__.getEngine().seed") == daily["seed"] and
+          page.locator("#duel-ghost").is_visible())
+    ctx.close()
+    return {"ghost": ghost, "idle_wait": round(idle_wait, 2)}
+
+
 # ---------------------------------------------------------------------- main
 
 def main():
@@ -637,6 +826,7 @@ def main():
             try:
                 report["desktop"] = desktop_flow(browser, base)
                 report["mobile"] = mobile_flow(browser, base)
+                report["v11"] = v11_flow(browser, base)
             finally:
                 browser.close()
     except Exception as e:
