@@ -31,7 +31,7 @@ Why three skills instead of one? The judging criteria reward **Quality of the Id
 
 ### Round flow
 
-`FLICK (20 s)` → **1.7 s transition banner** announcing the next round and its one-line rule → `REACT (5 trials)` → **1.7 s banner** → `STEAL (6 reps)` → **result screen** (score count-up, tier, breakdown, rank, share card / replay / board). In the automated test runs the complete run lasted **52.1 s (desktop)** and **54.3 s (mobile)** — comfortably under the 3-minute limit.
+`FLICK (20 s)` → **1.7 s transition banner** announcing the next round and its one-line rule → `REACT (5 trials)` → **1.7 s banner** → `STEAL (6 reps)` → **result screen** (score count-up, tier, breakdown, rank, share card / replay / board). In the automated test runs the complete run lasted **51.1 s (desktop)** and **52.2 s (mobile)** — comfortably under the 3-minute limit.
 
 ## 3. Scoring & tier calibration (data-driven)
 
@@ -57,7 +57,7 @@ The tier thresholds were set on those distributions:
 | S · ELITE | 10,500 – 13,999 | high-ranked gamer (mean 11,081) |
 | S+ · SKY'S THE LIMIT | 14,000+ | tournament-level (mean 14,420) |
 
-The first calibration pass showed FLICK dominating the total (a high-skill bot earned 57% of its score in FLICK). Its base/speed values were re-balanced (50/70 → 30/45 per hit) so the three modes contribute comparably for a strong player (≈ 6.5k / 4.6k / 3.3k for the Elite profile) and the tiers form a clean ladder. In the e2e test a scripted "skilled visitor" (255 ms flick delay, 170 ms reaction, strikes within ±10% of the window centre) scored **13,346 — ELITE** on desktop and **10,415 — PRO** on mobile via touch (live-site run, 2026-12-30).
+The first calibration pass showed FLICK dominating the total (a high-skill bot earned 57% of its score in FLICK). Its base/speed values were re-balanced (50/70 → 30/45 per hit) so the three modes contribute comparably for a strong player (≈ 6.5k / 4.6k / 3.3k for the Elite profile) and the tiers form a clean ladder. In the e2e test a scripted "skilled visitor" (255 ms flick delay, 170 ms reaction, strikes within ±10% of the window centre) scored **12,500 — ELITE** on desktop and **9,953 — PRO** on mobile via touch (live-site run, 2026-12-30).
 
 ### Fairness & determinism
 
@@ -70,7 +70,7 @@ The first calibration pass showed FLICK dominating the total (a high-skill bot e
 | Requirement | Implementation |
 |---|---|
 | Reset cleanly between players | Result screen has a 25-second **auto-reset countdown** back to the attract screen; the countdown is held while a modal (replay / share / settings) is open or the tab is hidden, and restarted when the player interacts. Starting a new run clears the canvas effects, HUD cache and tag field. |
-| Stay responsive during sustained use | No counts are unbounded: top 50 entries in `localStorage`, particles/floaters are culled by age every frame, canvas is a single DPR-capped square (max 860 CSS px), all module code is loaded once. e2e measured 52–55 s runs with zero console errors. |
+| Stay responsive during sustained use | No counts are unbounded: top 50 entries in `localStorage`, particles/floaters are culled by age every frame, canvas is a single DPR-capped square (max 860 CSS px), all module code is loaded once. e2e measured 51–52 s runs with zero console errors. |
 | No Wi-Fi / unreliable event network | Everything is local: fonts, icons, audio (WebAudio synthesis), artwork (SVG/canvas) and data (`localStorage`). A service worker caches the app shell after the first visit (network-first with a 1.5 s timeout, then cache) and the manifest makes it installable. The leaderboard works from `localStorage`; the second-monitor display syncs via `BroadcastChannel` + `storage` events — no server, no network. |
 | Second-monitor **local live leaderboard** | `?display=1` opens Booth Display mode: 1920×1080-friendly top-10 board + "SCORE TO BEAT" hero panel. When another tab saves a run, the display re-renders instantly and shows a "NEW ENTRY · TAG · SCORE" toast. Verified cross-tab in the e2e suite. |
 | Operator controls | Settings modal: sound, reduced motion, fullscreen, open booth display, export all runs as CSV, reset leaderboard behind a custom confirm dialog. `ESC` backs out of modals/screens (useful when a visitor wanders off mid-run). |
@@ -92,9 +92,9 @@ Every saved run stores `{ seed, inputs: [[t, kind, x, y], …] }`. The replay pl
 
 ## 7. Testing methodology
 
-1. **29 in-browser unit tests** (`tests/unit.html`) — PRNG determinism, scoring helpers, tier thresholds, each engine rule (first spawn, hit scoring, miss click, streak multiplier, round end, early click, timeout, STEAL expiry/centre strike, idle run duration), scripted-bot full run, **exact replay reproduction**, same-seed byte-equality, skill ordering, input-code round-trip, tag sanitising, leaderboard sort/ties/top-50/today filter/tag edit/CSV/clear.
+1. **30 in-browser unit tests** (`tests/unit.html`) — PRNG determinism, scoring helpers, tier thresholds, each engine rule (first spawn, hit scoring, miss click, streak multiplier, round end, early click, timeout, STEAL expiry/centre strike, idle run duration), scripted-bot full run, **exact replay reproduction**, same-seed byte-equality, skill ordering, input-code round-trip, tag sanitising, leaderboard sort/ties/top-50/today filter/tag edit/CSV/clear.
 2. **Calibration harness** (`tests/simulate.html`) — 6 profiles × 24 runs for tier tuning (saved JSON).
-3. **45-check end-to-end booth test** (`tests/e2e.py`, Playwright + Chromium) — real mouse, keyboard and touch input across desktop (1440×900) and mobile (390×844): full run → result → tag edit → replay + verification → share card PNG + download → board tabs → attract preview → settings (reduced motion, CSV export) → booth display on 1920×1080 → live cross-tab update → persistence after reload → no overflow → zero console/page errors. Screenshots in `docs/screenshots/`, report in `tests/e2e-report.json`.
+3. **56-check end-to-end booth test** (`tests/e2e.py`, Playwright + Chromium) — real mouse, keyboard and touch input across desktop (1440×900) and mobile (390×844): full run → result → tag edit → replay + verification → share card PNG + download → board tabs → attract preview → settings (reduced motion, CSV export) → booth display on 1920×1080 → live cross-tab update → persistence after reload → no overflow → zero console/page errors. Screenshots in `docs/screenshots/`, report in `tests/e2e-report.json`.
 4. **PyCharm Community 2025.3 static inspection** — headless CLI with the project audit profile; 979 → 289 findings after fixing the real ones; details in [`JETBRAINS_EVIDENCE.md`](JETBRAINS_EVIDENCE.md).
 
 ## 8. What we would do next
