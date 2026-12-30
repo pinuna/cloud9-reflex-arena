@@ -1,6 +1,6 @@
 {
-  "base": "http://127.0.0.1:39113",
-  "when": "2026-12-30 20:41:56",
+  "base": "https://pinuna.github.io/cloud9-reflex-arena",
+  "when": "2026-12-30 20:46:17",
   "checks": [
     {
       "name": "desktop: custom fonts loaded",
@@ -40,12 +40,12 @@
     {
       "name": "desktop: score is positive and matches the per-mode sum",
       "ok": true,
-      "detail": "score=12840 (ELITE)"
+      "detail": "score=12500 (ELITE)"
     },
     {
       "name": "desktop: run length is booth-friendly (< 75 s)",
       "ok": true,
-      "detail": "51.0s"
+      "detail": "51.1s"
     },
     {
       "name": "desktop: player tag saved",
@@ -90,12 +90,12 @@
     {
       "name": "desktop: STEAL HP gauge/STRIKE WINDOW drawn in the top band of the arena",
       "ok": true,
-      "detail": "gold pixel bands {'topBand': 595, 'midBand': 2281, 'bottomBand': 2900, 'W': 650, 'H': 650}"
+      "detail": "gold pixel bands {'topBand': 610, 'midBand': 2288, 'bottomBand': 2900, 'W': 650, 'H': 650}"
     },
     {
       "name": "desktop: STEAL reps scored via the STRIKE button input",
       "ok": true,
-      "detail": "steal hits 6"
+      "detail": "steal hits 5"
     },
     {
       "name": "desktop: leaderboard persisted with 1 entry",
@@ -120,12 +120,12 @@
     {
       "name": "desktop: replay modal opens and is advancing",
       "ok": true,
-      "detail": "rt=3183.2999999999956"
+      "detail": "rt=3149.9000000000015"
     },
     {
       "name": "desktop: replay fast-forward ends verified with the same score",
       "ok": true,
-      "detail": "REPLAY VERIFIED ✓ | 12,840 | ELITE · ACE · SEED 424242"
+      "detail": "REPLAY VERIFIED ✓ | 12,500 | ELITE · ACE · SEED 424242"
     },
     {
       "name": "desktop: replay modal closed",
@@ -135,12 +135,12 @@
     {
       "name": "desktop: share card rendered at 1080x1350",
       "ok": true,
-      "detail": "1326865 bytes"
+      "detail": "1321518 bytes"
     },
     {
       "name": "desktop: share card download starts",
       "ok": true,
-      "detail": "cloud9-reflex-arena-ACE-12840.png"
+      "detail": "cloud9-reflex-arena-ACE-12500.png"
     },
     {
       "name": "desktop: board shows the run",
@@ -235,7 +235,7 @@
     {
       "name": "mobile: result screen reached with a completed run",
       "ok": true,
-      "detail": "score=9499 (PRO)"
+      "detail": "score=9953 (PRO)"
     },
     {
       "name": "mobile: no horizontal overflow on result",
@@ -260,12 +260,12 @@
     {
       "name": "mobile: STEAL HP gauge/STRIKE WINDOW drawn in the top band of the arena (clear of the thumb)",
       "ok": true,
-      "detail": "gold pixel bands {'topBand': 774, 'midBand': 2913, 'bottomBand': 3563, 'W': 733, 'H': 733}"
+      "detail": "gold pixel bands {'topBand': 772, 'midBand': 2912, 'bottomBand': 3563, 'W': 733, 'H': 733}"
     },
     {
       "name": "mobile: STEAL reps scored via STRIKE button touch taps",
       "ok": true,
-      "detail": "steal hits 5"
+      "detail": "steal hits 6"
     },
     {
       "name": "mobile: board lists the mobile run",
@@ -334,8 +334,8 @@
       "arena_bottom": 772.5,
       "steal_gauge_top": true,
       "gauge_bands": {
-        "topBand": 595,
-        "midBand": 2281,
+        "topBand": 610,
+        "midBand": 2288,
         "bottomBand": 2900,
         "W": 650,
         "H": 650
@@ -343,7 +343,7 @@
     },
     "run": {
       "tag": "ACE",
-      "score": 12840,
+      "score": 12500,
       "seed": 424242,
       "tier": {
         "key": "S",
@@ -351,7 +351,7 @@
         "min": 10500,
         "color": "#ffb03a"
       },
-      "duration": 50990.1,
+      "duration": 51051.7,
       "inputs": 59
     }
   },
@@ -379,8 +379,8 @@
       "arena_bottom": 594.8,
       "steal_gauge_top": true,
       "gauge_bands": {
-        "topBand": 774,
-        "midBand": 2913,
+        "topBand": 772,
+        "midBand": 2912,
         "bottomBand": 3563,
         "W": 733,
         "H": 733
@@ -388,7 +388,7 @@
     },
     "run": {
       "tag": "MOB1",
-      "score": 9499,
+      "score": 9953,
       "seed": 777001,
       "tier": {
         "key": "A",
@@ -396,7 +396,7 @@
         "min": 8000,
         "color": "#35c8ff"
       },
-      "duration": 52257.7,
+      "duration": 52171.2,
       "inputs": 48
     }
   },
