@@ -1,0 +1,113 @@
+# Methodology Write-up — Cloud9 Reflex Arena
+
+**Category 3: Event Mini Game** — a ~60-second booth mini-game for Cloud9 event booths, built with PyCharm Community 2025.3 as the JetBrains tool.
+
+## 1. The category problem
+
+The Submission Specifics for Category 3 ask for a mini-game that helps Cloud9 and JetBrains entertain fans at event booths, and say judges look for:
+
+1. **A complete playable loop** — start → play → clear ending / score screen.
+2. **Suitability for repeated booth use** — resetting cleanly between players and staying responsive during sustained use.
+3. **Fast & engaging** — a single session ideally under 3 minutes, high replayability to keep the line moving.
+4. **Intuitive & accessible** — simple controls anyone understands with no tutorial (aim-trainer / reaction game territory).
+5. **Booth-ready** — repeated sessions, reliable operation, clean resets.
+6. **"Take it to the next level"** — showcase a useful gamer skill; a **local live leaderboard** that can be shown on a separate monitor and updated **without Wi-Fi**.
+
+The game was designed directly against that list. Every design decision below maps to one of those goals.
+
+## 2. Concept: three micro-skills, one run, zero tutorial
+
+**Cloud9 Reflex Arena** packs three short drills that competitive gamers recognise instantly into one gauntlet (~55 s measured):
+
+| # | Mode | Gamer skill | Session | Input | Scoring |
+|---|---|---|---|---|---|
+| 01 | **FLICK** | Flick-shot aim — acquire a target and snap to it | 20 s | Click / tap the target | `raw = 30 + 45 × (1 − dt / 1300 ms)` × streak multiplier. Streak multiplier: ×1.0 (0–4), ×1.25 (5–9), ×1.5 (10–14), ×1.75 (15–19), ×2.0 (20+). Empty click: −30 and streak reset. Target expires after 1.3 s (streak reset). |
+| 02 | **REACT** | Reaction time with a go / no-go rule | 5 trials (~13 s) | Click / tap anywhere or SPACE when **GO!** flashes | `score = clamp(1100 − reactionMs, 0, 1000)`. Clicking during `HOLD…` is a false start → 0 pts. No input within 2 s of GO → timeout, 0 pts. |
+| 03 | **STEAL** | Timing precision under pressure (last-hit / objective-steal timing) | 6 reps (~16 s) | Click / tap anywhere or SPACE | Strike when the core's HP gauge is inside the golden **STRIKE WINDOW**: `p = 1 − |hp − center| / half`, `points = 200 + 300·p` (edge 200, dead centre 500) + 100 **PERFECT** bonus when `p ≥ 0.85` → max 600. Outside the window: 0. |
+
+Why three skills instead of one? The judging criteria reward **Quality of the Idea** and **Design** (a complete product experience). One aim trainer is a demo; a three-round gauntlet with a single combined "Reflex Rating", a per-mode breakdown and a rating tier gives players a story ("I'm fast on REACT but choke on STEAL"), gives spectators something to compare, and gives the run a natural three-act pacing (burst → tension → precision) of about 55 seconds — long enough to feel like a run, short enough that a queue keeps moving.
+
+**Originality & IP:** every mode name, callout, visual and sound is original. No Riot Games champions, ability names, maps or artwork are used; "STEAL" deliberately avoids Riot-specific terms. GRID data was optional for Category 3 and not needed for skill drills; nothing from GRID is committed to this repository.
+
+### Round flow
+
+`FLICK (20 s)` → **1.7 s transition banner** announcing the next round and its one-line rule → `REACT (5 trials)` → **1.7 s banner** → `STEAL (6 reps)` → **result screen** (score count-up, tier, breakdown, rank, share card / replay / board). In the automated test runs the complete run lasted **52.1 s (desktop)** and **54.3 s (mobile)** — comfortably under the 3-minute limit.
+
+## 3. Scoring & tier calibration (data-driven)
+
+We wrote scripted players with different skill parameters (flick reaction delay, mis-click rate, reaction time, timing bias/miss rate) and ran **24 seeded runs per profile** through the real engine (`tests/simulate.html`, results in [`docs/evidence/simulation-results.json`](evidence/simulation-results.json)).
+
+| Scripted profile | Mean total | Range | FLICK mean | REACT mean | STEAL mean | Tier spread (24 runs) |
+|---|---:|---:|---:|---:|---:|---|
+| Rookie — casual booth visitor | 5,553 | 4,532–6,553 | 873 | 3,395 | 1,284 | C ×19, B ×5 |
+| Starter — plays games sometimes | 7,124 | 5,973–8,560 | 1,485 | 3,775 | 1,864 | B ×20, A ×3, C ×1 |
+| Contender — regular gamer | 8,591 | 6,784–10,256 | 2,404 | 4,065 | 2,121 | A ×19, B ×5 |
+| Pro — high-ranked gamer | 11,081 | 9,823–12,425 | 4,052 | 4,356 | 2,673 | S ×19, A ×5 |
+| Elite — tournament player | 14,420 | 14,072–14,744 | 6,547 | 4,574 | 3,299 | S+ ×24 |
+| Robot — near-human limit | 17,560 | 17,350–17,718 | 9,208 | 4,799 | 3,552 | S+ ×24 |
+
+The tier thresholds were set on those distributions:
+
+| Tier | Score | Anchored to |
+|---|---|---|
+| D · ROOKIE | 0 – 3,999 | below the casual booth visitor range — a first-timer who misses many targets |
+| C · STARTER | 4,000 – 5,999 | casual booth visitor (mean 5,553) |
+| B · CONTENDER | 6,000 – 7,999 | plays games sometimes (mean 7,124) |
+| A · PRO | 8,000 – 10,499 | regular gamer (mean 8,591) |
+| S · ELITE | 10,500 – 13,999 | high-ranked gamer (mean 11,081) |
+| S+ · SKY'S THE LIMIT | 14,000+ | tournament-level (mean 14,420) |
+
+The first calibration pass showed FLICK dominating the total (a high-skill bot earned 57% of its score in FLICK). Its base/speed values were re-balanced (50/70 → 30/45 per hit) so the three modes contribute comparably for a strong player (≈ 6.5k / 4.6k / 3.3k for the Elite profile) and the tiers form a clean ladder. In the e2e test a scripted "skilled visitor" (255 ms flick delay, 170 ms reaction, strikes within ±10% of the window centre) scored **13,406 — ELITE** on desktop and **10,783 — ELITE** on mobile via touch.
+
+### Fairness & determinism
+
+- Reaction time is measured from the render-loop timestamp of the GO event to the pointer/space event (`performance.now()`), so it includes the player's own reaction only — no animation-frame quantisation beyond one frame.
+- Every run uses a fresh 32-bit seed (`crypto.getRandomValues`); target positions, REACT delays and STEAL window centres are drawn from a seeded `mulberry32` PRNG inside the engine. `?seed=…` reproduces any run (used by the e2e tests).
+- Input times and coordinates are quantised to 2 decimals before they are both **applied** and **stored**, so a live run and its replay are bit-for-bit identical (asserted in the unit tests).
+
+## 4. Booth-readiness
+
+| Requirement | Implementation |
+|---|---|
+| Reset cleanly between players | Result screen has a 25-second **auto-reset countdown** back to the attract screen; the countdown is held while a modal (replay / share / settings) is open or the tab is hidden, and restarted when the player interacts. Starting a new run clears the canvas effects, HUD cache and tag field. |
+| Stay responsive during sustained use | No counts are unbounded: top 50 entries in `localStorage`, particles/floaters are culled by age every frame, canvas is a single DPR-capped square (max 860 CSS px), all module code is loaded once. e2e measured 51–54 s runs with zero console errors. |
+| No Wi-Fi / unreliable event network | Everything is local: fonts, icons, audio (WebAudio synthesis), artwork (SVG/canvas) and data (`localStorage`). A service worker caches the app shell after the first visit (network-first with a 1.5 s timeout, then cache) and the manifest makes it installable. The leaderboard works from `localStorage`; the second-monitor display syncs via `BroadcastChannel` + `storage` events — no server, no network. |
+| Second-monitor **local live leaderboard** | `?display=1` opens Booth Display mode: 1920×1080-friendly top-10 board + "SCORE TO BEAT" hero panel. When another tab saves a run, the display re-renders instantly and shows a "NEW ENTRY · TAG · SCORE" toast. Verified cross-tab in the e2e suite. |
+| Operator controls | Settings modal: sound, reduced motion, fullscreen, open booth display, export all runs as CSV, reset leaderboard behind a custom confirm dialog. `ESC` backs out of modals/screens (useful when a visitor wanders off mid-run). |
+| Accessibility | Mouse, touch and keyboard parity (SPACE = strike/react, Enter = start/save, Esc, M mute, F fullscreen); 44 px+ buttons; focus-visible rings; `prefers-reduced-motion` respected (and togglable) by cutting particles and shake; contrast-checked palette; no zoom lock. |
+| Mobile / tablet | Portrait-first responsive layout tested at 390×844 with touch taps; arena 367×367 px; no horizontal overflow on any screen (asserted). Landscape / desktop layout tested at 1440×900 and 1920×1080. |
+
+## 5. Deterministic replay & integrity ("Instant Replay")
+
+Every saved run stores `{ seed, inputs: [[t, kind, x, y], …] }`. The replay player builds a fresh `ArenaEngine(seed)`, advances it on a virtual clock, feeds each recorded input at its original timestamp, draws the ghost cursor and click ripples over the same canvas renderer, and compares the recomputed final score with the leaderboard entry: only then does it display **REPLAY VERIFIED ✓**. This is the booth's "how did they do that?" moment and a small integrity check that leaderboard scores really came from a legal input timeline.
+
+- Unit test: *"replay from seed + recorded inputs reproduces the run exactly"* compares the total, FLICK breakdown, and every REACT and STEAL result.
+- e2e test: opens the replay from the result screen, fast-forwards to the end and asserts the overlay text contains `REPLAY VERIFIED` and the original score.
+
+## 6. Look, sound, feel
+
+- **Own look**: night-sky navy → electric sky blue → championship gold, drifting cloud silhouettes, perspective floor grid, a cloud-reticle mark drawn as original SVG. Typography: *Barlow Condensed* (display) + *JetBrains Mono* (numerals/labels; the project's nod to the sponsor's open-source font, OFL). All fonts are bundled locally so the booth works offline.
+- **Game feel**: target pop-in with back-ease, shrinking timer arcs, particle bursts, shockwave rings, floating score/streak text, multiplier chip, screen shake at streak milestones, gold "PERFECT" chimes, GO flash, scan rings during HOLD, instant colour feedback for misses. Reduced-motion mode tones all of this down.
+- **Sound**: synthesised live with the Web Audio API (oscillators + filtered noise). No sample files, no copyrighted music, no third-party audio.
+
+## 7. Testing methodology
+
+1. **29 in-browser unit tests** (`tests/unit.html`) — PRNG determinism, scoring helpers, tier thresholds, each engine rule (first spawn, hit scoring, miss click, streak multiplier, round end, early click, timeout, STEAL expiry/centre strike, idle run duration), scripted-bot full run, **exact replay reproduction**, same-seed byte-equality, skill ordering, input-code round-trip, tag sanitising, leaderboard sort/ties/top-50/today filter/tag edit/CSV/clear.
+2. **Calibration harness** (`tests/simulate.html`) — 6 profiles × 24 runs for tier tuning (saved JSON).
+3. **45-check end-to-end booth test** (`tests/e2e.py`, Playwright + Chromium) — real mouse, keyboard and touch input across desktop (1440×900) and mobile (390×844): full run → result → tag edit → replay + verification → share card PNG + download → board tabs → attract preview → settings (reduced motion, CSV export) → booth display on 1920×1080 → live cross-tab update → persistence after reload → no overflow → zero console/page errors. Screenshots in `docs/screenshots/`, report in `tests/e2e-report.json`.
+4. **PyCharm Community 2025.3 static inspection** — headless CLI with the project audit profile; 979 → 289 findings after fixing the real ones; details in [`JETBRAINS_EVIDENCE.md`](JETBRAINS_EVIDENCE.md).
+
+## 8. What we would do next
+
+- **Optional online layer**: the game is intentionally local-first; a Cloud9-hosted relay could merge booth boards across venues into a global daily board without changing gameplay (the entry format is already portable JSON).
+- **More drills**: e.g. a tracking/trace mode or a two-target "double-tap" FLICK variant; the engine already supports adding a mode as a phase.
+- **Sound/voice**: short original announcer lines, or an operator-configurable tournament timer ("beat the pro" challenge).
+- **Physical booth ideas**: printed QR card to the demo URL, a "beat the creator" ghost target using a recorded elite seed, and top-3 name callouts on the display monitor.
+- **AI workflow**: with a JetBrains AI license (e.g. Junie or JetBrains Air) the same PyCharm inspection loop could run continuously inside the editor; see [`AI_SHOWCASE.md`](AI_SHOWCASE.md).
+
+## 9. Limitations (honest list)
+
+- Leaderboards and replays are per-device (localStorage). Two booth devices don't share a board without an added relay (deliberate trade-off for offline reliability).
+- The display mode requires a second window/tab on the same browser profile (same origin) to sync; a separate machine won't see it.
+- Touch latency varies by device; the game uses `pointerdown` (not `click`) to keep response immediate.
+- The headless PyCharm audit run could not attach a Python SDK, so three `PyInterpreterInspection` notes remain (environmental, not code).

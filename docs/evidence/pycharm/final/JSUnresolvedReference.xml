@@ -1,0 +1,1445 @@
+<problems is_local_tool="true">
+<problem>
+  <file>file://$PROJECT_DIR$/js/audio.js</file>
+  <line>10</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/audio.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable webkitAudioContext #loc</description>
+  <highlighted_element>webkitAudioContext</highlighted_element>
+  <language>JavaScript</language>
+  <offset>87</offset>
+  <length>18</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/audio.js</file>
+  <line>25</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/audio.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable webkitAudioContext #loc</description>
+  <highlighted_element>webkitAudioContext</highlighted_element>
+  <language>JavaScript</language>
+  <offset>49</offset>
+  <length>18</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>105</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable btn_sound #loc</description>
+  <highlighted_element>btn_sound</highlighted_element>
+  <language>JavaScript</language>
+  <offset>10</offset>
+  <length>9</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>109</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable btn_sound_g #loc</description>
+  <highlighted_element>btn_sound_g</highlighted_element>
+  <language>JavaScript</language>
+  <offset>10</offset>
+  <length>11</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>110</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable set_sound #loc</description>
+  <highlighted_element>set_sound</highlighted_element>
+  <language>JavaScript</language>
+  <offset>10</offset>
+  <length>9</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>114</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable set_motion #loc</description>
+  <highlighted_element>set_motion</highlighted_element>
+  <language>JavaScript</language>
+  <offset>10</offset>
+  <length>10</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>155</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable arena_overlay #loc</description>
+  <highlighted_element>arena_overlay</highlighted_element>
+  <language>JavaScript</language>
+  <offset>6</offset>
+  <length>13</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>159</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable tag_input #loc</description>
+  <highlighted_element>tag_input</highlighted_element>
+  <language>JavaScript</language>
+  <offset>10</offset>
+  <length>9</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>171</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable mode_cards #loc</description>
+  <highlighted_element>mode_cards</highlighted_element>
+  <language>JavaScript</language>
+  <offset>6</offset>
+  <length>10</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>189</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable attract_empty #loc</description>
+  <highlighted_element>attract_empty</highlighted_element>
+  <language>JavaScript</language>
+  <offset>6</offset>
+  <length>13</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>190</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable attract_top3 #loc</description>
+  <highlighted_element>attract_top3</highlighted_element>
+  <language>JavaScript</language>
+  <offset>6</offset>
+  <length>12</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>210</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable tag_input #loc</description>
+  <highlighted_element>tag_input</highlighted_element>
+  <language>JavaScript</language>
+  <offset>21</offset>
+  <length>9</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>223</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable arena_overlay #loc</description>
+  <highlighted_element>arena_overlay</highlighted_element>
+  <language>JavaScript</language>
+  <offset>6</offset>
+  <length>13</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>225</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable hud_score #loc</description>
+  <highlighted_element>hud_score</highlighted_element>
+  <language>JavaScript</language>
+  <offset>6</offset>
+  <length>9</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>226</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable hud_stats #loc</description>
+  <highlighted_element>hud_stats</highlighted_element>
+  <language>JavaScript</language>
+  <offset>6</offset>
+  <length>9</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>328</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable arena_overlay #loc</description>
+  <highlighted_element>arena_overlay</highlighted_element>
+  <language>JavaScript</language>
+  <offset>6</offset>
+  <length>13</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>334</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable arena_overlay #loc</description>
+  <highlighted_element>arena_overlay</highlighted_element>
+  <language>JavaScript</language>
+  <offset>6</offset>
+  <length>13</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>339</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable arena_overlay #loc</description>
+  <highlighted_element>arena_overlay</highlighted_element>
+  <language>JavaScript</language>
+  <offset>6</offset>
+  <length>13</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>358</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable hud_round_num #loc</description>
+  <highlighted_element>hud_round_num</highlighted_element>
+  <language>JavaScript</language>
+  <offset>6</offset>
+  <length>13</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>359</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable hud_round_name #loc</description>
+  <highlighted_element>hud_round_name</highlighted_element>
+  <language>JavaScript</language>
+  <offset>6</offset>
+  <length>14</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>360</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable hud_hint #loc</description>
+  <highlighted_element>hud_hint</highlighted_element>
+  <language>JavaScript</language>
+  <offset>6</offset>
+  <length>8</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>369</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable combo_chip #loc</description>
+  <highlighted_element>combo_chip</highlighted_element>
+  <language>JavaScript</language>
+  <offset>8</offset>
+  <length>10</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>372</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable combo_chip #loc</description>
+  <highlighted_element>combo_chip</highlighted_element>
+  <language>JavaScript</language>
+  <offset>8</offset>
+  <length>10</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>379</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable combo_chip #loc</description>
+  <highlighted_element>combo_chip</highlighted_element>
+  <language>JavaScript</language>
+  <offset>10</offset>
+  <length>10</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>389</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable hud_score #loc</description>
+  <highlighted_element>hud_score</highlighted_element>
+  <language>JavaScript</language>
+  <offset>8</offset>
+  <length>9</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>409</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable hud_progress_bar #loc</description>
+  <highlighted_element>hud_progress_bar</highlighted_element>
+  <language>JavaScript</language>
+  <offset>8</offset>
+  <length>16</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>432</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable hud_stats #loc</description>
+  <highlighted_element>hud_stats</highlighted_element>
+  <language>JavaScript</language>
+  <offset>8</offset>
+  <length>9</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>448</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable arena_overlay #loc</description>
+  <highlighted_element>arena_overlay</highlighted_element>
+  <language>JavaScript</language>
+  <offset>6</offset>
+  <length>13</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>493</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable res_date #loc</description>
+  <highlighted_element>res_date</highlighted_element>
+  <language>JavaScript</language>
+  <offset>6</offset>
+  <length>8</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>494</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable res_newbest #loc</description>
+  <highlighted_element>res_newbest</highlighted_element>
+  <language>JavaScript</language>
+  <offset>6</offset>
+  <length>11</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>496</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable res_tier #loc</description>
+  <highlighted_element>res_tier</highlighted_element>
+  <language>JavaScript</language>
+  <offset>6</offset>
+  <length>8</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>497</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable res_tier #loc</description>
+  <highlighted_element>res_tier</highlighted_element>
+  <language>JavaScript</language>
+  <offset>6</offset>
+  <length>8</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>498</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable res_tier #loc</description>
+  <highlighted_element>res_tier</highlighted_element>
+  <language>JavaScript</language>
+  <offset>6</offset>
+  <length>8</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>499</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable res_tier #loc</description>
+  <highlighted_element>res_tier</highlighted_element>
+  <language>JavaScript</language>
+  <offset>6</offset>
+  <length>8</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>501</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable res_score #loc</description>
+  <highlighted_element>res_score</highlighted_element>
+  <language>JavaScript</language>
+  <offset>19</offset>
+  <length>9</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>504</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable res_rank #loc</description>
+  <highlighted_element>res_rank</highlighted_element>
+  <language>JavaScript</language>
+  <offset>6</offset>
+  <length>8</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>507</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable res_tagpill #loc</description>
+  <highlighted_element>res_tagpill</highlighted_element>
+  <language>JavaScript</language>
+  <offset>6</offset>
+  <length>11</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>512</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable res_flick_score #loc</description>
+  <highlighted_element>res_flick_score</highlighted_element>
+  <language>JavaScript</language>
+  <offset>6</offset>
+  <length>15</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>513</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable res_flick_sub #loc</description>
+  <highlighted_element>res_flick_sub</highlighted_element>
+  <language>JavaScript</language>
+  <offset>6</offset>
+  <length>13</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>514</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable res_react_score #loc</description>
+  <highlighted_element>res_react_score</highlighted_element>
+  <language>JavaScript</language>
+  <offset>6</offset>
+  <length>15</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>515</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable res_react_sub #loc</description>
+  <highlighted_element>res_react_sub</highlighted_element>
+  <language>JavaScript</language>
+  <offset>6</offset>
+  <length>13</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>516</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable res_steal_score #loc</description>
+  <highlighted_element>res_steal_score</highlighted_element>
+  <language>JavaScript</language>
+  <offset>6</offset>
+  <length>15</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>517</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable res_steal_sub #loc</description>
+  <highlighted_element>res_steal_sub</highlighted_element>
+  <language>JavaScript</language>
+  <offset>6</offset>
+  <length>13</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>519</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable res_tag_input #loc</description>
+  <highlighted_element>res_tag_input</highlighted_element>
+  <language>JavaScript</language>
+  <offset>6</offset>
+  <length>13</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>555</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable res_countdown #loc</description>
+  <highlighted_element>res_countdown</highlighted_element>
+  <language>JavaScript</language>
+  <offset>8</offset>
+  <length>13</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>556</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable res_autobar #loc</description>
+  <highlighted_element>res_autobar</highlighted_element>
+  <language>JavaScript</language>
+  <offset>8</offset>
+  <length>11</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>578</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable res_tag_input #loc</description>
+  <highlighted_element>res_tag_input</highlighted_element>
+  <language>JavaScript</language>
+  <offset>30</offset>
+  <length>13</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>581</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable res_tagpill #loc</description>
+  <highlighted_element>res_tagpill</highlighted_element>
+  <language>JavaScript</language>
+  <offset>6</offset>
+  <length>11</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>582</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable res_tag_input #loc</description>
+  <highlighted_element>res_tag_input</highlighted_element>
+  <language>JavaScript</language>
+  <offset>6</offset>
+  <length>13</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>592</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable board_empty #loc</description>
+  <highlighted_element>board_empty</highlighted_element>
+  <language>JavaScript</language>
+  <offset>6</offset>
+  <length>11</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>593</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable board_list #loc</description>
+  <highlighted_element>board_list</highlighted_element>
+  <language>JavaScript</language>
+  <offset>6</offset>
+  <length>10</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>637</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable display_toast #loc</description>
+  <highlighted_element>display_toast</highlighted_element>
+  <language>JavaScript</language>
+  <offset>6</offset>
+  <length>13</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>641</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable display_clock #loc</description>
+  <highlighted_element>display_clock</highlighted_element>
+  <language>JavaScript</language>
+  <offset>11</offset>
+  <length>13</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>649</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable display_day #loc</description>
+  <highlighted_element>display_day</highlighted_element>
+  <language>JavaScript</language>
+  <offset>6</offset>
+  <length>11</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>650</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable display_empty #loc</description>
+  <highlighted_element>display_empty</highlighted_element>
+  <language>JavaScript</language>
+  <offset>6</offset>
+  <length>13</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>651</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable display_list #loc</description>
+  <highlighted_element>display_list</highlighted_element>
+  <language>JavaScript</language>
+  <offset>6</offset>
+  <length>12</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>665</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable display_hero_tag #loc</description>
+  <highlighted_element>display_hero_tag</highlighted_element>
+  <language>JavaScript</language>
+  <offset>8</offset>
+  <length>16</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>666</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable display_hero_score #loc</description>
+  <highlighted_element>display_hero_score</highlighted_element>
+  <language>JavaScript</language>
+  <offset>8</offset>
+  <length>18</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>667</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable display_hero_tier #loc</description>
+  <highlighted_element>display_hero_tier</highlighted_element>
+  <language>JavaScript</language>
+  <offset>8</offset>
+  <length>17</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>668</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable display_hero_tier #loc</description>
+  <highlighted_element>display_hero_tier</highlighted_element>
+  <language>JavaScript</language>
+  <offset>8</offset>
+  <length>17</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>669</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable display_hero_break #loc</description>
+  <highlighted_element>display_hero_break</highlighted_element>
+  <language>JavaScript</language>
+  <offset>8</offset>
+  <length>18</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>674</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable display_hero_tag #loc</description>
+  <highlighted_element>display_hero_tag</highlighted_element>
+  <language>JavaScript</language>
+  <offset>8</offset>
+  <length>16</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>675</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable display_hero_score #loc</description>
+  <highlighted_element>display_hero_score</highlighted_element>
+  <language>JavaScript</language>
+  <offset>8</offset>
+  <length>18</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>676</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable display_hero_tier #loc</description>
+  <highlighted_element>display_hero_tier</highlighted_element>
+  <language>JavaScript</language>
+  <offset>8</offset>
+  <length>17</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>677</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable display_hero_tier #loc</description>
+  <highlighted_element>display_hero_tier</highlighted_element>
+  <language>JavaScript</language>
+  <offset>8</offset>
+  <length>17</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>678</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable display_hero_break #loc</description>
+  <highlighted_element>display_hero_break</highlighted_element>
+  <language>JavaScript</language>
+  <offset>8</offset>
+  <length>18</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>683</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable display_toast #loc</description>
+  <highlighted_element>display_toast</highlighted_element>
+  <language>JavaScript</language>
+  <offset>6</offset>
+  <length>13</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>684</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable display_toast #loc</description>
+  <highlighted_element>display_toast</highlighted_element>
+  <language>JavaScript</language>
+  <offset>6</offset>
+  <length>13</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>687</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable display_toast #loc</description>
+  <highlighted_element>display_toast</highlighted_element>
+  <language>JavaScript</language>
+  <offset>52</offset>
+  <length>13</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>731</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable replay_canvas #loc</description>
+  <highlighted_element>replay_canvas</highlighted_element>
+  <language>JavaScript</language>
+  <offset>41</offset>
+  <length>13</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>741</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable replay_title #loc</description>
+  <highlighted_element>replay_title</highlighted_element>
+  <language>JavaScript</language>
+  <offset>6</offset>
+  <length>12</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>742</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable replay_seed #loc</description>
+  <highlighted_element>replay_seed</highlighted_element>
+  <language>JavaScript</language>
+  <offset>6</offset>
+  <length>11</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>743</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable replay_pause #loc</description>
+  <highlighted_element>replay_pause</highlighted_element>
+  <language>JavaScript</language>
+  <offset>6</offset>
+  <length>12</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>744</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable replay_overlay #loc</description>
+  <highlighted_element>replay_overlay</highlighted_element>
+  <language>JavaScript</language>
+  <offset>6</offset>
+  <length>14</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>775</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable replay_pause #loc</description>
+  <highlighted_element>replay_pause</highlighted_element>
+  <language>JavaScript</language>
+  <offset>12</offset>
+  <length>12</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>776</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable replay_overlay #loc</description>
+  <highlighted_element>replay_overlay</highlighted_element>
+  <language>JavaScript</language>
+  <offset>12</offset>
+  <length>14</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>794</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable replay_pause #loc</description>
+  <highlighted_element>replay_pause</highlighted_element>
+  <language>JavaScript</language>
+  <offset>6</offset>
+  <length>12</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>809</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable replay_pause #loc</description>
+  <highlighted_element>replay_pause</highlighted_element>
+  <language>JavaScript</language>
+  <offset>6</offset>
+  <length>12</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>810</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable replay_overlay #loc</description>
+  <highlighted_element>replay_overlay</highlighted_element>
+  <language>JavaScript</language>
+  <offset>6</offset>
+  <length>14</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>819</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable replay_overlay #loc</description>
+  <highlighted_element>replay_overlay</highlighted_element>
+  <language>JavaScript</language>
+  <offset>6</offset>
+  <length>14</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>829</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable replay_pause #loc</description>
+  <highlighted_element>replay_pause</highlighted_element>
+  <language>JavaScript</language>
+  <offset>6</offset>
+  <length>12</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>857</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable share_canvas #loc</description>
+  <highlighted_element>share_canvas</highlighted_element>
+  <language>JavaScript</language>
+  <offset>26</offset>
+  <length>12</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>858</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable share_canvas #loc</description>
+  <highlighted_element>share_canvas</highlighted_element>
+  <language>JavaScript</language>
+  <offset>34</offset>
+  <length>12</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>863</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable share_preview #loc</description>
+  <highlighted_element>share_preview</highlighted_element>
+  <language>JavaScript</language>
+  <offset>6</offset>
+  <length>13</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>865</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable share_native #loc</description>
+  <highlighted_element>share_native</highlighted_element>
+  <language>JavaScript</language>
+  <offset>6</offset>
+  <length>12</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>916</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable confirm_title #loc</description>
+  <highlighted_element>confirm_title</highlighted_element>
+  <language>JavaScript</language>
+  <offset>6</offset>
+  <length>13</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>917</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable confirm_text #loc</description>
+  <highlighted_element>confirm_text</highlighted_element>
+  <language>JavaScript</language>
+  <offset>6</offset>
+  <length>12</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>918</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable confirm_ok #loc</description>
+  <highlighted_element>confirm_ok</highlighted_element>
+  <language>JavaScript</language>
+  <offset>6</offset>
+  <length>10</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>948</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable toast #loc</description>
+  <highlighted_element>toast</highlighted_element>
+  <language>JavaScript</language>
+  <offset>11</offset>
+  <length>5</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>959</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable btn_start #loc</description>
+  <highlighted_element>btn_start</highlighted_element>
+  <language>JavaScript</language>
+  <offset>6</offset>
+  <length>9</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>960</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable btn_sound #loc</description>
+  <highlighted_element>btn_sound</highlighted_element>
+  <language>JavaScript</language>
+  <offset>6</offset>
+  <length>9</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>961</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable btn_sound_g #loc</description>
+  <highlighted_element>btn_sound_g</highlighted_element>
+  <language>JavaScript</language>
+  <offset>6</offset>
+  <length>11</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>962</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable btn_fullscreen #loc</description>
+  <highlighted_element>btn_fullscreen</highlighted_element>
+  <language>JavaScript</language>
+  <offset>6</offset>
+  <length>14</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>963</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable btn_settings #loc</description>
+  <highlighted_element>btn_settings</highlighted_element>
+  <language>JavaScript</language>
+  <offset>6</offset>
+  <length>12</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>964</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable btn_board_a #loc</description>
+  <highlighted_element>btn_board_a</highlighted_element>
+  <language>JavaScript</language>
+  <offset>6</offset>
+  <length>11</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>965</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable btn_display_a #loc</description>
+  <highlighted_element>btn_display_a</highlighted_element>
+  <language>JavaScript</language>
+  <offset>6</offset>
+  <length>13</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>966</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable btn_display_b #loc</description>
+  <highlighted_element>btn_display_b</highlighted_element>
+  <language>JavaScript</language>
+  <offset>6</offset>
+  <length>13</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>969</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable arena_canvas #loc</description>
+  <highlighted_element>arena_canvas</highlighted_element>
+  <language>JavaScript</language>
+  <offset>6</offset>
+  <length>12</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>970</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable arena_canvas #loc</description>
+  <highlighted_element>arena_canvas</highlighted_element>
+  <language>JavaScript</language>
+  <offset>6</offset>
+  <length>12</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>971</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable btn_home_g #loc</description>
+  <highlighted_element>btn_home_g</highlighted_element>
+  <language>JavaScript</language>
+  <offset>6</offset>
+  <length>10</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>974</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable btn_again #loc</description>
+  <highlighted_element>btn_again</highlighted_element>
+  <language>JavaScript</language>
+  <offset>6</offset>
+  <length>9</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>975</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable btn_replay #loc</description>
+  <highlighted_element>btn_replay</highlighted_element>
+  <language>JavaScript</language>
+  <offset>6</offset>
+  <length>10</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>980</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable btn_share #loc</description>
+  <highlighted_element>btn_share</highlighted_element>
+  <language>JavaScript</language>
+  <offset>6</offset>
+  <length>9</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>981</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable btn_board_r #loc</description>
+  <highlighted_element>btn_board_r</highlighted_element>
+  <language>JavaScript</language>
+  <offset>6</offset>
+  <length>11</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>982</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable btn_home_r #loc</description>
+  <highlighted_element>btn_home_r</highlighted_element>
+  <language>JavaScript</language>
+  <offset>6</offset>
+  <length>10</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>983</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable btn_tag_save #loc</description>
+  <highlighted_element>btn_tag_save</highlighted_element>
+  <language>JavaScript</language>
+  <offset>6</offset>
+  <length>12</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>984</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable res_tag_input #loc</description>
+  <highlighted_element>res_tag_input</highlighted_element>
+  <language>JavaScript</language>
+  <offset>6</offset>
+  <length>13</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>987</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable btn_board_back #loc</description>
+  <highlighted_element>btn_board_back</highlighted_element>
+  <language>JavaScript</language>
+  <offset>6</offset>
+  <length>14</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>988</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable btn_play_b #loc</description>
+  <highlighted_element>btn_play_b</highlighted_element>
+  <language>JavaScript</language>
+  <offset>6</offset>
+  <length>10</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>989</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable btn_clear_board #loc</description>
+  <highlighted_element>btn_clear_board</highlighted_element>
+  <language>JavaScript</language>
+  <offset>6</offset>
+  <length>15</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>1007</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable board_list #loc</description>
+  <highlighted_element>board_list</highlighted_element>
+  <language>JavaScript</language>
+  <offset>6</offset>
+  <length>10</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>1016</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable btn_display_exit #loc</description>
+  <highlighted_element>btn_display_exit</highlighted_element>
+  <language>JavaScript</language>
+  <offset>6</offset>
+  <length>16</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>1019</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable replay_pause #loc</description>
+  <highlighted_element>replay_pause</highlighted_element>
+  <language>JavaScript</language>
+  <offset>6</offset>
+  <length>12</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>1020</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable replay_restart #loc</description>
+  <highlighted_element>replay_restart</highlighted_element>
+  <language>JavaScript</language>
+  <offset>6</offset>
+  <length>14</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>1021</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable replay_skip #loc</description>
+  <highlighted_element>replay_skip</highlighted_element>
+  <language>JavaScript</language>
+  <offset>6</offset>
+  <length>11</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>1024</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable share_download #loc</description>
+  <highlighted_element>share_download</highlighted_element>
+  <language>JavaScript</language>
+  <offset>6</offset>
+  <length>14</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>1025</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable share_native #loc</description>
+  <highlighted_element>share_native</highlighted_element>
+  <language>JavaScript</language>
+  <offset>6</offset>
+  <length>12</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>1028</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable set_sound #loc</description>
+  <highlighted_element>set_sound</highlighted_element>
+  <language>JavaScript</language>
+  <offset>6</offset>
+  <length>9</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>1029</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable set_motion #loc</description>
+  <highlighted_element>set_motion</highlighted_element>
+  <language>JavaScript</language>
+  <offset>6</offset>
+  <length>10</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>1034</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable set_fullscreen #loc</description>
+  <highlighted_element>set_fullscreen</highlighted_element>
+  <language>JavaScript</language>
+  <offset>6</offset>
+  <length>14</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>1035</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable set_display #loc</description>
+  <highlighted_element>set_display</highlighted_element>
+  <language>JavaScript</language>
+  <offset>6</offset>
+  <length>11</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>1036</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable set_export #loc</description>
+  <highlighted_element>set_export</highlighted_element>
+  <language>JavaScript</language>
+  <offset>6</offset>
+  <length>10</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>1037</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable set_reset #loc</description>
+  <highlighted_element>set_reset</highlighted_element>
+  <language>JavaScript</language>
+  <offset>6</offset>
+  <length>9</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>1039</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable btn_clear_board #loc</description>
+  <highlighted_element>btn_clear_board</highlighted_element>
+  <language>JavaScript</language>
+  <offset>8</offset>
+  <length>15</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>1043</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable confirm_cancel #loc</description>
+  <highlighted_element>confirm_cancel</highlighted_element>
+  <language>JavaScript</language>
+  <offset>6</offset>
+  <length>14</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>1044</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable confirm_ok #loc</description>
+  <highlighted_element>confirm_ok</highlighted_element>
+  <language>JavaScript</language>
+  <offset>6</offset>
+  <length>10</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>1062</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable screen_result #loc</description>
+  <highlighted_element>screen_result</highlighted_element>
+  <language>JavaScript</language>
+  <offset>6</offset>
+  <length>13</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>1063</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable screen_result #loc</description>
+  <highlighted_element>screen_result</highlighted_element>
+  <language>JavaScript</language>
+  <offset>6</offset>
+  <length>13</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>1131</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable arena_canvas #loc</description>
+  <highlighted_element>arena_canvas</highlighted_element>
+  <language>JavaScript</language>
+  <offset>41</offset>
+  <length>12</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>1147</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable tag_input #loc</description>
+  <highlighted_element>tag_input</highlighted_element>
+  <language>JavaScript</language>
+  <offset>10</offset>
+  <length>9</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>1171</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSUnresolvedReference" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unresolved reference</problem_class>
+  <description>Unresolved variable tag_input #loc</description>
+  <highlighted_element>tag_input</highlighted_element>
+  <language>JavaScript</language>
+  <offset>25</offset>
+  <length>9</length>
+</problem>
+</problems>

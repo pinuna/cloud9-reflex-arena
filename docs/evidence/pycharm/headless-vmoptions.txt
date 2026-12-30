@@ -1,0 +1,15 @@
+# PyCharm Community 2025.3 headless-runner JVM options (applied to bin/pycharm64.vmoptions)
+# Needed only because this build ran in a container with a 2 GB RLIMIT_DATA;
+# a normal desktop PyCharm install does not need these settings.
+-Xms64m
+-Xmx640m
+-Xss512k
+-XX:ReservedCodeCacheSize=48m
+-XX:CompressedClassSpaceSize=160m
+-XX:MaxMetaspaceSize=320m
+-XX:+UseSerialGC
+-Djava.io.tmpdir=/workspace/tmp
+-Djava.awt.headless=true
+-Didea.config.path=/workspace/.tools/pycharm/config
+-Didea.system.path=/workspace/.tools/pycharm/system
+-Didea.log.path=/workspace/.tools/pycharm/log

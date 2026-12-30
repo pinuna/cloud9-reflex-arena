@@ -1,0 +1,11 @@
+# OS / editor noise
+.DS_Store
+Thumbs.db
+
+# Python caches (tests + tools)
+__pycache__/
+*.py[cod]
+
+# Local tooling
+node_modules/
+.venv/

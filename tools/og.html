@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cloud9 Reflex Arena — social card source (1200x630)</title>
+<style>
+  @font-face { font-family: 'Barlow Condensed'; font-weight: 600; src: url('../assets/fonts/barlow-condensed-600-latin.woff2') format('woff2'); }
+  @font-face { font-family: 'Barlow Condensed'; font-weight: 800; src: url('../assets/fonts/barlow-condensed-800-latin.woff2') format('woff2'); }
+  @font-face { font-family: 'JetBrains Mono'; font-weight: 400 800; src: url('../assets/fonts/jetbrains-mono-latin.woff2') format('woff2'); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
+  body {
+    position: relative;
+    font-family: 'Barlow Condensed', sans-serif;
+    color: #f2f7ff;
+    background:
+      radial-gradient(700px 420px at 82% 8%, rgba(35, 140, 255, .42), transparent 62%),
+      radial-gradient(600px 380px at 4% 100%, rgba(20, 80, 190, .35), transparent 60%),
+      linear-gradient(160deg, #0a1f42 0%, #061226 52%, #030913 100%);
+  }
+  .cloud { position: absolute; border-radius: 50%; background: radial-gradient(closest-side, rgba(150, 215, 255, .14), rgba(150, 215, 255, 0)); }
+  .c1 { width: 520px; height: 240px; left: -120px; top: -40px; }
+  .c2 { width: 640px; height: 280px; right: -160px; bottom: -90px; }
+  .grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(90, 190, 255, .05) 1px, transparent 1px), linear-gradient(90deg, rgba(90, 190, 255, .05) 1px, transparent 1px); background-size: 60px 60px; mask-image: linear-gradient(180deg, transparent, #000 60%); }
+  .frame { position: absolute; inset: 22px; border: 1px solid rgba(90, 180, 255, .28); border-radius: 22px; }
+  .content { position: relative; padding: 54px 64px; height: 100%; display: flex; flex-direction: column; }
+  .brand { display: flex; align-items: center; gap: 16px; }
+  .brand img { width: 64px; height: 64px; filter: drop-shadow(0 0 18px rgba(53, 200, 255, .6)); }
+  .brand b { display: block; font-weight: 800; font-size: 34px; letter-spacing: .06em; line-height: 1; }
+  .brand span { font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .22em; color: #84a7d2; }
+  .main { flex: 1; display: grid; grid-template-columns: 1.25fr .9fr; gap: 30px; align-items: center; margin-top: 6px; }
+  .eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .18em; color: #8fb6e6; margin-bottom: 10px; }
+  h1 { font-weight: 800; font-size: 124px; line-height: .82; letter-spacing: .005em; text-transform: uppercase; }
+  h1 span { display: block; }
+  h1 .b { background: linear-gradient(180deg, #a6ecff, #35c8ff 48%, #1c78ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .tag { margin-top: 14px; font-weight: 800; font-size: 36px; letter-spacing: .14em; color: #ffd24a; }
+  .sub { margin-top: 8px; font-family: 'JetBrains Mono', monospace; font-size: 14px; letter-spacing: .04em; color: #a9c1e0; line-height: 1.6; }
+  .card { border-radius: 22px; border: 1px solid rgba(255, 210, 74, .4); background: linear-gradient(165deg, rgba(46, 40, 16, .55), rgba(8, 20, 42, .82)); padding: 22px 26px; box-shadow: 0 0 60px rgba(255, 210, 74, .1); }
+  .card .lbl { font-family: 'JetBrains Mono', monospace; font-size: 12px; letter-spacing: .2em; color: #d4b862; }
+  .card .tagx { font-weight: 800; font-size: 44px; letter-spacing: .06em; margin-top: 2px; }
+  .card .score { font-weight: 800; font-size: 96px; line-height: .9; color: #ffd24a; text-shadow: 0 0 40px rgba(255, 210, 74, .35); }
+  .card .tier { display: inline-block; margin-top: 6px; font-weight: 800; font-size: 24px; letter-spacing: .12em; background: #ffd24a; color: #1a1200; padding: 3px 12px; border-radius: 8px; }
+  .modes { display: flex; gap: 8px; margin-top: 14px; font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .12em; color: #9fc3ec; }
+  .modes span { border: 1px solid rgba(120, 190, 255, .3); border-radius: 999px; padding: 5px 10px; }
+  .foot { display: flex; justify-content: space-between; align-items: center; font-family: 'JetBrains Mono', monospace; font-size: 13px; letter-spacing: .1em; color: #8fb6e6; }
+  .foot b { color: #7fe0ff; }
+</style>
+</head>
+<body>
+  <div class="cloud c1"></div><div class="cloud c2"></div><div class="grid"></div><div class="frame"></div>
+  <div class="content">
+    <div class="brand">
+      <img src="../assets/logo.svg" alt="">
+      <div><b>REFLEX ARENA</b><span>CLOUD9 BOOTH MINI-GAME</span></div>
+    </div>
+    <div class="main">
+      <div>
+        <div class="eyebrow">CLOUD9 x JETBRAINS · SKY'S THE LIMIT HACKATHON 2026</div>
+        <h1><span>REFLEX</span><span class="b">ARENA</span></h1>
+        <div class="tag">AIM. REACT. STEAL.</div>
+        <div class="sub">One ~60-second run. Three pro-gamer micro-skills.<br>Instant replays · local live leaderboard · share card · offline-ready.</div>
+      </div>
+      <div class="card">
+        <div class="lbl">BOOTH RUN CARD</div>
+        <div class="tagx">ACE</div>
+        <div class="score">13,507</div>
+        <div class="tier">ELITE</div>
+        <div class="modes"><span>01 FLICK</span><span>02 REACT</span><span>03 STEAL</span></div>
+      </div>
+    </div>
+    <div class="foot">
+      <span>CATEGORY 3 — EVENT MINI GAME · <b>pinuna.github.io/cloud9-reflex-arena</b></span>
+      <span>PLAY FREE · NO WI-FI NEEDED</span>
+    </div>
+  </div>
+</body>
+</html>

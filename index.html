@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Cloud9 Reflex Arena — Booth Mini-Game</title>
+  <meta name="description" content="Cloud9 Reflex Arena is a fast, juicy 60-second booth mini-game: FLICK targets, REACT to the flash, and STEAL the core. Local live leaderboard, instant replays and a share card — all offline-capable. Built for the Cloud9 x JetBrains: Sky's The Limit Hackathon 2026, Category 3 (Event Mini Game).">
+  <meta name="theme-color" content="#050b1c">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="apple-touch-icon" href="assets/icon-192.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="css/main.css">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Cloud9 Reflex Arena — 60-second booth mini-game">
+  <meta property="og:description" content="AIM. REACT. STEAL. A juicy Cloud9 booth mini-game with instant replays, a local live leaderboard and a share card.">
+  <meta property="og:url" content="https://pinuna.github.io/cloud9-reflex-arena/">
+  <meta property="og:image" content="https://pinuna.github.io/cloud9-reflex-arena/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Cloud9 Reflex Arena">
+  <meta name="twitter:description" content="AIM. REACT. STEAL. A 60-second Cloud9 booth mini-game with instant replays and a local live leaderboard.">
+  <meta name="twitter:image" content="https://pinuna.github.io/cloud9-reflex-arena/assets/og-image.png">
+</head>
+<body data-screen="attract">
+  <div class="sky" aria-hidden="true">
+    <i class="cloud c1"></i><i class="cloud c2"></i><i class="cloud c3"></i>
+    <i class="starfield"></i>
+  </div>
+
+  <div id="app">
+    <!-- ============================================================ ATTRACT -->
+    <section id="screen-attract" class="screen active" aria-label="Start screen">
+      <header class="attract-top">
+        <div class="brand">
+          <img class="brand-mark" src="assets/logo.svg" alt="" width="48" height="48">
+          <div class="brand-text"><b>REFLEX ARENA</b><span>CLOUD9 BOOTH MINI-GAME</span></div>
+        </div>
+        <div class="top-actions">
+          <button id="btn-sound" class="chip-btn" type="button" aria-pressed="false">SOUND ON</button>
+          <button id="btn-fullscreen" class="chip-btn" type="button">FULLSCREEN</button>
+          <button id="btn-settings" class="chip-btn" type="button">SETTINGS</button>
+        </div>
+      </header>
+
+      <main class="attract-main">
+        <div class="hero">
+          <div class="eyebrow">CLOUD9 x JETBRAINS · SKY'S THE LIMIT HACKATHON 2026 · CATEGORY 3</div>
+          <h1 class="title" aria-label="Reflex Arena"><span>REFLEX</span><span>ARENA</span></h1>
+          <p class="tagline">AIM. REACT. STEAL.<em>One ~60-second run. Three pro-gamer micro-skills.</em></p>
+
+          <div class="start-row">
+            <label class="tag-field" for="tag-input">
+              <span>PLAYER TAG</span>
+              <input id="tag-input" maxlength="8" placeholder="ACE" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Player tag">
+            </label>
+            <button id="btn-start" class="btn btn-primary btn-xl" type="button">START RUN <span aria-hidden="true">▸</span></button>
+          </div>
+          <div class="hero-meta">
+            <span>~60 SEC</span><span>MOUSE · TOUCH · SPACE</span><span>NO WI-FI NEEDED</span>
+          </div>
+        </div>
+
+        <aside class="attract-side">
+          <div class="mode-cards" id="mode-cards"></div>
+          <div class="mini-board-card">
+            <div class="mini-head">
+              <span>TOP SCORES</span>
+              <button id="btn-board-a" class="link-btn" type="button">FULL BOARD →</button>
+            </div>
+            <ol id="attract-top3" class="mini-board"></ol>
+            <div id="attract-empty" class="mini-empty" hidden>No runs yet — set the first score!</div>
+          </div>
+        </aside>
+      </main>
+
+      <footer class="attract-foot">
+        <span>Fan-made booth game · original artwork &amp; synthesized audio · v1.0.0</span>
+        <button id="btn-display-a" class="link-btn" type="button">BOOTH DISPLAY MODE →</button>
+      </footer>
+    </section>
+
+    <!-- =============================================================== GAME -->
+    <section id="screen-game" class="screen" aria-label="Game">
+      <header class="hud">
+        <div class="hud-left">
+          <div class="hud-round"><span id="hud-round-num">01</span><span id="hud-round-name">FLICK</span></div>
+          <div class="hud-progress"><i id="hud-progress-bar"></i></div>
+        </div>
+        <div class="hud-center">
+          <div id="hud-score" class="hud-score">0</div>
+          <div class="hud-score-label">TOTAL SCORE</div>
+        </div>
+        <div class="hud-right">
+          <button id="btn-sound-g" class="chip-btn small" type="button" aria-pressed="false">SOUND</button>
+          <button id="btn-home-g" class="chip-btn small" type="button">EXIT</button>
+        </div>
+      </header>
+
+      <div class="stage">
+        <div class="arena-wrap" id="arena-wrap">
+          <canvas id="arena-canvas" aria-label="Reflex Arena playfield"></canvas>
+          <div id="arena-overlay" class="arena-overlay" aria-live="polite"></div>
+          <div id="combo-chip" class="combo-chip" hidden><span class="combo-x">x1.0</span><span class="combo-label">STREAK</span></div>
+        </div>
+      </div>
+
+      <footer class="game-foot">
+        <div id="hud-hint" class="hud-hint">CLICK THE TARGETS — FAST HITS SCORE MORE</div>
+        <div id="hud-stats" class="hud-stats"></div>
+      </footer>
+    </section>
+
+    <!-- ============================================================= RESULT -->
+    <section id="screen-result" class="screen" aria-label="Run result">
+      <div class="result-wrap">
+        <div class="result-top">
+          <div class="eyebrow">RUN COMPLETE · <span id="res-date"></span></div>
+          <div id="res-newbest" class="newbest" hidden>★ NEW BOOTH RECORD ★</div>
+        </div>
+
+        <div class="result-main">
+          <div class="result-score-col">
+            <div id="res-tier" class="res-tier">PRO</div>
+            <div id="res-score" class="res-score">0</div>
+            <div class="res-score-label">TOTAL SCORE</div>
+            <div class="res-rankline">
+              <span id="res-rank">#1 TODAY</span>
+              <span id="res-tagpill">GUEST</span>
+            </div>
+          </div>
+          <div class="result-cards">
+            <article class="res-card" data-mode="flick">
+              <div class="res-card-head"><span class="res-card-num">01</span><b>FLICK</b><span class="res-card-tag">AIM</span></div>
+              <div class="res-card-score" id="res-flick-score">0</div>
+              <div class="res-card-sub" id="res-flick-sub">—</div>
+            </article>
+            <article class="res-card" data-mode="react">
+              <div class="res-card-head"><span class="res-card-num">02</span><b>REACT</b><span class="res-card-tag">SPEED</span></div>
+              <div class="res-card-score" id="res-react-score">0</div>
+              <div class="res-card-sub" id="res-react-sub">—</div>
+            </article>
+            <article class="res-card" data-mode="steal">
+              <div class="res-card-head"><span class="res-card-num">03</span><b>STEAL</b><span class="res-card-tag">TIMING</span></div>
+              <div class="res-card-score" id="res-steal-score">0</div>
+              <div class="res-card-sub" id="res-steal-sub">—</div>
+            </article>
+          </div>
+        </div>
+
+        <div class="result-actions">
+          <div class="tag-save">
+            <label for="res-tag-input">PLAYER TAG</label>
+            <input id="res-tag-input" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false">
+            <button id="btn-tag-save" class="btn btn-ghost btn-s" type="button">SAVE</button>
+          </div>
+          <div class="action-row">
+            <button id="btn-again" class="btn btn-primary" type="button">PLAY AGAIN</button>
+            <button id="btn-replay" class="btn" type="button">▶ WATCH REPLAY</button>
+            <button id="btn-share" class="btn" type="button">SHARE CARD</button>
+            <button id="btn-board-r" class="btn" type="button">LEADERBOARD</button>
+            <button id="btn-home-r" class="btn btn-ghost" type="button">HOME</button>
+          </div>
+        </div>
+
+        <div class="auto-next">
+          <span>Next challenger in <b id="res-countdown">25</b>s</span>
+          <div class="auto-bar"><i id="res-autobar"></i></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================== BOARD -->
+    <section id="screen-board" class="screen" aria-label="Booth leaderboard">
+      <header class="sub-head">
+        <button id="btn-board-back" class="chip-btn" type="button">← BACK</button>
+        <h2>BOOTH LEADERBOARD</h2>
+        <div class="board-tools">
+          <button id="btn-display-b" class="chip-btn" type="button">BOOTH DISPLAY →</button>
+          <button id="btn-clear-board" class="chip-btn danger" type="button">CLEAR BOARD</button>
+        </div>
+      </header>
+      <div class="board-wrap">
+        <div class="board-tabs" role="tablist" aria-label="Leaderboard filter">
+          <button type="button" class="tab active" data-tab="all" role="tab" aria-selected="true">ALL-TIME</button>
+          <button type="button" class="tab" data-tab="today" role="tab" aria-selected="false">TODAY</button>
+        </div>
+        <ol id="board-list" class="board-list"></ol>
+        <div id="board-empty" class="board-empty" hidden>No runs yet. Be the first on the board!</div>
+        <div class="board-note">Scores and replays are stored on this device only — no internet needed. Open <b>BOOTH DISPLAY</b> on a second monitor to show the live top 10.</div>
+      </div>
+      <footer class="board-foot">
+        <button id="btn-play-b" class="btn btn-primary btn-xl" type="button">PLAY NOW <span aria-hidden="true">▸</span></button>
+      </footer>
+    </section>
+
+    <!-- ============================================================ DISPLAY -->
+    <section id="screen-display" class="screen display" aria-label="Booth display leaderboard">
+      <header class="display-head">
+        <div class="display-brand">
+          <img src="assets/logo.svg" alt="" width="64" height="64">
+          <div><b>REFLEX ARENA</b><span>CLOUD9 BOOTH · LIVE LEADERBOARD</span></div>
+        </div>
+        <div class="display-live"><i class="live-dot"></i> LIVE LOCAL BOARD <span id="display-clock">00:00</span></div>
+      </header>
+      <div class="display-grid">
+        <div class="display-board">
+          <div class="display-title">TOP CHALLENGERS <span id="display-day"></span></div>
+          <ol id="display-list"></ol>
+          <div id="display-empty" class="display-empty" hidden>NO RUNS YET — STEP UP AND SET THE FIRST SCORE</div>
+        </div>
+        <aside class="display-hero" id="display-hero">
+          <div class="display-hero-label">SCORE TO BEAT</div>
+          <div id="display-hero-tag" class="display-hero-tag">—</div>
+          <div id="display-hero-score" class="display-hero-score">0</div>
+          <div id="display-hero-tier" class="display-hero-tier">ROOKIE</div>
+          <div id="display-hero-break" class="display-hero-break"></div>
+          <div class="display-cta">PLAY AT THE BOOTH<br><span>~60 seconds · mouse, touch or SPACE</span></div>
+        </aside>
+      </div>
+      <footer class="display-foot">
+        <span>AIM · REACT · STEAL</span>
+        <button id="btn-display-exit" class="chip-btn" type="button">EXIT DISPLAY</button>
+      </footer>
+      <div id="display-toast" class="display-toast" aria-live="polite"></div>
+    </section>
+  </div>
+
+  <!-- ============================================================= MODALS -->
+  <div id="modal-replay" class="modal" role="dialog" aria-modal="true" aria-labelledby="replay-title">
+    <div class="modal-card replay-card">
+      <header class="modal-head">
+        <div><div class="modal-eyebrow">INSTANT REPLAY · DETERMINISTIC ENGINE</div><h3 id="replay-title">ACE · 0</h3></div>
+        <button class="modal-x" type="button" data-close="modal-replay" aria-label="Close replay">✕</button>
+      </header>
+      <div class="replay-stage">
+        <canvas id="replay-canvas"></canvas>
+        <div id="replay-overlay" class="replay-overlay"></div>
+      </div>
+      <div class="replay-controls">
+        <button id="replay-restart" class="btn btn-s" type="button">↺ RESTART</button>
+        <button id="replay-pause" class="btn btn-s btn-primary" type="button">PAUSE</button>
+        <button id="replay-skip" class="btn btn-s" type="button">SKIP TO END ⏭</button>
+        <span class="replay-meta">SEED <code id="replay-seed">—</code></span>
+        <button class="btn btn-s btn-ghost" type="button" data-close="modal-replay">CLOSE</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-share" class="modal" role="dialog" aria-modal="true" aria-labelledby="share-title">
+    <div class="modal-card share-card">
+      <header class="modal-head">
+        <div><div class="modal-eyebrow">SHARE CARD</div><h3 id="share-title">Post your run</h3></div>
+        <button class="modal-x" type="button" data-close="modal-share" aria-label="Close share card">✕</button>
+      </header>
+      <div class="share-preview-wrap"><img id="share-preview" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Share card preview"></div>
+      <div class="share-actions">
+        <button id="share-download" class="btn btn-primary" type="button">DOWNLOAD PNG</button>
+        <button id="share-native" class="btn" type="button" hidden>SHARE…</button>
+        <button class="btn btn-ghost" type="button" data-close="modal-share">CLOSE</button>
+      </div>
+    </div>
+    <canvas id="share-canvas" width="1080" height="1350" hidden></canvas>
+  </div>
+
+  <div id="modal-settings" class="modal" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="modal-card settings-card">
+      <header class="modal-head">
+        <div><div class="modal-eyebrow">BOOTH OPERATOR</div><h3 id="settings-title">Settings</h3></div>
+        <button class="modal-x" type="button" data-close="modal-settings" aria-label="Close settings">✕</button>
+      </header>
+      <div class="settings-rows">
+        <div class="setting-row">
+          <div><b>Sound effects</b><span>Synthesized hits, beeps and chimes</span></div>
+          <button id="set-sound" class="toggle" type="button" aria-pressed="true">ON</button>
+        </div>
+        <div class="setting-row">
+          <div><b>Reduced motion</b><span>Less screen shake and fewer particles</span></div>
+          <button id="set-motion" class="toggle" type="button" aria-pressed="false">OFF</button>
+        </div>
+        <div class="setting-row">
+          <div><b>Fullscreen</b><span>Best for booth kiosks and tablets</span></div>
+          <button id="set-fullscreen" class="btn btn-s" type="button">TOGGLE</button>
+        </div>
+        <div class="setting-row">
+          <div><b>Booth display mode</b><span>Big leaderboard for a second monitor (no Wi-Fi needed)</span></div>
+          <button id="set-display" class="btn btn-s" type="button">OPEN DISPLAY ↗</button>
+        </div>
+        <div class="setting-row">
+          <div><b>Export results</b><span>Download every run as CSV for the event report</span></div>
+          <button id="set-export" class="btn btn-s" type="button">EXPORT CSV</button>
+        </div>
+        <div class="setting-row danger-row">
+          <div><b>Reset leaderboard</b><span>Erases all local scores and replays on this device</span></div>
+          <button id="set-reset" class="btn btn-s btn-danger" type="button">RESET…</button>
+        </div>
+      </div>
+      <div class="settings-keys">
+        <span><kbd>SPACE</kbd> strike / react</span>
+        <span><kbd>M</kbd> mute</span>
+        <span><kbd>F</kbd> fullscreen</span>
+        <span><kbd>ESC</kbd> back</span>
+        <span class="settings-version">Cloud9 Reflex Arena v1.0.0 · local-first · zero network</span>
+      </div>
+    </div>
+  </div>
+
+  <div id="modal-confirm" class="modal" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+    <div class="modal-card confirm-card">
+      <div class="modal-eyebrow">PLEASE CONFIRM</div>
+      <h3 id="confirm-title">Reset leaderboard?</h3>
+      <p id="confirm-text">This erases every saved score on this device.</p>
+      <div class="confirm-actions">
+        <button id="confirm-cancel" class="btn btn-ghost" type="button">CANCEL</button>
+        <button id="confirm-ok" class="btn btn-danger" type="button">RESET</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

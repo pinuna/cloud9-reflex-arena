@@ -1,0 +1,38 @@
+<problems is_local_tool="true">
+<problem>
+  <file>file://$PROJECT_DIR$/tools/make_assets.py</file>
+  <line>1</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/tools/make_assets.py" />
+  <problem_class id="PyInterpreterInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">An invalid interpreter</problem_class>
+  <description>No Python interpreter configured for the project</description>
+  <highlighted_element>#!/usr/bin/env python3 &quot;&quot;&quot;Regenerate the raster assets from the SVG sources. python3 tools/make...</highlighted_element>
+  <language>Python</language>
+  <offset>0</offset>
+  <length>2140</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/tests/e2e.py</file>
+  <line>1</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/tests/e2e.py" />
+  <problem_class id="PyInterpreterInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">An invalid interpreter</problem_class>
+  <description>No Python interpreter configured for the project</description>
+  <highlighted_element>#!/usr/bin/env python3 &quot;&quot;&quot;End-to-end booth test for Cloud9 Reflex Arena. Drives a real Chromium bro...</highlighted_element>
+  <language>Python</language>
+  <offset>0</offset>
+  <length>23989</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/tools/serve.py</file>
+  <line>1</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/tools/serve.py" />
+  <problem_class id="PyInterpreterInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">An invalid interpreter</problem_class>
+  <description>No Python interpreter configured for the project</description>
+  <highlighted_element>#!/usr/bin/env python3 &quot;&quot;&quot;Tiny static server for local playtesting. Usage: python3 tools/serve....</highlighted_element>
+  <language>Python</language>
+  <offset>0</offset>
+  <length>1302</length>
+</problem>
+</problems>

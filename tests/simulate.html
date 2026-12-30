@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Cloud9 Reflex Arena — bot calibration</title>
+  <style>
+    body { background: #061226; color: #e8f3ff; font: 13px/1.5 ui-monospace, Menlo, Consolas, monospace; margin: 0; padding: 20px; }
+    h1 { font-size: 19px; }
+    table { border-collapse: collapse; margin-top: 10px; }
+    th, td { border: 1px solid #24466f; padding: 4px 10px; text-align: right; }
+    th:first-child, td:first-child { text-align: left; }
+    th { color: #7fe0ff; }
+  </style>
+</head>
+<body>
+  <h1>Cloud9 Reflex Arena — bot calibration</h1>
+  <p>Scripted players with different reaction speeds play 24 seeded runs each. Used to calibrate the rating tiers in js/config.js.</p>
+  <div id="out">Running…</div>
+  <script type="module" src="./simulate.js"></script>
+</body>
+</html>

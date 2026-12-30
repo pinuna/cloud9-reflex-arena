@@ -1,0 +1,181 @@
+# Cloud9 Reflex Arena
+
+**AIM. REACT. STEAL.** — a juicy ~60-second booth mini-game for Cloud9 event booths.
+One run, three pro-gamer micro-skills (flick aim, reaction time, timing precision), a local live leaderboard, instant deterministic replays and a share card. No Wi-Fi required.
+
+Built for the **Cloud9 × JetBrains: Sky's The Limit Hackathon 2026** — **Category 3: Event Mini Game**.
+
+[![Live demo](https://img.shields.io/badge/live%20demo-pinuna.github.io%2Fcloud9--reflex--arena-35c8ff)](https://pinuna.github.io/cloud9-reflex-arena/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-ffd24a)](LICENSE)
+[![Tests](https://img.shields.io/badge/tests-29%20unit%20%2B%2045%20e2e%20checks-4dffa6)](tests/e2e-report.json)
+[![PyCharm](https://img.shields.io/badge/built%20%26%20inspected%20with-PyCharm%20Community%202025.3-21d789)](docs/JETBRAINS_EVIDENCE.md)
+
+![Cloud9 Reflex Arena — attract screen](docs/screenshots/01-attract-desktop.png)
+
+## Live demo
+
+**https://pinuna.github.io/cloud9-reflex-arena/** — free, no login, works on desktop and mobile, installable as a PWA, plays offline after the first load.
+
+| FLICK (aim) | REACT (speed) | STEAL (timing) | Result |
+|---|---|---|---|
+| ![FLICK](docs/screenshots/02-desktop-flick-hit.png) | ![REACT](docs/screenshots/02-desktop-react.png) | ![STEAL](docs/screenshots/02-desktop-steal.png) | ![Result](docs/screenshots/03-result-desktop.png) |
+
+More screenshots: [`docs/screenshots/`](docs/screenshots) — incl. the booth display, share card, mobile play and the PyCharm inspection report.
+
+## The 60-second pitch
+
+Booth lines move fast, and a booth mini-game has to entertain a fan from the first click, hand the station to the next person cleanly, and give staff something reliable to run all day without a network.
+
+**Cloud9 Reflex Arena** packages three short skill drills that every competitive gamer understands instantly into one ~55-second run:
+
+| # | Mode | Skill | Length | How it plays | Max per hit / rep |
+|---|---|---|---|---|---|
+| 01 | **FLICK** | Flick-shot aim | 20 s | Click the glowing targets. Faster hits score more; consecutive hits build a streak multiplier (×1.25 → ×2.0). Clicking empty space costs 30 points and resets the streak. | 120 × mult |
+| 02 | **REACT** | Reaction time (go / no-go) | 5 trials (~13 s) | Wait for `HOLD…`, then click or press SPACE the instant the arena flashes **GO**. Early click = false start, 0 points. Score = 1100 − reaction ms. | 1,000 |
+| 03 | **STEAL** | Timing precision | 6 reps (~16 s) | Strike the core (click or SPACE) while its HP gauge is inside the golden **STRIKE WINDOW**. Each rep drains faster and the window narrows (10% → 5% of HP). Perfect centre = 600, edge = 200. | 600 |
+
+Total run time measured in the automated playtests: **51–54 seconds** (well under the 3-minute booth target). There is no tutorial: one hint line under the arena and a 1.7-second round banner explain everything.
+
+Your run ends on a **result screen** with a total score, a rating tier (**ROOKIE → STARTER → CONTENDER → PRO → ELITE → SKY'S THE LIMIT**), a per-mode breakdown, your rank on the board, and a **share card**.
+
+### Scoring & rating tiers
+
+| Tier | Score | Calibrated against (scripted players, 24 seeded runs each) |
+|---|---|---|
+| D · ROOKIE | 0 – 3,999 | first-timer who misses half the targets |
+| C · STARTER | 4,000 – 5,999 | **casual booth visitor** — mean 5,553 (4,532–6,553) |
+| B · CONTENDER | 6,000 – 7,999 | **plays games sometimes** — mean 7,124 |
+| A · PRO | 8,000 – 10,499 | **regular gamer** — mean 8,591 |
+| S · ELITE | 10,500 – 13,999 | **high-ranked gamer** — mean 11,081 (9,823–12,425) |
+| S+ · SKY'S THE LIMIT | 14,000+ | **tournament player** — mean 14,420 |
+
+The tiers were tuned with [`tests/simulate.html`](tests/simulate.html) (raw data in [`docs/evidence/simulation-results.json`](docs/evidence/simulation-results.json)); see [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md).
+
+## Feature tour
+
+- **Complete booth loop** — attract screen → tag entry → 3-round run → clear score screen → auto-reset (25 s countdown, paused while any modal is open or the tab is hidden) back to the attract screen for the next player. "PLAY AGAIN" starts a fresh run in one click.
+- **Local-first leaderboard** — top 50 runs in `localStorage`, top 10 shown, **ALL-TIME** / **TODAY** tabs, per-entry replay button, `CLEAR BOARD` behind a two-step confirm. No accounts, no server, no network calls.
+- **Booth Display mode for a second monitor** — open `?display=1` (or **BOOTH DISPLAY MODE →** in the footer / settings). Shows a big "Top Challengers" board and a "SCORE TO BEAT" hero panel. New runs from another tab appear live via `BroadcastChannel` + `storage` events — still zero network — with a "NEW ENTRY · TAG · SCORE" toast.
+- **Instant deterministic replays** — every run stores a 32-bit seed and a compact input log (`[t, kind, x, y]`). The replay re-runs the same engine on a virtual clock, draws the ghost cursor over the canvas and **verifies the recomputed score equals the stored score** (`REPLAY VERIFIED ✓`). Play / pause / restart / skip to end.
+- **Share card** — a 1080×1350 PNG generated entirely on a canvas (no external images), with tier, score, breakdown, tag and URL. Download or native share (`navigator.share` with files) on supported devices.
+- **Juicy game feel** — particles, shockwave rings, floating score text, streak multiplier chip, screen shake (with a reduced-motion mode), WebAudio-synthesised hits/beeps/chimes (zero audio assets, no copyrighted music), haptics on supported phones.
+- **Accessible & responsive** — mouse, touch and keyboard (SPACE to strike/react, Enter to start/save, ESC to go back, M mute, F fullscreen), 44 px+ targets, focus rings, `prefers-reduced-motion` respected by default, portrait-first mobile layout and a landscape/desktop layout. No horizontal scroll at 390 px or 1440 px (checked in the e2e suite).
+- **Booth operator settings** — sound toggle, reduced motion, fullscreen, booth display, export all runs as CSV, reset leaderboard, keyboard reference.
+- **Offline PWA** — `manifest.webmanifest`, icons and a service worker (`sw.js`) that serves the cached app shell after a 1.5 s network attempt. A booth tablet can run all day with the Wi-Fi off.
+- **Zero build step, zero dependencies, zero tracking** — plain HTML, CSS and ES modules; System fonts fallback; no analytics, no cookies, no external requests at runtime (fonts, icons, audio and artwork all live in the repo).
+
+## How to play
+
+1. Open the demo (or run locally, below) and press **START RUN ▸** (optionally enter an up-to-8-character player tag first).
+2. **FLICK** — click/tap the targets for 20 s.
+3. **REACT** — the instant the arena flashes **GO!**, click/tap or press **SPACE**. Don't jump the gun.
+4. **STEAL** — click/tap or press **SPACE** when the core's gauge reaches the golden **STRIKE WINDOW**.
+5. On the result screen: watch the replay, download the share card, view the leaderboard — or walk away; the booth resets itself for the next challenger in 25 s.
+
+## Running a booth with it
+
+1. Open `https://pinuna.github.io/cloud9-reflex-arena/` on the booth PC/tablet and press **FULLSCREEN** (or **F**). Press **START** once and reload a couple of times so the service worker has cached the app shell.
+2. On the second monitor open `…/?display=1` (**BOOTH DISPLAY MODE →** opens it in its own window). Drag it to the second screen and press F11/FULLSCREEN there too.
+3. Players tap their tag, play, and walk away; the 25-second auto-reset returns to the attract screen and the display shows the new entry live.
+4. Operator stuff lives under **SETTINGS**: sound, reduced motion, fullscreen, **EXPORT CSV** (all runs for the event report), **RESET LEADERBOARD**.
+5. Wi-Fi is optional. Scores, replays and settings are stored per device in `localStorage`; the two windows sync locally via `BroadcastChannel`.
+
+## Run it locally
+
+The app is static ES modules, so it needs any HTTP server (opening `index.html` via `file://` will not work):
+
+```bash
+python3 tools/serve.py 8000     # http://localhost:8000/
+# or: python3 -m http.server 8000
+```
+
+Regenerate the raster assets from their SVG/HTML sources (needs Playwright): `python3 tools/make_assets.py`.
+
+## Testing
+
+All tests are runnable with Python 3 + Playwright (Chromium) and need no build step.
+
+| Suite | Command | What it covers | Result |
+|---|---|---|---|
+| Unit tests (in-browser) | open `/tests/unit.html` or run e2e | 29 tests: PRNG determinism, scoring tables, tier thresholds, FLICK/REACT/STEAL engine rules, full bot run, **replay reproduces the run byte-for-byte**, tag sanitising, leaderboard sort/ties/top-50/today filter/CSV | **29 / 29 pass** |
+| Calibration | open `/tests/simulate.html` | 6 scripted skill profiles × 24 seeded runs → tier tuning data | see `docs/evidence/simulation-results.json` |
+| End-to-end booth test | `pip install playwright && playwright install chromium && python3 tests/e2e.py` | Drives a real Chromium browser: desktop 1440×900 run with mouse + keyboard, mobile 390×844 run with touch taps, result/tag edit, replay + verification, share card PNG + download, board tabs, attract preview, settings, CSV export, booth display + live cross-tab sync, persistence after reload, no horizontal overflow, zero console errors | **45 / 45 checks, 0 page errors** (`tests/e2e-report.json`) |
+| PyCharm static inspection | `bin/pycharm.sh inspect . tools/pycharm/audit-profile.xml out` | PyCharm Community 2025.3 headless code inspection (HTML/CSS/JS/Python) → see [`docs/JETBRAINS_EVIDENCE.md`](docs/JETBRAINS_EVIDENCE.md) | 979 → 289 findings after cleanup |
+
+Run the e2e suite against the deployed site with `python3 tests/e2e.py --url https://pinuna.github.io/cloud9-reflex-arena/`; screenshots land in `docs/screenshots/` and the JSON report in `tests/e2e-report.json`.
+
+### What the e2e test actually does
+
+- Desktop: enters tag `ACE`, starts a run with `?seed=424242`, plays **all three rounds with real `page.mouse.click` / `page.keyboard.press('Space')` input** (reads engine state to aim like a player would), waits for the result screen, edits the tag, opens the replay, fast-forwards to **REPLAY VERIFIED**, generates + downloads the share card, opens the board, checks TODAY/ALL-TIME, opens the display page (1920×1080), injects a new run from another tab and verifies the live toast + hero update, then reloads to confirm persistence.
+- Mobile: fresh context at 390×844 with touch; plays the whole run with `touchscreen.tap`, checks the arena fits, checks no horizontal overflow on every screen, opens the board and clears it through the custom confirm dialog.
+- Sample results from the last local run: desktop score **13,406 (ELITE)** in 52.1 s with 60 inputs; mobile score **10,783 (ELITE)** in 54.3 s with 50 touch inputs.
+
+## How it works
+
+```
+index.html            Single-page shell: attract, game, result, board, display, modals
+css/main.css          Own look (night-sky navy / electric blue / gold), responsive, reduced motion
+js/config.js          Tuning constants, scoring functions, tiers, mode copy
+js/rng.js             Seeded mulberry32 PRNG + FNV-1a string hash
+js/engine.js          Deterministic state machine: FLICK → REACT → STEAL, inputs → events
+js/renderer.js        Canvas 2D renderer in a logical 1000×1000 space (live + replay + FX)
+js/audio.js           Synthesised WebAudio SFX (zero audio files)
+js/leaderboard.js     localStorage board, ranking, today filter, CSV export, tab sync
+js/sharecard.js       1080×1350 canvas share card + PNG blob
+js/app.js             Screens, HUD, replay player, modals, settings, keyboard, boot
+sw.js                 Service worker (network-first 1.5 s → cached app shell)
+manifest.webmanifest  PWA manifest + icons
+tests/                unit.html/unit.js, bot.js, simulate.html/js, helpers.js, e2e.py
+tools/                serve.py, make_assets.py, og.html, icon.html, pycharm/audit-profile.xml
+docs/                 METHODOLOGY, TOOLING, JETBRAINS_EVIDENCE, DEMO_VIDEO_SCRIPT, AI_SHOWCASE,
+                      evidence/ (PyCharm reports, simulation data), screenshots/
+.idea/                PyCharm project config (module, VCS mapping, inspection profile)
+```
+
+### The deterministic engine
+
+`ArenaEngine(seed)` is a pure, seeded state machine. Its `step(t)` advances every scheduled deadline up to time `t` (target spawn / expiry, round end, GO flash, timeout, feedback end, core drain) and emits events; `input(t, {kind, x, y})` quantises time and coordinates to 2 decimals and applies a click or SPACE press. Nothing reads the wall clock, `Math.random`, or DOM inside the engine.
+
+That gives three things for free:
+
+1. **Exact replays** from `{ seed, inputs: [[t, kind, x, y], …] }` — the replay player constructs a fresh engine, feeds the recorded inputs at their original timestamps on a virtual clock and renders the result. The same code path as live play.
+2. **Testability** — scripted bots (`tests/bot.js`) run thousands of simulated milliseconds in real time, and the unit tests assert a replayed run equals the live run field-by-field.
+3. **Board integrity** — the replay screen only shows `REPLAY VERIFIED ✓` when the recomputed score equals the score saved on the leaderboard.
+
+### Rendering & feel
+
+Everything in the arena is drawn in a logical 1000×1000 square scaled to the canvas (DPR-aware), so the same renderer works on a phone (367 px arena) and a 1440 px desktop (700 px arena). Visual effects (particles, shockwaves, floating text, shake, flashes) are pure functions of engine time — replays look identical. The score share card is drawn on an offscreen 1080×1350 canvas with the same embedded fonts.
+
+### Data & privacy
+
+No accounts, no analytics, no cookies, no third-party requests, no network calls at runtime. The leaderboard, settings and replays never leave the device (`localStorage`). Player tags are optional and sanitised to `A–Z 0–9`, max 8 characters (default `GUEST`).
+
+## JetBrains tooling
+
+The project was built and reviewed with **PyCharm Community 2025.3** (Build #PY-253.28294.336, JetBrains Runtime 21.0.8) — the free, open-source (Apache 2.0) JetBrains IDE, installed from the official JetBrains download with no paid license or payment. The hackathon's free All Products Pack / AI Ultimate codes were announced as out of supply on 2026-12-29, so the Community edition was the no-cost route.
+
+PyCharm's headless inspection engine (`bin/pycharm.sh inspect <project> tools/pycharm/audit-profile.xml <out>`) ran the project's audit profile over the HTML, CSS, ES-module JavaScript and Python tooling, producing per-inspection XML reports. The first pass surfaced 979 findings; fixing the real ones (unused symbols/imports/assignments, redundant returns, CSS length/unit hygiene, a missing `img src`, Python lint in `tests/e2e.py`, duplicated PRNG code, duplicated bot code) brought the final audit to 289 findings, all of which are either dynamic-pattern limitations or false positives that are individually explained in [`docs/JETBRAINS_EVIDENCE.md`](docs/JETBRAINS_EVIDENCE.md).
+
+- [`docs/TOOLING.md`](docs/TOOLING.md) — Tooling Explanation (which JetBrains tool, how, what each part did)
+- [`docs/JETBRAINS_EVIDENCE.md`](docs/JETBRAINS_EVIDENCE.md) — commands, before/after reports, screenshots, reproducibility
+- [`docs/evidence/pycharm/`](docs/evidence/pycharm) — raw inspection XML (final run), `summary.json`, HTML report
+- [`.idea/`](.idea) — PyCharm project configuration (module, VCS mapping, inspection profile)
+
+## Submission documents (English)
+
+- [`docs/METHODOLOGY.md`](docs/METHODOLOGY.md) — approach, category problem, scoring & tier calibration, booth-readiness, limitations
+- [`docs/TOOLING.md`](docs/TOOLING.md) — JetBrains Tooling Explanation
+- [`docs/JETBRAINS_EVIDENCE.md`](docs/JETBRAINS_EVIDENCE.md) — PyCharm usage evidence
+- [`docs/DEMO_VIDEO_SCRIPT.md`](docs/DEMO_VIDEO_SCRIPT.md) — 3-minute demo video script & shot list (to record)
+- [`docs/AI_SHOWCASE.md`](docs/AI_SHOWCASE.md) — optional *Best AI-Powered Workflow Story* case study (honest account of the AI-assisted build + PyCharm review loop)
+
+## Credits & licenses
+
+- **Code, game design, artwork (SVG mark, canvas visuals, share card, OG image) and synthesized audio**: original work for this hackathon, © 2026 pinuna, MIT.
+- **Fonts**: *Barlow Condensed* (Jeremy Tribby) and *JetBrains Mono* (JetBrains) — SIL Open Font License 1.1; license texts in `assets/fonts/OFL-*.txt`, bundled locally for offline play.
+- **No Riot Games content, data or names** are used: all modes, names, visuals and sounds are original. No GRID data is included in this repository.
+- Unofficial fan-made project for the Cloud9 × JetBrains: Sky's The Limit Hackathon 2026 (Category 3 — Event Mini Game). Cloud9, JetBrains and other names are trademarks of their respective owners.
+
+## License
+
+[MIT](LICENSE)

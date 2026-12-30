@@ -1,0 +1,11 @@
+// Re-exports for the browser test pages (tests/unit.html, tests/simulate.html).
+export { mulberry32, hashString, randomSeed } from '../js/rng.js';
+export {
+  FLICK, REACT, STEAL, TIERS, TRANSITION,
+  flickMultiplier, reactScore, stealScore, tierFor,
+} from '../js/config.js';
+export { ArenaEngine, ArenaEngine as Engine, encodeInput, decodeInput } from '../js/engine.js';
+export {
+  sanitizeTag, dayKey, loadBoard, saveBoard, addEntry, updateEntryTag, clearBoard,
+  topEntries, rankInBoard, exportCsv, timeAgo, onBoardChange, emptyBoard,
+} from '../js/leaderboard.js';

@@ -1,0 +1,14 @@
+<problems is_local_tool="true">
+<problem>
+  <file>file://$PROJECT_DIR$/js/audio.js</file>
+  <line>47</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/audio.js" />
+  <problem_class id="JSValidateTypes" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Type mismatch</problem_class>
+  <description>&lt;html&gt;Assigned expression type &lt;code&gt;&lt;span style=&quot;color:#000080;&quot;&gt;string&lt;/span&gt;&lt;/code&gt; is not assignable to type &lt;code&gt;&lt;span style=&quot;&quot;&gt;OscillatorType&lt;/span&gt;&lt;/code&gt;&lt;br/&gt;...&lt;br/&gt;&amp;nbsp;&amp;nbsp;Type &lt;code&gt;&lt;span style=&quot;color:#000080;&quot;&gt;string&lt;/span&gt;&lt;/code&gt; is not assignable to type &lt;pre&gt;&lt;code&gt;&lt;span style=&quot;color:#008000;&quot;&gt;&quot;custom&quot;&amp;#32;&lt;/span&gt;&lt;span style=&quot;&quot;&gt;|&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#008000;&quot;&gt;&quot;sawtooth&quot;&amp;#32;&lt;/span&gt;&lt;span style=&quot;&quot;&gt;|&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#008000;&quot;&gt;&quot;sine&quot;&amp;#32;&lt;/span&gt;&lt;span style=&quot;&quot;&gt;|&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#008000;&quot;&gt;&quot;square&quot;&amp;#32;&lt;/span&gt;&lt;span style=&quot;&quot;&gt;|&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#008000;&quot;&gt;&quot;triangle&quot;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;br/&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Type &lt;code&gt;&lt;span style=&quot;color:#000080;&quot;&gt;string&lt;/span&gt;&lt;/code&gt; is not assignable to type &lt;code&gt;&lt;span style=&quot;color:#008000;&quot;&gt;&quot;triangle&quot;&lt;/span&gt;&lt;/code&gt;&lt;/html&gt;</description>
+  <highlighted_element>type</highlighted_element>
+  <language>ECMAScript 6</language>
+  <offset>15</offset>
+  <length>4</length>
+</problem>
+</problems>

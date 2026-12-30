@@ -1,0 +1,382 @@
+{
+ "n": 24,
+ "rows": [
+  {
+   "profile": "Rookie \u2014 casual booth visitor",
+   "total": {
+    "mean": 5553,
+    "min": 4532,
+    "p25": 5028,
+    "median": 5682,
+    "p75": 5875,
+    "max": 6553
+   },
+   "flick": {
+    "mean": 873,
+    "min": 447,
+    "p25": 738,
+    "median": 884,
+    "p75": 986,
+    "max": 1617
+   },
+   "react": {
+    "mean": 3395,
+    "min": 3243,
+    "p25": 3353,
+    "median": 3402,
+    "p75": 3459,
+    "max": 3533
+   },
+   "steal": {
+    "mean": 1284,
+    "min": 417,
+    "p25": 921,
+    "median": 1347,
+    "p75": 1670,
+    "max": 2136
+   },
+   "flickHits": {
+    "mean": 17,
+    "min": 12,
+    "p25": 16,
+    "median": 17,
+    "p75": 19,
+    "max": 24
+   },
+   "reactAvgMs": {
+    "mean": 421,
+    "min": 393,
+    "p25": 414,
+    "median": 420,
+    "p75": 430,
+    "max": 451
+   },
+   "stealPerfects": {
+    "mean": 1,
+    "min": 0,
+    "p25": 0,
+    "median": 0,
+    "p75": 1,
+    "max": 2
+   },
+   "tiers": {
+    "C": 19,
+    "B": 5
+   }
+  },
+  {
+   "profile": "Starter \u2014 plays games sometimes",
+   "total": {
+    "mean": 7124,
+    "min": 5973,
+    "p25": 6789,
+    "median": 7025,
+    "p75": 7525,
+    "max": 8560
+   },
+   "flick": {
+    "mean": 1485,
+    "min": 895,
+    "p25": 1268,
+    "median": 1372,
+    "p75": 1765,
+    "max": 2475
+   },
+   "react": {
+    "mean": 3775,
+    "min": 3676,
+    "p25": 3741,
+    "median": 3779,
+    "p75": 3802,
+    "max": 3912
+   },
+   "steal": {
+    "mean": 1864,
+    "min": 1196,
+    "p25": 1628,
+    "median": 1910,
+    "p75": 2069,
+    "max": 2675
+   },
+   "flickHits": {
+    "mean": 23,
+    "min": 18,
+    "p25": 22,
+    "median": 22,
+    "p75": 26,
+    "max": 29
+   },
+   "reactAvgMs": {
+    "mean": 345,
+    "min": 318,
+    "p25": 340,
+    "median": 345,
+    "p75": 352,
+    "max": 365
+   },
+   "stealPerfects": {
+    "mean": 1,
+    "min": 0,
+    "p25": 0,
+    "median": 1,
+    "p75": 1,
+    "max": 2
+   },
+   "tiers": {
+    "B": 20,
+    "A": 3,
+    "C": 1
+   }
+  },
+  {
+   "profile": "Contender \u2014 regular gamer",
+   "total": {
+    "mean": 8591,
+    "min": 6784,
+    "p25": 8190,
+    "median": 8524,
+    "p75": 8926,
+    "max": 10256
+   },
+   "flick": {
+    "mean": 2404,
+    "min": 1763,
+    "p25": 2066,
+    "median": 2407,
+    "p75": 2680,
+    "max": 3666
+   },
+   "react": {
+    "mean": 4065,
+    "min": 3952,
+    "p25": 4028,
+    "median": 4068,
+    "p75": 4097,
+    "max": 4204
+   },
+   "steal": {
+    "mean": 2121,
+    "min": 706,
+    "p25": 1745,
+    "median": 2293,
+    "p75": 2580,
+    "max": 3044
+   },
+   "flickHits": {
+    "mean": 31,
+    "min": 27,
+    "p25": 29,
+    "median": 32,
+    "p75": 33,
+    "max": 36
+   },
+   "reactAvgMs": {
+    "mean": 287,
+    "min": 259,
+    "p25": 281,
+    "median": 287,
+    "p75": 295,
+    "max": 310
+   },
+   "stealPerfects": {
+    "mean": 1,
+    "min": 0,
+    "p25": 0,
+    "median": 1,
+    "p75": 2,
+    "max": 4
+   },
+   "tiers": {
+    "A": 19,
+    "B": 5
+   }
+  },
+  {
+   "profile": "Pro \u2014 high-ranked gamer",
+   "total": {
+    "mean": 11081,
+    "min": 9823,
+    "p25": 10612,
+    "median": 10966,
+    "p75": 11921,
+    "max": 12425
+   },
+   "flick": {
+    "mean": 4052,
+    "min": 2726,
+    "p25": 3453,
+    "median": 4076,
+    "p75": 5007,
+    "max": 5172
+   },
+   "react": {
+    "mean": 4356,
+    "min": 4297,
+    "p25": 4324,
+    "median": 4347,
+    "p75": 4382,
+    "max": 4467
+   },
+   "steal": {
+    "mean": 2673,
+    "min": 1620,
+    "p25": 2543,
+    "median": 2727,
+    "p75": 2912,
+    "max": 3180
+   },
+   "flickHits": {
+    "mean": 42,
+    "min": 36,
+    "p25": 40,
+    "median": 42,
+    "p75": 45,
+    "max": 46
+   },
+   "reactAvgMs": {
+    "mean": 229,
+    "min": 207,
+    "p25": 224,
+    "median": 232,
+    "p75": 237,
+    "max": 241
+   },
+   "stealPerfects": {
+    "mean": 2,
+    "min": 0,
+    "p25": 1,
+    "median": 2,
+    "p75": 3,
+    "max": 4
+   },
+   "tiers": {
+    "S": 19,
+    "A": 5
+   }
+  },
+  {
+   "profile": "Elite \u2014 tournament player",
+   "total": {
+    "mean": 14420,
+    "min": 14072,
+    "p25": 14361,
+    "median": 14426,
+    "p75": 14497,
+    "max": 14744
+   },
+   "flick": {
+    "mean": 6547,
+    "min": 6386,
+    "p25": 6532,
+    "median": 6540,
+    "p75": 6691,
+    "max": 6695
+   },
+   "react": {
+    "mean": 4574,
+    "min": 4523,
+    "p25": 4554,
+    "median": 4575,
+    "p75": 4595,
+    "max": 4632
+   },
+   "steal": {
+    "mean": 3299,
+    "min": 3083,
+    "p25": 3228,
+    "median": 3321,
+    "p75": 3367,
+    "max": 3485
+   },
+   "flickHits": {
+    "mean": 55,
+    "min": 54,
+    "p25": 55,
+    "median": 55,
+    "p75": 56,
+    "max": 56
+   },
+   "reactAvgMs": {
+    "mean": 185,
+    "min": 174,
+    "p25": 181,
+    "median": 186,
+    "p75": 189,
+    "max": 195
+   },
+   "stealPerfects": {
+    "mean": 5,
+    "min": 3,
+    "p25": 4,
+    "median": 5,
+    "p75": 5,
+    "max": 6
+   },
+   "tiers": {
+    "S+": 24
+   }
+  },
+  {
+   "profile": "Robot \u2014 near-human limit",
+   "total": {
+    "mean": 17560,
+    "min": 17350,
+    "p25": 17513,
+    "median": 17545,
+    "p75": 17674,
+    "max": 17718
+   },
+   "flick": {
+    "mean": 9208,
+    "min": 9017,
+    "p25": 9174,
+    "median": 9183,
+    "p75": 9327,
+    "max": 9331
+   },
+   "react": {
+    "mean": 4799,
+    "min": 4762,
+    "p25": 4791,
+    "median": 4799,
+    "p75": 4809,
+    "max": 4843
+   },
+   "steal": {
+    "mean": 3552,
+    "min": 3537,
+    "p25": 3546,
+    "median": 3554,
+    "p75": 3557,
+    "max": 3572
+   },
+   "flickHits": {
+    "mean": 72,
+    "min": 71,
+    "p25": 72,
+    "median": 72,
+    "p75": 73,
+    "max": 73
+   },
+   "reactAvgMs": {
+    "mean": 140,
+    "min": 131,
+    "p25": 138,
+    "median": 140,
+    "p75": 143,
+    "max": 148
+   },
+   "stealPerfects": {
+    "mean": 6,
+    "min": 6,
+    "p25": 6,
+    "median": 6,
+    "p75": 6,
+    "max": 6
+   },
+   "tiers": {
+    "S+": 24
+   }
+  }
+ ]
+}
