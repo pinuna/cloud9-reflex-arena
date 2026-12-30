@@ -2,7 +2,7 @@
 
 **Public YouTube URL (unlisted? no — Public):** https://youtu.be/FoC09jvZ1dA
 **Title:** Cloud9 Reflex Arena — 60-Second Booth Mini-Game Demo (v1.1) | Daily Seed + Ghost Duel
-**Channel:** 김서현 (`@파이누나`) · published 2026-12-30 · 2:38 · Category: Gaming
+**Channel:** pinuna (`@파이누나`) · published 2026-12-30 · 2:38 · Category: Gaming
 **Files (in `work/cloud9-skys-the-limit/video/`):**
 
 | File | What | Spec |
