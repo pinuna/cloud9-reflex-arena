@@ -44,4 +44,4 @@ PyCharm's report caught things the tests could not (they don't fail on dead code
 | End-to-end booth checks | 76 / 76 pass, 0 console errors |
 | PyCharm findings: first pass → v1.0.1 final → v1.1 final | 979 → 289 → 381 (all remaining explained; v1.1 added 0 actionable) |
 | Real-actionable PyCharm findings fixed | 10 inspection categories (see TOOLING.md) |
-| Playtested run length | 51.6 s desktop, 53.6 s mobile (v1.1 e2e) |
+| Playtested run length | 52.0 s desktop, 53.6 s mobile (v1.1 live e2e) |

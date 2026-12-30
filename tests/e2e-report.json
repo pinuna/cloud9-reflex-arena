@@ -1,6 +1,6 @@
 {
-  "base": "http://127.0.0.1:37963",
-  "when": "2026-12-30 21:17:57",
+  "base": "https://pinuna.github.io/cloud9-reflex-arena",
+  "when": "2026-12-30 21:24:10",
   "checks": [
     {
       "name": "desktop: custom fonts loaded",
@@ -40,12 +40,12 @@
     {
       "name": "desktop: score is positive and matches the per-mode sum",
       "ok": true,
-      "detail": "score=13416 (ELITE)"
+      "detail": "score=13145 (ELITE)"
     },
     {
       "name": "desktop: run length is booth-friendly (< 75 s)",
       "ok": true,
-      "detail": "51.6s"
+      "detail": "52.0s"
     },
     {
       "name": "desktop: player tag saved",
@@ -70,7 +70,7 @@
     {
       "name": "desktop: FLICK streak combo chip rendered in its own lane ABOVE the arena",
       "ok": true,
-      "detail": "gap 9.4px between chip and arena"
+      "detail": "gap 9.9px between chip and arena"
     },
     {
       "name": "desktop: no FLICK target entered the top-right safe zone during play",
@@ -120,12 +120,12 @@
     {
       "name": "desktop: replay modal opens and is advancing",
       "ok": true,
-      "detail": "rt=3199.800000000003"
+      "detail": "rt=3166.5999999999985"
     },
     {
       "name": "desktop: replay fast-forward ends verified with the same score",
       "ok": true,
-      "detail": "REPLAY VERIFIED ✓ | 13,416 | ELITE · ACE · SEED 424242"
+      "detail": "REPLAY VERIFIED ✓ | 13,145 | ELITE · ACE · SEED 424242"
     },
     {
       "name": "desktop: replay modal closed",
@@ -135,12 +135,12 @@
     {
       "name": "desktop: share card rendered at 1080x1350",
       "ok": true,
-      "detail": "1349658 bytes"
+      "detail": "1351850 bytes"
     },
     {
       "name": "desktop: share card download starts",
       "ok": true,
-      "detail": "cloud9-reflex-arena-ACE-13416.png"
+      "detail": "cloud9-reflex-arena-ACE-13145.png"
     },
     {
       "name": "desktop: board shows the run",
@@ -235,7 +235,7 @@
     {
       "name": "mobile: result screen reached with a completed run",
       "ok": true,
-      "detail": "score=9987 (PRO)"
+      "detail": "score=10477 (PRO)"
     },
     {
       "name": "mobile: no horizontal overflow on result",
@@ -260,12 +260,12 @@
     {
       "name": "mobile: STEAL HP gauge/STRIKE WINDOW drawn in the top band of the arena (clear of the thumb)",
       "ok": true,
-      "detail": "gold pixel bands {'topBand': 747, 'midBand': 3043, 'bottomBand': 3595, 'W': 733, 'H': 733}"
+      "detail": "gold pixel bands {'topBand': 747, 'midBand': 3044, 'bottomBand': 3595, 'W': 733, 'H': 733}"
     },
     {
       "name": "mobile: STEAL reps scored via STRIKE button touch taps",
       "ok": true,
-      "detail": "steal hits 5"
+      "detail": "steal hits 6"
     },
     {
       "name": "mobile: board lists the mobile run",
@@ -350,7 +350,7 @@
     {
       "name": "v1.1: idle attract starts the auto-play demo after ~5 s",
       "ok": true,
-      "detail": "after 5.0s · {'running': True, 't': 1511.800000000745, 'phase': 'flick', 'score': 128, 'seed': 2147487360}"
+      "detail": "after 5.0s · {'running': True, 't': 1507, 'phase': 'flick', 'score': 129, 'seed': 2147487360}"
     },
     {
       "name": "v1.1: auto-play demo overlay covers the viewport",
@@ -421,7 +421,7 @@
       "misses": 0,
       "combo_seen": true,
       "combo_over_arena": false,
-      "combo_gap_px": 9.4,
+      "combo_gap_px": 9.9,
       "safe_zone_violations": [],
       "safe_zone_targets": 49,
       "strike_seen": true,
@@ -446,7 +446,7 @@
     },
     "run": {
       "tag": "ACE",
-      "score": 13416,
+      "score": 13145,
       "seed": 424242,
       "tier": {
         "key": "S",
@@ -454,7 +454,7 @@
         "min": 10500,
         "color": "#ffb03a"
       },
-      "duration": 51646.7,
+      "duration": 51977.7,
       "inputs": 60
     }
   },
@@ -483,7 +483,7 @@
       "steal_gauge_top": true,
       "gauge_bands": {
         "topBand": 747,
-        "midBand": 3043,
+        "midBand": 3044,
         "bottomBand": 3595,
         "W": 733,
         "H": 733
@@ -491,7 +491,7 @@
     },
     "run": {
       "tag": "MOB1",
-      "score": 9987,
+      "score": 10477,
       "seed": 777001,
       "tier": {
         "key": "A",
@@ -499,7 +499,7 @@
         "min": 8000,
         "color": "#35c8ff"
       },
-      "duration": 53603.6,
+      "duration": 53615.1,
       "inputs": 50
     }
   },
@@ -509,7 +509,7 @@
       "score": 8652,
       "inputs": 43
     },
-    "idle_wait": 5.01
+    "idle_wait": 5.0
   },
   "summary": {
     "passed": 76,
