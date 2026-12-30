@@ -57,7 +57,7 @@ The tier thresholds were set on those distributions:
 | S · ELITE | 10,500 – 13,999 | high-ranked gamer (mean 11,081) |
 | S+ · SKY'S THE LIMIT | 14,000+ | tournament-level (mean 14,420) |
 
-The first calibration pass showed FLICK dominating the total (a high-skill bot earned 57% of its score in FLICK). Its base/speed values were re-balanced (50/70 → 30/45 per hit) so the three modes contribute comparably for a strong player (≈ 6.5k / 4.6k / 3.3k for the Elite profile) and the tiers form a clean ladder. In the e2e test a scripted "skilled visitor" (255 ms flick delay, 170 ms reaction, strikes within ±10% of the window centre) scored **13,406 — ELITE** on desktop and **10,783 — ELITE** on mobile via touch.
+The first calibration pass showed FLICK dominating the total (a high-skill bot earned 57% of its score in FLICK). Its base/speed values were re-balanced (50/70 → 30/45 per hit) so the three modes contribute comparably for a strong player (≈ 6.5k / 4.6k / 3.3k for the Elite profile) and the tiers form a clean ladder. In the e2e test a scripted "skilled visitor" (255 ms flick delay, 170 ms reaction, strikes within ±10% of the window centre) scored **13,346 — ELITE** on desktop and **10,415 — PRO** on mobile via touch (live-site run, 2026-12-30).
 
 ### Fairness & determinism
 
@@ -70,7 +70,7 @@ The first calibration pass showed FLICK dominating the total (a high-skill bot e
 | Requirement | Implementation |
 |---|---|
 | Reset cleanly between players | Result screen has a 25-second **auto-reset countdown** back to the attract screen; the countdown is held while a modal (replay / share / settings) is open or the tab is hidden, and restarted when the player interacts. Starting a new run clears the canvas effects, HUD cache and tag field. |
-| Stay responsive during sustained use | No counts are unbounded: top 50 entries in `localStorage`, particles/floaters are culled by age every frame, canvas is a single DPR-capped square (max 860 CSS px), all module code is loaded once. e2e measured 51–54 s runs with zero console errors. |
+| Stay responsive during sustained use | No counts are unbounded: top 50 entries in `localStorage`, particles/floaters are culled by age every frame, canvas is a single DPR-capped square (max 860 CSS px), all module code is loaded once. e2e measured 52–55 s runs with zero console errors. |
 | No Wi-Fi / unreliable event network | Everything is local: fonts, icons, audio (WebAudio synthesis), artwork (SVG/canvas) and data (`localStorage`). A service worker caches the app shell after the first visit (network-first with a 1.5 s timeout, then cache) and the manifest makes it installable. The leaderboard works from `localStorage`; the second-monitor display syncs via `BroadcastChannel` + `storage` events — no server, no network. |
 | Second-monitor **local live leaderboard** | `?display=1` opens Booth Display mode: 1920×1080-friendly top-10 board + "SCORE TO BEAT" hero panel. When another tab saves a run, the display re-renders instantly and shows a "NEW ENTRY · TAG · SCORE" toast. Verified cross-tab in the e2e suite. |
 | Operator controls | Settings modal: sound, reduced motion, fullscreen, open booth display, export all runs as CSV, reset leaderboard behind a custom confirm dialog. `ESC` backs out of modals/screens (useful when a visitor wanders off mid-run). |

@@ -1,6 +1,6 @@
 {
-  "base": "http://127.0.0.1:41445",
-  "when": "2026-12-30 20:03:21",
+  "base": "https://pinuna.github.io/cloud9-reflex-arena",
+  "when": "2026-12-30 20:14:11",
   "checks": [
     {
       "name": "desktop: custom fonts loaded",
@@ -40,12 +40,12 @@
     {
       "name": "desktop: score is positive and matches the per-mode sum",
       "ok": true,
-      "detail": "score=13406 (ELITE)"
+      "detail": "score=13346 (ELITE)"
     },
     {
       "name": "desktop: run length is booth-friendly (< 75 s)",
       "ok": true,
-      "detail": "52.1s"
+      "detail": "51.9s"
     },
     {
       "name": "desktop: player tag saved",
@@ -75,7 +75,7 @@
     {
       "name": "desktop: entry stores seed + replay inputs",
       "ok": true,
-      "detail": "inputs=60"
+      "detail": "inputs=61"
     },
     {
       "name": "desktop: tag edit updates result pill and storage",
@@ -90,12 +90,12 @@
     {
       "name": "desktop: replay modal opens and is advancing",
       "ok": true,
-      "detail": "rt=3199.9000000000015"
+      "detail": "rt=3199.899999999994"
     },
     {
       "name": "desktop: replay fast-forward ends verified with the same score",
       "ok": true,
-      "detail": "REPLAY VERIFIED ✓ | 13,406 | ELITE · ACE · SEED 424242"
+      "detail": "REPLAY VERIFIED ✓ | 13,346 | ELITE · ACE · SEED 424242"
     },
     {
       "name": "desktop: replay modal closed",
@@ -105,12 +105,12 @@
     {
       "name": "desktop: share card rendered at 1080x1350",
       "ok": true,
-      "detail": "1326758 bytes"
+      "detail": "1329284 bytes"
     },
     {
       "name": "desktop: share card download starts",
       "ok": true,
-      "detail": "cloud9-reflex-arena-ACE-13406.png"
+      "detail": "cloud9-reflex-arena-ACE-13346.png"
     },
     {
       "name": "desktop: board shows the run",
@@ -205,7 +205,7 @@
     {
       "name": "mobile: result screen reached with a completed run",
       "ok": true,
-      "detail": "score=10783 (ELITE)"
+      "detail": "score=10415 (PRO)"
     },
     {
       "name": "mobile: no horizontal overflow on result",
@@ -255,14 +255,14 @@
   ],
   "desktop": {
     "stats": {
-      "flick": 49,
+      "flick": 50,
       "react": 5,
       "steal": 6,
       "misses": 0
     },
     "run": {
       "tag": "ACE",
-      "score": 13406,
+      "score": 13346,
       "seed": 424242,
       "tier": {
         "key": "S",
@@ -270,8 +270,8 @@
         "min": 10500,
         "color": "#ffb03a"
       },
-      "duration": 52084.2,
-      "inputs": 60
+      "duration": 51949.7,
+      "inputs": 61
     }
   },
   "mobile": {
@@ -283,15 +283,15 @@
     },
     "run": {
       "tag": "MOB1",
-      "score": 10783,
+      "score": 10415,
       "seed": 777001,
       "tier": {
-        "key": "S",
-        "name": "ELITE",
-        "min": 10500,
-        "color": "#ffb03a"
+        "key": "A",
+        "name": "PRO",
+        "min": 8000,
+        "color": "#35c8ff"
       },
-      "duration": 54349.4,
+      "duration": 54432.1,
       "inputs": 50
     }
   },

@@ -99,7 +99,7 @@ All tests are runnable with Python 3 + Playwright (Chromium) and need no build s
 |---|---|---|---|
 | Unit tests (in-browser) | open `/tests/unit.html` or run e2e | 29 tests: PRNG determinism, scoring tables, tier thresholds, FLICK/REACT/STEAL engine rules, full bot run, **replay reproduces the run byte-for-byte**, tag sanitising, leaderboard sort/ties/top-50/today filter/CSV | **29 / 29 pass** |
 | Calibration | open `/tests/simulate.html` | 6 scripted skill profiles × 24 seeded runs → tier tuning data | see `docs/evidence/simulation-results.json` |
-| End-to-end booth test | `pip install playwright && playwright install chromium && python3 tests/e2e.py` | Drives a real Chromium browser: desktop 1440×900 run with mouse + keyboard, mobile 390×844 run with touch taps, result/tag edit, replay + verification, share card PNG + download, board tabs, attract preview, settings, CSV export, booth display + live cross-tab sync, persistence after reload, no horizontal overflow, zero console errors | **45 / 45 checks, 0 page errors** (`tests/e2e-report.json`) |
+| End-to-end booth test | `pip install playwright && playwright install chromium && python3 tests/e2e.py [--url https://pinuna.github.io/cloud9-reflex-arena/]` | Drives a real Chromium browser: desktop 1440×900 run with mouse + keyboard, mobile 390×844 run with touch taps, result/tag edit, replay + verification, share card PNG + download, board tabs, attract preview, settings, CSV export, booth display + live cross-tab sync, persistence after reload, no horizontal overflow, zero console errors | **45 / 45 checks, 0 page errors** on the live site (`tests/e2e-report.json`) |
 | PyCharm static inspection | `bin/pycharm.sh inspect . tools/pycharm/audit-profile.xml out` | PyCharm Community 2025.3 headless code inspection (HTML/CSS/JS/Python) → see [`docs/JETBRAINS_EVIDENCE.md`](docs/JETBRAINS_EVIDENCE.md) | 979 → 289 findings after cleanup |
 
 Run the e2e suite against the deployed site with `python3 tests/e2e.py --url https://pinuna.github.io/cloud9-reflex-arena/`; screenshots land in `docs/screenshots/` and the JSON report in `tests/e2e-report.json`.
@@ -108,7 +108,7 @@ Run the e2e suite against the deployed site with `python3 tests/e2e.py --url htt
 
 - Desktop: enters tag `ACE`, starts a run with `?seed=424242`, plays **all three rounds with real `page.mouse.click` / `page.keyboard.press('Space')` input** (reads engine state to aim like a player would), waits for the result screen, edits the tag, opens the replay, fast-forwards to **REPLAY VERIFIED**, generates + downloads the share card, opens the board, checks TODAY/ALL-TIME, opens the display page (1920×1080), injects a new run from another tab and verifies the live toast + hero update, then reloads to confirm persistence.
 - Mobile: fresh context at 390×844 with touch; plays the whole run with `touchscreen.tap`, checks the arena fits, checks no horizontal overflow on every screen, opens the board and clears it through the custom confirm dialog.
-- Sample results from the last local run: desktop score **13,406 (ELITE)** in 52.1 s with 60 inputs; mobile score **10,783 (ELITE)** in 54.3 s with 50 touch inputs.
+- Live-site run results (`tests/e2e-report.json`, base `https://pinuna.github.io/cloud9-reflex-arena`, 2026-12-30): desktop score **13,346 (ELITE)** in 51.9 s (61 inputs), mobile score **10,415 (PRO)** in 54.4 s (touch input). The same suite also passed 45/45 on the local server before deployment.
 
 ## How it works
 
