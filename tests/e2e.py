@@ -979,6 +979,8 @@ def main():
     ap.add_argument("--headed", action="store_true")
     ap.add_argument("--flows", default="desktop,mobile,v11,v12",
                     help="comma-separated flows to run: desktop,mobile,v11,v12 (default: all)")
+    ap.add_argument("--report-out", default=str(ROOT / "tests" / "e2e-report.json"),
+                    help="where to write the JSON report (default: tests/e2e-report.json)")
     args = ap.parse_args()
     flows = [f.strip() for f in args.flows.split(",") if f.strip()]
 
@@ -1017,7 +1019,7 @@ def main():
     passed = sum(1 for c in CHECKS if c["ok"])
     failed = len(CHECKS) - passed
     report["summary"] = {"passed": passed, "failed": failed, "console_errors": len(ERRORS)}
-    (ROOT / "tests" / "e2e-report.json").write_text(json.dumps(report, indent=2, ensure_ascii=False))
+    Path(args.report_out).write_text(json.dumps(report, indent=2, ensure_ascii=False))
 
     print(f"\nRESULT: {passed}/{len(CHECKS)} checks passed, {failed} failed, {len(ERRORS)} page errors")
     for c in CHECKS:
