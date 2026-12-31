@@ -1,0 +1,408 @@
+{
+  "base": "https://pinuna.github.io/cloud9-reflex-arena",
+  "when": "2026-12-31 13:48:05",
+  "checks": [
+    {
+      "name": "desktop: custom fonts loaded",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: attract screen active",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: no horizontal overflow on attract",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: mode cards rendered",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: game screen active after START",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: arena canvas has a square backing store",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: result screen reached with a completed run",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: score is positive and matches the per-mode sum",
+      "ok": true,
+      "detail": "score=13539 (ELITE)"
+    },
+    {
+      "name": "desktop: run length is booth-friendly (< 75 s)",
+      "ok": true,
+      "detail": "51.6s"
+    },
+    {
+      "name": "desktop: player tag saved",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: tier matches score",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: result shows tier and rank",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: no horizontal overflow on result",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: FLICK streak combo chip rendered in its own lane ABOVE the arena",
+      "ok": true,
+      "detail": "gap 9.0px between chip and arena"
+    },
+    {
+      "name": "desktop: no FLICK target entered the top-right safe zone during play",
+      "ok": true,
+      "detail": "49 targets observed"
+    },
+    {
+      "name": "desktop: FLICK engine keeps 120 seeds out of the top-right safe zone",
+      "ok": true,
+      "detail": "10080 spawns · intruders 0 · minDist issues 0 · zone x>620, y<300, margin 26"
+    },
+    {
+      "name": "desktop: STEAL STRIKE button sits below the arena in the bottom thumb zone",
+      "ok": true,
+      "detail": "button {'x': 510, 'y': 830, 'w': 420, 'h': 62, 'bottom': 892} vs arena bottom 772.5"
+    },
+    {
+      "name": "desktop: STEAL HP gauge/STRIKE WINDOW drawn in the top band of the arena",
+      "ok": true,
+      "detail": "gold pixel bands {'topBand': 614, 'midBand': 2318, 'bottomBand': 2891, 'W': 650, 'H': 650}"
+    },
+    {
+      "name": "desktop: STEAL reps scored via the STRIKE button input",
+      "ok": true,
+      "detail": "steal hits 6"
+    },
+    {
+      "name": "desktop: leaderboard persisted with 1 entry",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: entry stores seed + replay inputs",
+      "ok": true,
+      "detail": "inputs=60"
+    },
+    {
+      "name": "desktop: tag edit updates result pill and storage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: tag edit back to ACE",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: replay modal opens and is advancing",
+      "ok": true,
+      "detail": "rt=3199.9000000000015"
+    },
+    {
+      "name": "desktop: replay fast-forward ends verified with the same score",
+      "ok": true,
+      "detail": "REPLAY VERIFIED ✓ | 13,539 | ELITE · ACE · SEED 424242"
+    },
+    {
+      "name": "desktop: replay modal closed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: share card rendered at 1080x1350",
+      "ok": true,
+      "detail": "1346525 bytes"
+    },
+    {
+      "name": "desktop: share card download starts",
+      "ok": true,
+      "detail": "cloud9-reflex-arena-ACE-13539.png"
+    },
+    {
+      "name": "desktop: board shows the run",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: board row has replay button enabled",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: TODAY tab shows today's run",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: board replay button opens the replay",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: attract top-3 shows the saved run",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: reduced motion toggle applies the body class",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: reduced motion toggle turns off again",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: CSV export download starts",
+      "ok": true,
+      "detail": "cloud9-reflex-arena-results-2026-12-31.csv"
+    },
+    {
+      "name": "display: shows top challengers list",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "display: hero shows the leader",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "display: live-updates from another tab (BroadcastChannel, no network)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "display: new-entry toast is shown",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "display: no horizontal overflow",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: reload keeps the leaderboard (persistence)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "desktop: board after cleanup shows ACE",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile: no horizontal overflow on attract",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile: no horizontal overflow in game",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile: arena fits the phone width",
+      "ok": true,
+      "detail": "367x367"
+    },
+    {
+      "name": "mobile: result screen reached with a completed run",
+      "ok": true,
+      "detail": "score=10468 (PRO)"
+    },
+    {
+      "name": "mobile: no horizontal overflow on result",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile: FLICK streak combo chip rendered in its own lane ABOVE the arena",
+      "ok": true,
+      "detail": "gap 159.1px between chip and arena"
+    },
+    {
+      "name": "mobile: no FLICK target entered the top-right safe zone during play",
+      "ok": true,
+      "detail": "39 targets observed"
+    },
+    {
+      "name": "mobile: STEAL STRIKE button sits below the arena in the bottom thumb zone",
+      "ok": true,
+      "detail": "button {'x': 10, 'y': 774, 'w': 370, 'h': 62, 'bottom': 836} vs arena bottom 594.8 (viewport 390x844)"
+    },
+    {
+      "name": "mobile: STEAL HP gauge/STRIKE WINDOW drawn in the top band of the arena (clear of the thumb)",
+      "ok": true,
+      "detail": "gold pixel bands {'topBand': 748, 'midBand': 3044, 'bottomBand': 3595, 'W': 733, 'H': 733}"
+    },
+    {
+      "name": "mobile: STEAL reps scored via STRIKE button touch taps",
+      "ok": true,
+      "detail": "steal hits 6"
+    },
+    {
+      "name": "mobile: board lists the mobile run",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile: no horizontal overflow on board",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "mobile: clear-board confirm empties the board",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "errors": [],
+  "screenshots": [
+    "01-attract-desktop.png",
+    "02-desktop-flick.png",
+    "02-desktop-flick-hit.png",
+    "02-desktop-flick-streak.png",
+    "02-desktop-react.png",
+    "02-desktop-steal.png",
+    "03-result-desktop.png",
+    "04-replay-desktop.png",
+    "05-replay-verified-desktop.png",
+    "06-sharecard-modal-desktop.png",
+    "share-card.png",
+    "07-board-desktop.png",
+    "08-attract-with-score-desktop.png",
+    "09-settings-desktop.png",
+    "10-display-mode.png",
+    "11-display-new-entry.png",
+    "12-attract-mobile.png",
+    "13-mobile-flick.png",
+    "13-mobile-flick-hit.png",
+    "13-mobile-flick-streak.png",
+    "13-mobile-react.png",
+    "13-mobile-steal.png",
+    "14-result-mobile.png",
+    "15-board-mobile.png"
+  ],
+  "desktop": {
+    "stats": {
+      "flick": 49,
+      "react": 5,
+      "steal": 6,
+      "misses": 0,
+      "combo_seen": true,
+      "combo_over_arena": false,
+      "combo_gap_px": 9.0,
+      "safe_zone_violations": [],
+      "safe_zone_targets": 49,
+      "strike_seen": true,
+      "strike_below_arena": true,
+      "strike_thumb_zone": true,
+      "strike_box": {
+        "x": 510,
+        "y": 830,
+        "w": 420,
+        "h": 62,
+        "bottom": 892
+      },
+      "arena_bottom": 772.5,
+      "steal_gauge_top": true,
+      "gauge_bands": {
+        "topBand": 614,
+        "midBand": 2318,
+        "bottomBand": 2891,
+        "W": 650,
+        "H": 650
+      }
+    },
+    "run": {
+      "tag": "ACE",
+      "score": 13539,
+      "seed": 424242,
+      "tier": {
+        "key": "S",
+        "name": "ELITE",
+        "min": 10500,
+        "color": "#ffb03a"
+      },
+      "duration": 51630.4,
+      "inputs": 60
+    }
+  },
+  "mobile": {
+    "stats": {
+      "flick": 39,
+      "react": 5,
+      "steal": 6,
+      "misses": 0,
+      "combo_seen": true,
+      "combo_over_arena": false,
+      "combo_gap_px": 159.1,
+      "safe_zone_violations": [],
+      "safe_zone_targets": 39,
+      "strike_seen": true,
+      "strike_below_arena": true,
+      "strike_thumb_zone": true,
+      "strike_box": {
+        "x": 10,
+        "y": 774,
+        "w": 370,
+        "h": 62,
+        "bottom": 836
+      },
+      "arena_bottom": 594.8,
+      "steal_gauge_top": true,
+      "gauge_bands": {
+        "topBand": 748,
+        "midBand": 3044,
+        "bottomBand": 3595,
+        "W": 733,
+        "H": 733
+      }
+    },
+    "run": {
+      "tag": "MOB1",
+      "score": 10468,
+      "seed": 777001,
+      "tier": {
+        "key": "A",
+        "name": "PRO",
+        "min": 8000,
+        "color": "#35c8ff"
+      },
+      "duration": 53619.3,
+      "inputs": 50
+    }
+  },
+  "summary": {
+    "passed": 56,
+    "failed": 0,
+    "console_errors": 0
+  }
+}

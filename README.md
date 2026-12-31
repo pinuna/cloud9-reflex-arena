@@ -1,13 +1,13 @@
 # Cloud9 Reflex Arena
 
 **AIM. REACT. STEAL.** — a juicy ~60-second booth mini-game for Cloud9 event booths.
-One run, three pro-gamer micro-skills (flick aim, reaction time, timing precision), a **Daily Seed + Ghost Duel** against today's #1 run, a **QR take-home skill card**, an **AI auto-play attract mode**, a local live leaderboard, instant deterministic replays and a share card. No Wi-Fi required — **v1.1.0**.
+One run, three pro-gamer micro-skills (flick aim, reaction time, timing precision), a **Daily Seed + Ghost Duel** against today's #1 run, a **2P Hotseat duel** on one screen, a **QR take-home skill card**, an **AI auto-play attract mode**, a **16:9 TV booth layout**, a local live leaderboard, instant deterministic replays and a share card. No Wi-Fi required — **v1.2.0**.
 
 Built for the **Cloud9 × JetBrains: Sky's The Limit Hackathon 2026** — **Category 3: Event Mini Game**.
 
 [![Live demo](https://img.shields.io/badge/live%20demo-pinuna.github.io%2Fcloud9--reflex--arena-35c8ff)](https://pinuna.github.io/cloud9-reflex-arena/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-ffd24a)](LICENSE)
-[![Tests](https://img.shields.io/badge/tests-39%20unit%20%2B%2076%20e2e%20checks-4dffa6)](tests/e2e-report.json)
+[![Tests](https://img.shields.io/badge/tests-42%20unit%20%2B%2099%20e2e%20checks-4dffa6)](tests/e2e-report.json)
 [![PyCharm](https://img.shields.io/badge/built%20%26%20inspected%20with-PyCharm%20Community%202025.3-21d789)](docs/JETBRAINS_EVIDENCE.md)
 
 ![Cloud9 Reflex Arena — attract screen](docs/screenshots/01-attract-desktop.png)
@@ -16,6 +16,10 @@ Built for the **Cloud9 × JetBrains: Sky's The Limit Hackathon 2026** — **Cate
 |---|---|---|
 | ![Ghost Duel](docs/screenshots/02b-game-ghost-duel.png) | ![QR share card](docs/screenshots/share-card.png) | ![Auto demo](docs/screenshots/04b-attract-demo.png) |
 
+| 2P Hotseat — P1 locked, pass the device (v1.2) | 2P Hotseat — final verdict (v1.2) | 16:9 TV mode at 1920×1080 (v1.2) |
+|---|---|---|
+| ![Hotseat P1 locked](docs/screenshots/03b-result-hotseat-p1-locked.png) | ![Hotseat final](docs/screenshots/03c-result-hotseat-final.png) | ![TV attract](docs/screenshots/01c-attract-tv-1920x1080.png) |
+
 ## Live demo
 
 **https://pinuna.github.io/cloud9-reflex-arena/** — free, no login, works on desktop and mobile, installable as a PWA, plays offline after the first load.
@@ -23,6 +27,8 @@ Built for the **Cloud9 × JetBrains: Sky's The Limit Hackathon 2026** — **Cate
 ## Demo video (2:38, English voice-over + subtitles)
 
 **YouTube (Public): https://youtu.be/FoC09jvZ1dA** — “Cloud9 Reflex Arena — 60-Second Booth Mini-Game Demo (v1.1) | Daily Seed + Ghost Duel”
+
+> The video was recorded on v1.1. **v1.2** (2P Hotseat duel + 16:9 TV mode) is live at the demo URL and covered by the e2e suite and the screenshots below.
 
 Recorded from the live v1.1 site with Playwright (1920×1080 desktop, 1920×1080 booth display, 390×844 touch phone), with an original English TTS voice-over, burned-in English subtitles and an original instrumental bed (−14.07 LUFS).
 
@@ -74,6 +80,8 @@ The tiers were tuned with [`tests/simulate.html`](tests/simulate.html) (raw data
 - **Daily Seed + Ghost Duel (v1.1)** — every day hashes to one shared course (`TODAY'S COURSE #…`); the best run on today's course becomes the ghost. During a daily run the ghost's recorded input log is replayed in lockstep on the same deterministic engine: the HUD lane shows the ghost's live score, its violet cursor + trail, and your live delta with a lead meter; the result screen declares `VS GHOST · TAG score → GHOST BEATEN / N BEHIND`. A toggle switches between the daily course and a random one.
 - **QR take-home skill card (v1.1)** — the 1080×1350 share card embeds a QR code of `…/?seed=<seed>&tag=<tag>&score=<score>`, drawn on-device with a dependency-free QR encoder (`js/qr.js`). Scanning it opens a `CHALLENGE LINK · TAG SCORED n ON THIS COURSE — BEAT IT` banner and starts the same course (with its ghost).
 - **Attract auto-play + arcade initials (v1.1)** — after 5 s idle the AI bot plays today's course full-screen (`AUTO DEMO · AI BOT`); any touch returns to the menu. A touch-only 3-letter initials keypad (`A–Z`, DEL, CLEAR, OK) sets a player tag without an OS keyboard.
+- **2P Hotseat (v1.2)** — flip **2P HOTSEAT** on the attract screen: player 1 plays a clean run, the result locks it (`2P HOTSEAT · PLAYER 1 LOCKED`) and holds the auto-reset while the device is passed to player 2. Player 2 then runs the **same seed** with player 1's run replayed live as the ghost (the HUD chip is relabelled `PLAYER 1`), and the result declares the duel: `P1 ACE 13,282 VS P2 13,399 → PLAYER 2 WINS · +117`. The attract screen keeps a `LAST DUEL` line; both runs go to the normal leaderboard and replays.
+- **16:9 TV mode (v1.2)** — `?tv=1`, the **TV MODE** button in the attract footer or the settings toggle switch on a 1920×1080 booth-monitor layout: wider two-column attract, a 900+ px arena, larger headline/HUD type, no scroll at 1080 px (checked by the e2e suite at 1920×1080).
 - **Complete booth loop** — attract screen → tag entry → 3-round run → clear score screen → auto-reset (25 s countdown, paused while any modal is open or the tab is hidden) back to the attract screen for the next player. "PLAY AGAIN" starts a fresh run in one click.
 - **Local-first leaderboard** — top 50 runs in `localStorage`, top 10 shown, **ALL-TIME** / **TODAY** tabs, per-entry replay button, `CLEAR BOARD` behind a two-step confirm. No accounts, no server, no network calls.
 - **Booth Display mode for a second monitor** — open `?display=1` (or **BOOTH DISPLAY MODE →** in the footer / settings). Shows a big "Top Challengers" board and a "SCORE TO BEAT" hero panel. New runs from another tab appear live via `BroadcastChannel` + `storage` events — still zero network — with a "NEW ENTRY · TAG · SCORE" toast.
@@ -118,9 +126,9 @@ All tests are runnable with Python 3 + Playwright (Chromium) and need no build s
 
 | Suite | Command | What it covers | Result |
 |---|---|---|---|
-| Unit tests (in-browser) | open `/tests/unit.html` or run e2e | 39 tests: PRNG determinism, scoring tables, tier thresholds, FLICK/REACT/STEAL engine rules, **FLICK top-right spawn safe zone across 300 seeds**, full bot run, **replay reproduces the run byte-for-byte**, tag sanitising, leaderboard sort/ties/top-50/today filter/CSV, **daily seed + ghost selection + verdict, GhostRunner replay parity, LiveBot demo bot run, QR matrix/version tests** | **39 / 39 pass** |
+| Unit tests (in-browser) | open `/tests/unit.html` or run e2e | 42 tests: PRNG determinism, scoring tables, tier thresholds, FLICK/REACT/STEAL engine rules, **FLICK top-right spawn safe zone across 300 seeds**, full bot run, **replay reproduces the run byte-for-byte**, tag sanitising, leaderboard sort/ties/top-50/today filter/CSV, **daily seed + ghost selection + verdict, GhostRunner replay parity, LiveBot demo bot run, QR matrix/version tests**, **2P Hotseat duel verdict + tags, PLAYER 1 rival verdict (v1.2)** | **42 / 42 pass** |
 | Calibration | open `/tests/simulate.html` | 6 scripted skill profiles × 24 seeded runs → tier tuning data | see `docs/evidence/simulation-results.json` |
-| End-to-end booth test | `pip install playwright && playwright install chromium && python3 tests/e2e.py [--url https://pinuna.github.io/cloud9-reflex-arena/]` | Drives a real Chromium browser: desktop 1440×900 run with mouse + keyboard, mobile 390×844 run with touch taps, **FLICK combo lane above the arena + zero targets in the top-right safe zone (120 seeds)**, **STEAL STRIKE button below the arena in the bottom thumb zone + gauge drawn in the top band (canvas pixel check) + reps scored through the button**, result/tag edit, replay + verification, share card PNG + download, board tabs, attract preview, settings, CSV export, booth display + live cross-tab sync, persistence after reload, no horizontal overflow, zero console errors — **plus the v1.1 flow**: daily seed row/toggle, initials keypad → tag, ghost-injection via the real bot, Ghost Duel HUD + live delta, idle auto-play demo (~5 s), **QR decoded from the rendered share card with OpenCV**, challenge-link banner + same-course start | **76 / 76 checks, 0 page errors** (`tests/e2e-report.json`) |
+| End-to-end booth test | `pip install playwright && playwright install chromium && python3 tests/e2e.py [--url https://pinuna.github.io/cloud9-reflex-arena/] [--flows desktop,mobile,v11,v12]` | Drives a real Chromium browser: desktop 1440×900 run with mouse + keyboard, mobile 390×844 run with touch taps, **FLICK combo lane above the arena + zero targets in the top-right safe zone (120 seeds)**, **STEAL STRIKE button below the arena in the bottom thumb zone + gauge drawn in the top band (canvas pixel check) + reps scored through the button**, result/tag edit, replay + verification, share card PNG + download, board tabs, attract preview, settings, CSV export, booth display + live cross-tab sync, persistence after reload, no horizontal overflow, zero console errors — **plus the v1.1 flow**: daily seed row/toggle, initials keypad → tag, ghost-injection via the real bot, Ghost Duel HUD + live delta, idle auto-play demo (~5 s), **QR decoded from the rendered share card with OpenCV**, challenge-link banner + same-course start — **plus the v1.2 flow**: `?tv=1` at 1920×1080 (attract, game, board fit with no scroll; 908 px arena; TV toggle in settings and footer), 2P Hotseat toggle → P1 clean run → `PLAYER 1 LOCKED` hand-off banner with the auto-reset held → PLAYER 2 runs the same seed with P1's run as the ghost (`PLAYER 1` chip) → final verdict banner matching both stored scores → `LAST DUEL` line → hotseat OFF restores the normal Ghost Duel | **99 / 99 checks, 0 page errors** (`tests/e2e-report.json`) |
 | PyCharm static inspection | `bin/pycharm.sh inspect . tools/pycharm/audit-profile.xml out` | PyCharm Community 2025.3 headless code inspection (HTML/CSS/JS/Python) → see [`docs/JETBRAINS_EVIDENCE.md`](docs/JETBRAINS_EVIDENCE.md) | 979 → 289 (v1.0.1) → 381 (v1.1, 0 new actionable) |
 
 Run the e2e suite against the deployed site with `python3 tests/e2e.py --url https://pinuna.github.io/cloud9-reflex-arena/`; screenshots land in `docs/screenshots/` and the JSON report in `tests/e2e-report.json`.
@@ -130,7 +138,9 @@ Run the e2e suite against the deployed site with `python3 tests/e2e.py --url htt
 - Desktop: enters tag `ACE`, starts a run with `?seed=424242`, plays **all three rounds with real `page.mouse.click` input** (FLICK targets, REACT click, and the STEAL STRIKE button — reads engine state to aim like a player would), verifies the combo lane / safe zone / thumb-zone layout checks, waits for the result screen, edits the tag, opens the replay, fast-forwards to **REPLAY VERIFIED**, generates + downloads the share card, opens the board, checks TODAY/ALL-TIME, opens the display page (1920×1080), injects a new run from another tab and verifies the live toast + hero update, then reloads to confirm persistence.
 - Mobile: fresh context at 390×844 with touch; plays the whole run with `touchscreen.tap` (FLICK targets, REACT, STEAL STRIKE button), checks the arena fits, checks the combo lane above the arena, no target in the top-right safe zone, the STRIKE button below the arena in the bottom thumb zone, the gauge drawn in the top band of the canvas (gold-pixel check), checks no horizontal overflow on every screen, opens the board and clears it through the custom confirm dialog.
 - v1.1: fresh context at 1440×900; checks the daily-seed row + toggle, picks `ACE` on the on-screen initials keypad, injects today's ghost by running the real scripted bot on the daily seed, starts the default (daily) run, verifies the Ghost Duel HUD/ghost score/live delta after real mouse hits, lets the attract screen idle into the auto-play demo and touches it away, renders a share card and **decodes its QR with OpenCV** to assert the exact challenge URL, then opens `?seed=<daily>&tag=ACE&score=12345` and checks the challenge banner + same-course start.
-- Live-site run results (`tests/e2e-report.json`, base `https://pinuna.github.io/cloud9-reflex-arena`, 2026-12-30 21:24): desktop score **13,145 (ELITE)** in 52.0 s (60 inputs), mobile score **10,477 (PRO)** in 53.6 s (50 touch inputs); the v1.1 daily ghost run scored 8,652 and the idle demo started after 5.0 s. The same suite also passed 76/76 on the local server before deployment.
+- v1.2 (2026-12-31, 1920×1080 context): `?tv=1` attract `docH = 1080` (no scroll), 218.88 px headline, arena 908 px; 2P Hotseat P1 **13,282** → P2 **13,399** → **PLAYER 2 WINS · +117**; TV board lists both runs inside 1920×1080.
+- v1.2: a 1920×1080 context; opens `?tv=1` and checks the TV layout fits (no scroll, 218.88 px headline), toggles TV mode in settings and from the footer, plays a TV-mode game (908 px arena inside 1080 px), turns 2P Hotseat on, plays **player 1 with real mouse input**, checks the `PLAYER 1 LOCKED` banner holds the auto-reset, presses **PLAYER 2 ▸ SAME COURSE**, verifies the same seed + `PLAYER 1` ghost relabel + advancing ghost replay, plays **player 2 with real mouse input**, and checks the final verdict banner, the `VS PLAYER 1` line, the restored countdown, the TV board fit, the `LAST DUEL` line and that hotseat OFF brings the daily ghost back.
+- Live-site run results (`tests/e2e-report.json`, base `https://pinuna.github.io/cloud9-reflex-arena`, 2026-12-31 13:50–13:56 KST, v1.2): desktop score **13,539 (ELITE)** in 51.6 s (60 inputs), mobile score **10,468 (PRO)** in 53.6 s (50 touch inputs) — 99/99 checks, 0 console errors. The same suite passed 99/99 on the local server before deployment.
 
 ## How it works
 
@@ -148,6 +158,7 @@ js/qr.js              dependency-free QR encoder (byte mode, level M, v1–10, R
 js/daily.js           daily seed, today's ghost selection, ghost verdict, challenge links
 js/ghost.js           Ghost Duel runtime (replays today's #1 run in lockstep)
 js/demo.js            attract auto-play bot (scripted "Pro" profile)
+js/hotseat.js         2P Hotseat duel verdict + hotseat tag rules (v1.2)
 js/app.js             Screens, HUD, replay player, modals, settings, keyboard, boot
 sw.js                 Service worker (network-first 1.5 s → cached app shell)
 manifest.webmanifest  PWA manifest + icons

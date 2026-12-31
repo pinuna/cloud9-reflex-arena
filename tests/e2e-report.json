@@ -1,6 +1,6 @@
 {
   "base": "https://pinuna.github.io/cloud9-reflex-arena",
-  "when": "2026-12-30 21:24:10",
+  "when": "2026-12-31 13:50:16",
   "checks": [
     {
       "name": "desktop: custom fonts loaded",
@@ -40,12 +40,12 @@
     {
       "name": "desktop: score is positive and matches the per-mode sum",
       "ok": true,
-      "detail": "score=13145 (ELITE)"
+      "detail": "score=13539 (ELITE)"
     },
     {
       "name": "desktop: run length is booth-friendly (< 75 s)",
       "ok": true,
-      "detail": "52.0s"
+      "detail": "51.6s"
     },
     {
       "name": "desktop: player tag saved",
@@ -70,7 +70,7 @@
     {
       "name": "desktop: FLICK streak combo chip rendered in its own lane ABOVE the arena",
       "ok": true,
-      "detail": "gap 9.9px between chip and arena"
+      "detail": "gap 9.0px between chip and arena"
     },
     {
       "name": "desktop: no FLICK target entered the top-right safe zone during play",
@@ -120,12 +120,12 @@
     {
       "name": "desktop: replay modal opens and is advancing",
       "ok": true,
-      "detail": "rt=3166.5999999999985"
+      "detail": "rt=3199.9000000000015"
     },
     {
       "name": "desktop: replay fast-forward ends verified with the same score",
       "ok": true,
-      "detail": "REPLAY VERIFIED ✓ | 13,145 | ELITE · ACE · SEED 424242"
+      "detail": "REPLAY VERIFIED ✓ | 13,539 | ELITE · ACE · SEED 424242"
     },
     {
       "name": "desktop: replay modal closed",
@@ -135,12 +135,12 @@
     {
       "name": "desktop: share card rendered at 1080x1350",
       "ok": true,
-      "detail": "1351850 bytes"
+      "detail": "1346525 bytes"
     },
     {
       "name": "desktop: share card download starts",
       "ok": true,
-      "detail": "cloud9-reflex-arena-ACE-13145.png"
+      "detail": "cloud9-reflex-arena-ACE-13539.png"
     },
     {
       "name": "desktop: board shows the run",
@@ -180,7 +180,7 @@
     {
       "name": "desktop: CSV export download starts",
       "ok": true,
-      "detail": "cloud9-reflex-arena-results-2026-12-30.csv"
+      "detail": "cloud9-reflex-arena-results-2026-12-31.csv"
     },
     {
       "name": "display: shows top challengers list",
@@ -235,7 +235,7 @@
     {
       "name": "mobile: result screen reached with a completed run",
       "ok": true,
-      "detail": "score=10477 (PRO)"
+      "detail": "score=10468 (PRO)"
     },
     {
       "name": "mobile: no horizontal overflow on result",
@@ -260,7 +260,7 @@
     {
       "name": "mobile: STEAL HP gauge/STRIKE WINDOW drawn in the top band of the arena (clear of the thumb)",
       "ok": true,
-      "detail": "gold pixel bands {'topBand': 747, 'midBand': 3044, 'bottomBand': 3595, 'W': 733, 'H': 733}"
+      "detail": "gold pixel bands {'topBand': 748, 'midBand': 3044, 'bottomBand': 3595, 'W': 733, 'H': 733}"
     },
     {
       "name": "mobile: STEAL reps scored via STRIKE button touch taps",
@@ -285,7 +285,7 @@
     {
       "name": "v1.1: daily seed is shown on the attract screen",
       "ok": true,
-      "detail": "seed 2147487360"
+      "detail": "seed 2164264979"
     },
     {
       "name": "v1.1: no ghost before anyone plays today's course",
@@ -320,12 +320,12 @@
     {
       "name": "v1.1: attract shows today's ghost to beat",
       "ok": true,
-      "detail": "GHOST RVL · 8,652 TO BEAT"
+      "detail": "GHOST RVL · 9,696 TO BEAT"
     },
     {
       "name": "v1.1: default run uses today's daily seed",
       "ok": true,
-      "detail": "seed 2147487360"
+      "detail": "seed 2164264979"
     },
     {
       "name": "v1.1: Ghost Duel HUD shows the ghost tag",
@@ -335,22 +335,22 @@
     {
       "name": "v1.1: ghost replay advances alongside the live engine",
       "ok": true,
-      "detail": "{'tag': 'RVL', 'score': 59, 'entryScore': 8652}"
+      "detail": "{'tag': 'RVL', 'score': 62, 'entryScore': 9696, 'label': 'GHOST'}"
     },
     {
       "name": "v1.1: live delta chip shows ahead/behind",
       "ok": true,
-      "detail": "-59"
+      "detail": "-62"
     },
     {
       "name": "v1.1: player hits score while the ghost keeps racing (live delta)",
       "ok": true,
-      "detail": "hits 3 · you 192 · ghost 117 · delta +75"
+      "detail": "hits 3 · you 195 · ghost 122 · delta +73"
     },
     {
       "name": "v1.1: idle attract starts the auto-play demo after ~5 s",
       "ok": true,
-      "detail": "after 5.0s · {'running': True, 't': 1507, 'phase': 'flick', 'score': 129, 'seed': 2147487360}"
+      "detail": "after 5.0s · {'running': True, 't': 1515.3000000044703, 'phase': 'flick', 'score': 195, 'seed': 2164264979}"
     },
     {
       "name": "v1.1: auto-play demo overlay covers the viewport",
@@ -381,6 +381,121 @@
       "name": "v1.1: challenge link starts the challenger's course with its ghost",
       "ok": true,
       "detail": ""
+    },
+    {
+      "name": "v1.2: ?tv=1 turns on the 16:9 TV layout",
+      "ok": true,
+      "detail": "{'on': True, 'saved': True, 'docH': 1080, 'inH': 1080, 'docW': 1920, 'inW': 1920, 'mainFits': True, 'titlePx': 218.88}"
+    },
+    {
+      "name": "v1.2: TV attract fits 1920×1080 with no scroll",
+      "ok": true,
+      "detail": "{'on': True, 'saved': True, 'docH': 1080, 'inH': 1080, 'docW': 1920, 'inW': 1920, 'mainFits': True, 'titlePx': 218.88}"
+    },
+    {
+      "name": "v1.2: TV attract headline is scaled up for the booth monitor",
+      "ok": true,
+      "detail": "218.88px"
+    },
+    {
+      "name": "v1.2: settings shows the 16:9 TV mode toggle ON",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "v1.2: TV mode toggle switches OFF",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "v1.2: TV mode toggle switches back ON (footer button agrees)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "v1.2: TV game arena is bigger (>= 900 px) and fits the 1080 px screen",
+      "ok": true,
+      "detail": "{'w': 908, 'h': 908, 'bottom': 1027, 'inH': 1080, 'docW': 1920, 'inW': 1920}"
+    },
+    {
+      "name": "v1.2: 2P Hotseat starts OFF",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "v1.2: 2P Hotseat toggle turns ON and explains the hand-off",
+      "ok": true,
+      "detail": "2P HOTSEAT P1 PLAYS FIRST — THEN P2 RACES P1’S RUN ON THE SAME COURSE"
+    },
+    {
+      "name": "v1.2: hotseat player 1 runs clean — no ghost on the course",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "v1.2: P1 result locks player 1 and shows the hand-off banner",
+      "ok": true,
+      "detail": "2P HOTSEAT · PLAYER 1 LOCKED P1 ACE 13,282 PASS THE DEVICE TO PLAYER 2 — SAME COURSE · P1'S RUN BECOMES THE GHOST TO BEAT PLAYER 2 ▸ SAME CO"
+    },
+    {
+      "name": "v1.2: P1 result holds the auto-reset and offers PLAYER 2",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "v1.2: hand-off banner holds (no auto-reset while waiting for player 2)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "v1.2: PLAYER 2 runs the same seed with P1's run as the ghost",
+      "ok": true,
+      "detail": "seed 2164264979 vs 2164264979 · ghost {'tag': 'ACE', 'score': 0, 'entryScore': 13282, 'label': 'PLAYER 1'}"
+    },
+    {
+      "name": "v1.2: the ghost chip is relabelled PLAYER 1 for the duel",
+      "ok": true,
+      "detail": "PLAYER 1 ACE 0"
+    },
+    {
+      "name": "v1.2: player 1's ghost replay advances beside player 2",
+      "ok": true,
+      "detail": "{'tag': 'ACE', 'score': 66, 'entryScore': 13282, 'label': 'PLAYER 1'}"
+    },
+    {
+      "name": "v1.2: final banner compares P1 and P2 and names the winner",
+      "ok": true,
+      "detail": "2P HOTSEAT · FINAL P1 ACE 13,282 VS P2 13,399 PLAYER 2 WINS · +117"
+    },
+    {
+      "name": "v1.2: verdict matches the two stored scores",
+      "ok": true,
+      "detail": "P1 13282 vs P2 13399 → PLAYER 2 WINS · +117"
+    },
+    {
+      "name": "v1.2: P2 result shows the VS PLAYER 1 line and restores the auto-reset",
+      "ok": true,
+      "detail": "VS PLAYER 1 ACE 13,282 → PLAYER 1 BEATEN · +117 ★"
+    },
+    {
+      "name": "v1.2: TV board lists both hotseat runs and fits 1920×1080",
+      "ok": true,
+      "detail": "{'docH': 1080, 'inH': 1080, 'docW': 1920, 'inW': 1920, 'rows': 2}"
+    },
+    {
+      "name": "v1.2: attract keeps the last duel result in the hotseat line",
+      "ok": true,
+      "detail": "LAST DUEL P1 ACE 13,282 · P2 13,399 → PLAYER 2 WINS · +117"
+    },
+    {
+      "name": "v1.2: 2P Hotseat toggles back OFF and hides its line",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "v1.2: hotseat OFF restores the normal daily Ghost Duel",
+      "ok": true,
+      "detail": "{'tag': 'P2', 'score': 0, 'entryScore': 13399, 'label': 'GHOST'}"
     }
   ],
   "errors": [],
@@ -411,7 +526,14 @@
     "15-board-mobile.png",
     "01b-attract-v11.png",
     "02b-game-ghost-duel.png",
-    "04b-attract-demo.png"
+    "04b-attract-demo.png",
+    "01c-attract-tv-1920x1080.png",
+    "02c-game-tv-1920x1080.png",
+    "01d-attract-tv-hotseat-1920x1080.png",
+    "03b-result-hotseat-p1-locked.png",
+    "02d-game-hotseat-p2-vs-player1.png",
+    "03c-result-hotseat-final.png",
+    "07b-board-tv-1920x1080.png"
   ],
   "desktop": {
     "stats": {
@@ -421,7 +543,7 @@
       "misses": 0,
       "combo_seen": true,
       "combo_over_arena": false,
-      "combo_gap_px": 9.9,
+      "combo_gap_px": 9.0,
       "safe_zone_violations": [],
       "safe_zone_targets": 49,
       "strike_seen": true,
@@ -446,7 +568,7 @@
     },
     "run": {
       "tag": "ACE",
-      "score": 13145,
+      "score": 13539,
       "seed": 424242,
       "tier": {
         "key": "S",
@@ -454,7 +576,7 @@
         "min": 10500,
         "color": "#ffb03a"
       },
-      "duration": 51977.7,
+      "duration": 51630.4,
       "inputs": 60
     }
   },
@@ -482,7 +604,7 @@
       "arena_bottom": 594.8,
       "steal_gauge_top": true,
       "gauge_bands": {
-        "topBand": 747,
+        "topBand": 748,
         "midBand": 3044,
         "bottomBand": 3595,
         "W": 733,
@@ -491,7 +613,7 @@
     },
     "run": {
       "tag": "MOB1",
-      "score": 10477,
+      "score": 10468,
       "seed": 777001,
       "tier": {
         "key": "A",
@@ -499,20 +621,27 @@
         "min": 8000,
         "color": "#35c8ff"
       },
-      "duration": 53615.1,
+      "duration": 53619.3,
       "inputs": 50
     }
   },
   "v11": {
     "ghost": {
-      "seed": 2147487360,
-      "score": 8652,
-      "inputs": 43
+      "seed": 2164264979,
+      "score": 9696,
+      "inputs": 48
     },
-    "idle_wait": 5.0
+    "idle_wait": 5.01
+  },
+  "v12": {
+    "p1": 13282,
+    "p2": 13399,
+    "verdict": "PLAYER 2 WINS · +117",
+    "tv_arena": 908,
+    "title_px": 218.88
   },
   "summary": {
-    "passed": 76,
+    "passed": 99,
     "failed": 0,
     "console_errors": 0
   }
