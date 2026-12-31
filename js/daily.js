@@ -29,12 +29,16 @@ export function ghostForDay(board, day = dayKey()) {
   return list[0] || null;
 }
 
-/** Compare a finished run with the ghost's final score. */
-export function ghostVerdict(score, ghostScore) {
+/**
+ * Compare a finished run with the ghost's final score. `label` names the
+ * rival: the Daily Seed ghost (default) or, in 2P Hotseat, PLAYER 1.
+ */
+export function ghostVerdict(score, ghostScore, label = 'GHOST') {
   const delta = Math.round(Number(score) || 0) - Math.round(Number(ghostScore) || 0);
-  if (delta > 0) return { delta, ahead: true, tied: false, text: `GHOST BEATEN · +${delta.toLocaleString('en-US')}` };
-  if (delta < 0) return { delta, ahead: false, tied: false, text: `${(-delta).toLocaleString('en-US')} BEHIND THE GHOST` };
-  return { delta, ahead: false, tied: true, text: 'TIED THE GHOST' };
+  const rival = label === 'GHOST' ? 'THE GHOST' : label;
+  if (delta > 0) return { delta, ahead: true, tied: false, text: `${label} BEATEN · +${delta.toLocaleString('en-US')}` };
+  if (delta < 0) return { delta, ahead: false, tied: false, text: `${(-delta).toLocaleString('en-US')} BEHIND ${rival}` };
+  return { delta, ahead: false, tied: true, text: `TIED ${rival}` };
 }
 
 /** Take-home link encoded in the share-card QR: seed + tag + score in the URL. */

@@ -18,6 +18,7 @@ import { drawShareCard, cardBlob } from './sharecard.js';
 import { dailySeed, ghostForDay, isDailySeed, ghostVerdict, shareUrlFor, parseChallenge } from './daily.js';
 import { GhostRunner } from './ghost.js';
 import { LiveBot, DEMO_PROFILE } from './demo.js';
+import { duelVerdict, hotseatTag } from './hotseat.js';
 
 const $ = (id) => document.getElementById(id);
 const fmt = (n) => Number(n || 0).toLocaleString('en-US');
@@ -37,6 +38,8 @@ for (const id of [
   'btn-sound', 'btn-fullscreen', 'btn-settings', 'tag-input', 'btn-start', 'mode-cards',
   'btn-board-a', 'attract-top3', 'attract-empty', 'btn-display-a',
   'challenge-banner', 'btn-initials', 'btn-daily', 'daily-state', 'daily-seed', 'daily-ghost',
+  'btn-hotseat', 'hotseat-state', 'hotseat-info', 'btn-tv-a', 'set-tv', 'duel-ghost-k', 'res-hotseat',
+  'res-next-text', 'res-hotseat-wait',
   'attract-demo', 'demo-course', 'demo-score', 'demo-canvas', 'demo-overlay',
   'hud-round-num', 'hud-round-name', 'hud-progress-bar', 'hud-score', 'btn-sound-g', 'btn-home-g',
   'arena-wrap', 'arena-canvas', 'arena-overlay', 'combo-chip', 'hud-hint', 'hud-stats', 'btn-strike',
@@ -90,6 +93,9 @@ const state = {
   demoRenderer: null,
   idleTimer: null,
   initials: { target: 'attract', value: '' },
+  // 2P Hotseat (v1.2): stage 'idle' → 'p1run' → 'p2turn' → 'done'
+  hotseat: { on: false, stage: 'idle', p1: null, p2: null, seed: null, last: null },
+  runRole: null,        // 'p1' | 'p2' | null — the role of the run in progress
 };
 
 // ------------------------------------------------------------------- settings
@@ -104,6 +110,7 @@ function loadSettings() {
     muted: !!(stored && stored.muted),
     reducedMotion: stored && typeof stored.reducedMotion === 'boolean' ? stored.reducedMotion : prefersReduced,
     dailySeed: stored && typeof stored.dailySeed === 'boolean' ? stored.dailySeed : true,
+    tvMode: !!(stored && stored.tvMode),
   };
   applySettings();
 }
@@ -130,6 +137,26 @@ function applySettings() {
     els.set_motion.textContent = state.settings.reducedMotion ? 'ON' : 'OFF';
     els.set_motion.setAttribute('aria-pressed', String(!!state.settings.reducedMotion));
   }
+  // 16:9 TV / booth-monitor layout (v1.2)
+  const tv = !!state.settings.tvMode;
+  document.body.classList.toggle('tv-mode', tv);
+  if (els.set_tv) {
+    els.set_tv.textContent = tv ? 'ON' : 'OFF';
+    els.set_tv.setAttribute('aria-pressed', String(tv));
+  }
+  if (els.btn_tv_a) {
+    els.btn_tv_a.textContent = tv ? 'TV MODE: ON' : 'TV MODE: OFF';
+    els.btn_tv_a.setAttribute('aria-pressed', String(tv));
+  }
+}
+
+function toggleTvMode() {
+  state.settings.tvMode = !state.settings.tvMode;
+  applySettings();
+  saveSettings();
+  state.sfx.ui();
+  if (state.renderer) requestAnimationFrame(() => state.renderer.resize());
+  toast(state.settings.tvMode ? '16:9 TV MODE · ON' : '16:9 TV MODE · OFF');
 }
 
 function toggleSound() {
@@ -171,6 +198,15 @@ function goAttract() {
   els.arena_overlay.innerHTML = '';
   hideCombo();
   closeOverlay();
+  // 2P Hotseat: leaving the P1 result cancels a pending hand-off; a finished
+  // duel stays in the attract info line; an interrupted P2 run keeps the
+  // hand-off so the next START replays player 2 on the same course.
+  const hs = state.hotseat;
+  if (hs.on) {
+    if (hs.stage === 'p2turn' && state.runRole !== 'p2') { hs.stage = 'idle'; hs.p1 = null; hs.seed = null; }
+    else if (hs.stage === 'done') hs.stage = 'idle';
+  }
+  state.runRole = null;
   showScreen('attract');
   if (els.tag_input) els.tag_input.value = '';
 }
@@ -211,6 +247,34 @@ function renderAttract() {
       <span class="s">${fmt(e.score)}</span>
     </li>`).join('');
   renderDaily();
+  renderHotseat();
+}
+
+// ------------------------------------------------------------ 2P hotseat (v1.2)
+
+function toggleHotseat() {
+  const hs = state.hotseat;
+  hs.on = !hs.on;
+  if (!hs.on) { hs.stage = 'idle'; hs.p1 = null; hs.p2 = null; hs.seed = null; }
+  state.sfx.ui();
+  renderHotseat();
+}
+
+function renderHotseat() {
+  const hs = state.hotseat;
+  if (!els.btn_hotseat) return;
+  els.btn_hotseat.setAttribute('aria-pressed', String(hs.on));
+  els.hotseat_state.textContent = hs.on ? 'ON' : 'OFF';
+  if (!hs.on) { els.hotseat_info.hidden = true; els.hotseat_info.innerHTML = ''; return; }
+  els.hotseat_info.hidden = false;
+  if (hs.stage === 'p2turn' && hs.p1) {
+    els.hotseat_info.innerHTML = `<span class="k">2P HOTSEAT</span> <b>${escapeHtml(hs.p1.tag)}</b> ${fmt(hs.p1.score)} LOCKED — PLAYER 2 IS UP`;
+  } else if (hs.last) {
+    const v = hs.last.verdict;
+    els.hotseat_info.innerHTML = `<span class="k">LAST DUEL</span> ${escapeHtml(hotseatName('p1', hs.last.p1))} <b>${fmt(hs.last.p1.score)}</b> · ${escapeHtml(hotseatName('p2', hs.last.p2))} <b>${fmt(hs.last.p2.score)}</b> → <b class="hs-win">${v.text}</b>`;
+  } else {
+    els.hotseat_info.innerHTML = '<span class="k">2P HOTSEAT</span> P1 PLAYS FIRST — THEN P2 RACES P1\u2019S RUN ON THE SAME COURSE';
+  }
 }
 
 function renderDaily() {
@@ -258,10 +322,21 @@ function startRun(opts = {}) {
   state.sfx.start();
   if (document.activeElement && typeof document.activeElement.blur === 'function') document.activeElement.blur();
 
-  const rawTag = els.tag_input ? els.tag_input.value : '';
-  state.runTag = sanitizeTag(rawTag);
+  // ---- 2P Hotseat roles (v1.2): P1 plays a clean run, P2 then races P1's run.
+  const hs = state.hotseat;
+  let role = null;
+  if (opts.hotseatRole) role = opts.hotseatRole;
+  else if (hs.on) {
+    if (hs.stage === 'p2turn') role = 'p2';
+    else { hs.stage = 'p1run'; role = 'p1'; }
+  }
+  state.runRole = role;
 
-  const seed = resolveRunSeed(opts.seed);
+  const rawTag = els.tag_input ? els.tag_input.value : '';
+  state.runTag = role ? hotseatTag(role, rawTag, sanitizeTag) : sanitizeTag(rawTag);
+
+  let seed = resolveRunSeed(opts.seed);
+  if (role === 'p2' && hs.p1) seed = hs.seed;   // same course as player 1
 
   stopResultCountdown();
   state.engine = new ArenaEngine(seed);
@@ -274,15 +349,21 @@ function startRun(opts = {}) {
   state.renderer.reset();
   updateRoundHud('flick');
 
-  // ---- Ghost Duel (daily course only): today's #1 run races alongside us
+  // ---- Ghost Duel: today's #1 run races alongside us (daily course only).
+  // In 2P Hotseat, player 1 runs clean and player 2's ghost is player 1's run.
   state.isDaily = isDailySeed(seed, dayKey());
-  const ghostEntry = state.isDaily ? ghostForDay(state.board, dayKey()) : null;
-  state.ghost = ghostEntry ? { entry: ghostEntry, runner: new GhostRunner(ghostEntry), lastPosT: -1 } : null;
+  let ghostEntry = null;
+  let ghostLabel = 'GHOST';
+  if (role === 'p2' && hs.p1) { ghostEntry = hs.p1; ghostLabel = 'PLAYER 1'; }
+  else if (!role) { ghostEntry = state.isDaily ? ghostForDay(state.board, dayKey()) : null; }
+  state.ghost = ghostEntry ? { entry: ghostEntry, runner: new GhostRunner(ghostEntry), lastPosT: -1, label: ghostLabel } : null;
   state.duelCache = { ghost: -1, delta: null };
   els.screen_game.classList.toggle('has-ghost', !!state.ghost);
+  els.screen_game.classList.toggle('hotseat-p2', role === 'p2');
   els.duel_ghost.hidden = !state.ghost;
   els.duel_delta.hidden = !state.ghost;
   if (state.ghost) {
+    els.duel_ghost_k.textContent = ghostLabel;
     els.duel_ghost_tag.textContent = ghostEntry.tag;
     els.duel_ghost_score.textContent = '0';
     els.duel_delta.className = 'duel-chip delta tied';
@@ -582,10 +663,69 @@ function finishRun() {
   // the two verified final scores.
   let ghostResult = null;
   if (state.ghost) {
-    ghostResult = { id: state.ghost.entry.id, tag: state.ghost.entry.tag, score: state.ghost.runner.finish() };
+    ghostResult = { id: state.ghost.entry.id, tag: state.ghost.entry.tag, score: state.ghost.runner.finish(), label: state.ghost.label || 'GHOST' };
   }
-  state.run = { entry, summary, rank: result.rank, isBest: result.isBest, ts, ghost: ghostResult, isDaily: state.isDaily };
+
+  // ---- 2P Hotseat bookkeeping (v1.2)
+  let hotseat = null;
+  const hs = state.hotseat;
+  if (hs.on && state.runRole === 'p1') {
+    hs.p1 = entry;
+    hs.p2 = null;
+    hs.seed = entry.seed;
+    hs.stage = 'p2turn';
+    hotseat = { role: 'p1', stage: 'p2turn', p1: entry };
+  } else if (hs.on && state.runRole === 'p2' && hs.p1) {
+    hs.p2 = entry;
+    hs.stage = 'done';
+    const verdict = duelVerdict(hs.p1.score, entry.score);
+    hs.last = { p1: hs.p1, p2: entry, verdict };
+    hotseat = { role: 'p2', stage: 'done', p1: hs.p1, p2: entry, verdict };
+  }
+
+  state.run = { entry, summary, rank: result.rank, isBest: result.isBest, ts, ghost: ghostResult, isDaily: state.isDaily, hotseat };
   showResult();
+}
+
+function startP2Run() {
+  const hs = state.hotseat;
+  if (!hs.on || !hs.p1 || hs.stage !== 'p2turn') return;
+  state.sfx.ui();
+  startRun({ seed: hs.seed, hotseatRole: 'p2' });
+}
+
+// The 2P Hotseat banner on the result screen: P1 locked -> hand-off button;
+// after P2's run -> the final head-to-head verdict.
+// "P1 ACE" when the player typed a tag, plain "P1" / "P2" for the default tags.
+function hotseatName(role, entry) {
+  const base = role === 'p1' ? 'P1' : 'P2';
+  return entry.tag === base ? base : `${base} ${entry.tag}`;
+}
+
+function renderHotseatResult() {
+  const el = els.res_hotseat;
+  const h = state.run && state.run.hotseat;
+  if (!h) { el.hidden = true; el.innerHTML = ''; el.className = 'hotseat-banner'; return; }
+  el.hidden = false;
+  if (h.role === 'p1') {
+    el.className = 'hotseat-banner p1';
+    el.innerHTML = `<div class="hs-k">2P HOTSEAT · PLAYER 1 LOCKED</div>
+      <div class="hs-row"><span class="hs-p p1"><b>${escapeHtml(hotseatName('p1', h.p1))}</b></span><span class="hs-score">${fmt(h.p1.score)}</span></div>
+      <div class="hs-tip">PASS THE DEVICE TO PLAYER 2 — SAME COURSE · P1'S RUN BECOMES THE GHOST TO BEAT</div>
+      <button id="btn-p2-run" class="btn btn-primary hs-btn" type="button">PLAYER 2 ▸ SAME COURSE</button>`;
+    const btn = $('btn-p2-run');
+    if (btn) btn.addEventListener('click', startP2Run);
+  } else {
+    const v = h.verdict || duelVerdict(h.p1.score, h.p2.score);
+    el.className = 'hotseat-banner done ' + v.winner;
+    el.innerHTML = `<div class="hs-k">2P HOTSEAT · FINAL</div>
+      <div class="hs-duel">
+        <span class="hs-p p1${v.winner === 'p1' ? ' win' : ''}"><b>${escapeHtml(hotseatName('p1', h.p1))}</b> <em>${fmt(h.p1.score)}</em></span>
+        <span class="hs-vs">VS</span>
+        <span class="hs-p p2${v.winner === 'p2' ? ' win' : ''}"><b>${escapeHtml(hotseatName('p2', h.p2))}</b> <em>${fmt(h.p2.score)}</em></span>
+      </div>
+      <div class="hs-verdict">${v.text}</div>`;
+  }
 }
 
 function showResult() {
@@ -623,16 +763,30 @@ function showResult() {
 
   const gh = state.run.ghost;
   if (gh) {
-    const v = ghostVerdict(entry.score, gh.score);
+    const gl = gh.label || 'GHOST';
+    const v = ghostVerdict(entry.score, gh.score, gl);
     els.res_ghost.hidden = false;
     els.res_ghost.className = 'res-ghost ' + (v.ahead ? 'ahead' : v.tied ? 'tied' : 'behind');
-    els.res_ghost.innerHTML = `<span class="k">VS GHOST</span> <b>${escapeHtml(gh.tag)}</b> <span class="gs">${fmt(gh.score)}</span> <span aria-hidden="true">→</span> <span class="v">${v.text}</span>${v.ahead ? ' <span class="star" aria-hidden="true">★</span>' : ''}`;
+    els.res_ghost.innerHTML = `<span class="k">VS ${gl}</span> <b>${escapeHtml(gh.tag)}</b> <span class="gs">${fmt(gh.score)}</span> <span aria-hidden="true">→</span> <span class="v">${v.text}</span>${v.ahead ? ' <span class="star" aria-hidden="true">★</span>' : ''}`;
   } else {
     els.res_ghost.hidden = true;
   }
 
+  // ---- 2P Hotseat: hold the auto-reset while the device passes to player 2
+  renderHotseatResult();
+  const hsRun = state.run.hotseat;
+  const hold = !!(hsRun && hsRun.stage === 'p2turn');
+  els.res_next_text.hidden = hold;
+  els.res_hotseat_wait.hidden = !hold;
+  els.btn_again.textContent = hold ? 'PLAYER 2 ▸ SAME COURSE' : 'PLAY AGAIN';
+
   showScreen('result');
-  startResultCountdown(25);
+  if (hold) {
+    stopResultCountdown();
+    els.res_autobar.style.width = '0%';
+  } else {
+    startResultCountdown(25);
+  }
   state.sfx.onEvent({ type: 'run_end' });
 }
 
@@ -683,7 +837,10 @@ function stopResultCountdown() {
 }
 
 function resetResultCountdown() {
-  if (state.screen === 'result' && state.run) startResultCountdown(25);
+  if (state.screen !== 'result' || !state.run) return;
+  const h = state.run.hotseat;
+  if (h && h.stage === 'p2turn') return;   // 2P Hotseat hand-off: hold until PLAYER 2 starts
+  startResultCountdown(25);
 }
 
 function saveResultTag() {
@@ -1248,6 +1405,8 @@ function bindEvents() {
   els.btn_display_a.addEventListener('click', openDisplayWindow);
   els.btn_display_b.addEventListener('click', openDisplayWindow);
   els.btn_daily.addEventListener('click', toggleDailySeed);
+  els.btn_hotseat.addEventListener('click', toggleHotseat);
+  els.btn_tv_a.addEventListener('click', toggleTvMode);
   els.btn_initials.addEventListener('click', () => { state.sfx.ui(); openInitials('attract'); });
   els.btn_initials_r.addEventListener('click', () => { state.sfx.ui(); openInitials('result'); });
   els.initials_grid.addEventListener('click', (e) => {
@@ -1286,7 +1445,10 @@ function bindEvents() {
   });
 
   // result
-  els.btn_again.addEventListener('click', () => startRun());
+  els.btn_again.addEventListener('click', () => {
+    if (state.hotseat.on && state.hotseat.stage === 'p2turn') startP2Run();
+    else startRun();
+  });
   els.btn_replay.addEventListener('click', () => {
     if (!state.run) return;
     state.sfx.ui();
@@ -1347,6 +1509,7 @@ function bindEvents() {
     saveSettings();
   });
   els.set_fullscreen.addEventListener('click', toggleFullscreen);
+  els.set_tv.addEventListener('click', toggleTvMode);
   els.set_display.addEventListener('click', () => { closeModal('modal-settings'); openDisplayWindow(); });
   els.set_export.addEventListener('click', doExportCsv);
   els.set_reset.addEventListener('click', () => {
@@ -1459,6 +1622,12 @@ function boot() {
   applySettings();
 
   const params = new URLSearchParams(location.search);
+  // 16:9 TV layout can be requested by link as well as by the settings toggle.
+  if (params.get('tv') === '1' || params.get('tv') === 'true') {
+    state.settings.tvMode = true;
+    saveSettings();
+    applySettings();
+  }
   const isDisplay = params.get('display') === '1' || params.get('display') === 'true';
   if (isDisplay) {
     showScreen('display');
@@ -1490,7 +1659,16 @@ function boot() {
     getReplay: () => state.replay,
     getSettings: () => state.settings,
     getDaily: () => ({ seed: dailySeed(dayKey()), ghost: ghostForDay(state.board, dayKey()), dailyMode: state.settings.dailySeed !== false }),
-    getGhost: () => (state.ghost ? { tag: state.ghost.entry.tag, score: state.ghost.runner.score(), entryScore: state.ghost.entry.score } : null),
+    getGhost: () => (state.ghost ? { tag: state.ghost.entry.tag, score: state.ghost.runner.score(), entryScore: state.ghost.entry.score, label: state.ghost.label || 'GHOST' } : null),
+    getHotseat: () => ({
+      on: state.hotseat.on,
+      stage: state.hotseat.stage,
+      role: state.runRole,
+      seed: state.hotseat.seed,
+      p1: state.hotseat.p1 ? { tag: state.hotseat.p1.tag, score: state.hotseat.p1.score, seed: state.hotseat.p1.seed } : null,
+      p2: state.hotseat.p2 ? { tag: state.hotseat.p2.tag, score: state.hotseat.p2.score, seed: state.hotseat.p2.seed } : null,
+      last: state.hotseat.last ? { verdict: state.hotseat.last.verdict.text, winner: state.hotseat.last.verdict.winner, delta: state.hotseat.last.verdict.delta } : null,
+    }),
     getDemo: () => (state.demo ? { running: true, t: performance.now() - state.demo.t0, phase: state.demo.engine.phase, score: state.demo.score, seed: state.demo.seed } : { running: false }),
     openInitials,
     shareUrlFor,

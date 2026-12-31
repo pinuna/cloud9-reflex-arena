@@ -10,6 +10,7 @@ import {
   topEntries, rankInBoard, exportCsv,
   dailySeed, isDailySeed, ghostForDay, ghostVerdict, shareUrlFor, parseChallenge,
   GhostRunner, encodeQr, qrVersionFor, QR_MAX_BYTES, LiveBot, DEMO_PROFILE,
+  duelVerdict, hotseatTag,
 } from './helpers.js';
 import { SIM_PROFILES, runBot } from './bot.js';
 
@@ -463,6 +464,31 @@ test('daily: ghostVerdict reports ahead, behind and tie', () => {
   eq(b.ahead, false); eq(b.delta, -2500); ok(b.text.includes('2,500'));
   const c = ghostVerdict(11500, 11500);
   eq(c.tied, true);
+});
+
+test('hotseat: duelVerdict names the winner, the margin and a tie', () => {
+  const a = duelVerdict(9000, 8400);
+  eq(a.winner, 'p1'); eq(a.delta, 600); ok(a.text.includes('PLAYER 1 WINS') && a.text.includes('+600'), a.text);
+  const b = duelVerdict(8400, 9000);
+  eq(b.winner, 'p2'); eq(b.delta, 600); ok(b.text.includes('PLAYER 2 WINS') && b.text.includes('+600'), b.text);
+  const c = duelVerdict(7000, 7000);
+  eq(c.winner, 'tie'); eq(c.delta, 0);
+});
+
+test('hotseat: tags default to P1/P2 and keep player 1\'s typed tag', () => {
+  eq(hotseatTag('p1', '', sanitizeTag), 'P1');
+  eq(hotseatTag('p1', 'ace', sanitizeTag), 'ACE');
+  eq(hotseatTag('p2', 'ACE', sanitizeTag), 'P2');
+  eq(hotseatTag(null, 'ace', sanitizeTag), 'ACE');
+});
+
+test('daily: ghostVerdict can name a PLAYER 1 rival (hotseat)', () => {
+  const v = ghostVerdict(9000, 8400, 'PLAYER 1');
+  ok(v.text.includes('PLAYER 1 BEATEN') && v.text.includes('+600'), v.text);
+  const w = ghostVerdict(8000, 8400, 'PLAYER 1');
+  ok(w.text.includes('BEHIND PLAYER 1'), w.text);
+  const t = ghostVerdict(8400, 8400, 'PLAYER 1');
+  ok(t.tied && t.text.includes('PLAYER 1'), t.text);
 });
 
 test('daily: shareUrlFor encodes seed/tag/score and parseChallenge round-trips', () => {

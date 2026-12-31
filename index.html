@@ -58,6 +58,9 @@
             <button id="btn-start" class="btn btn-primary btn-xl" type="button">START RUN <span aria-hidden="true">▸</span></button>
           </div>
           <div class="daily-row">
+            <button id="btn-hotseat" class="daily-toggle hotseat-toggle" type="button" aria-pressed="false" title="Two players, one screen: player 2 races player 1's run on the same course">
+              <i class="dot" aria-hidden="true"></i><span>2P HOTSEAT</span><b id="hotseat-state">OFF</b>
+            </button>
             <button id="btn-daily" class="daily-toggle" type="button" aria-pressed="true" title="Everyone plays the same course today">
               <i class="dot" aria-hidden="true"></i><span>DAILY SEED</span><b id="daily-state">ON</b>
             </button>
@@ -67,6 +70,7 @@
               <span class="sep" aria-hidden="true">·</span>
               <span id="daily-ghost" class="ghost-line">NO GHOST YET — SET THE PACE</span>
             </div>
+            <div id="hotseat-info" class="daily-info hotseat-info" hidden></div>
           </div>
           <div class="hero-meta">
             <span>~60 SEC</span><span>MOUSE · TOUCH · SPACE</span><span>NO WI-FI NEEDED</span>
@@ -87,7 +91,8 @@
       </main>
 
       <footer class="attract-foot">
-        <span>Fan-made booth game · original artwork &amp; synthesized audio · v1.1.0</span>
+        <span>Fan-made booth game · original artwork &amp; synthesized audio · v1.2.0</span>
+        <button id="btn-tv-a" class="link-btn" type="button" aria-pressed="false">TV MODE: OFF</button>
         <button id="btn-display-a" class="link-btn" type="button">BOOTH DISPLAY MODE →</button>
       </footer>
 
@@ -130,7 +135,7 @@
            In Ghost Duel the same lane carries the ghost's score (left) and the
            live delta against it (right). -->
       <div class="combo-lane">
-        <div id="duel-ghost" class="duel-chip ghost" hidden><span class="k">GHOST</span><b id="duel-ghost-tag">ACE</b><span id="duel-ghost-score">0</span></div>
+        <div id="duel-ghost" class="duel-chip ghost" hidden><span class="k" id="duel-ghost-k">GHOST</span><b id="duel-ghost-tag">ACE</b><span id="duel-ghost-score">0</span></div>
         <div id="combo-chip" class="combo-chip" hidden><span class="combo-x">x1.0</span><span class="combo-label">STREAK</span></div>
         <div id="duel-delta" class="duel-chip delta" hidden><span id="duel-delta-text">+0</span><i class="duel-meter"><b id="duel-meter-fill"></b></i></div>
       </div>
@@ -158,6 +163,9 @@
           <div class="eyebrow">RUN COMPLETE · <span id="res-date"></span><span id="res-course" hidden> · TODAY'S COURSE</span></div>
           <div id="res-newbest" class="newbest" hidden>★ NEW BOOTH RECORD ★</div>
         </div>
+
+        <!-- 2P Hotseat banner (v1.2): P1 locked -> pass to P2, then the final duel verdict -->
+        <div id="res-hotseat" class="hotseat-banner" hidden></div>
 
         <div class="result-main">
           <div class="result-score-col">
@@ -206,7 +214,7 @@
         </div>
 
         <div class="auto-next">
-          <span>Next challenger in <b id="res-countdown">25</b>s</span>
+          <span id="res-next-label"><span id="res-next-text">Next challenger in <b id="res-countdown">25</b>s</span><span id="res-hotseat-wait" hidden>2P HOTSEAT · P1 LOCKED — PASS THE DEVICE TO PLAYER 2</span></span>
           <div class="auto-bar"><i id="res-autobar"></i></div>
         </div>
       </div>
@@ -330,6 +338,10 @@
           <button id="set-display" class="btn btn-s" type="button">OPEN DISPLAY ↗</button>
         </div>
         <div class="setting-row">
+          <div><b>16:9 TV mode</b><span>Bigger arena and wider layout for a 1920×1080 booth screen (also <code>?tv=1</code>)</span></div>
+          <button id="set-tv" class="toggle" type="button" aria-pressed="false">OFF</button>
+        </div>
+        <div class="setting-row">
           <div><b>Export results</b><span>Download every run as CSV for the event report</span></div>
           <button id="set-export" class="btn btn-s" type="button">EXPORT CSV</button>
         </div>
@@ -343,7 +355,7 @@
         <span><kbd>M</kbd> mute</span>
         <span><kbd>F</kbd> fullscreen</span>
         <span><kbd>ESC</kbd> back</span>
-        <span class="settings-version">Cloud9 Reflex Arena v1.1.0 · local-first · zero network</span>
+        <span class="settings-version">Cloud9 Reflex Arena v1.2.0 · local-first · zero network</span>
       </div>
     </div>
   </div>

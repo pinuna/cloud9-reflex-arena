@@ -802,13 +802,185 @@ def v11_flow(browser, base):
     return {"ghost": ghost, "idle_wait": round(idle_wait, 2)}
 
 
+def v12_flow(browser, base):
+    """v1.2: the 16:9 TV layout at 1920×1080 and the 2P Hotseat duel.
+
+    One 1920×1080 context: ?tv=1 lays the attract / game / board / display out
+    for a 16:9 booth monitor, then 2P Hotseat runs player 1 clean, locks the
+    run, hands the device to player 2 on the same seed (player 1's run is the
+    ghost) and declares the final verdict.
+    """
+    print("\n== v1.2 16:9 TV mode · 2P Hotseat duel ==")
+    ctx = browser.new_context(viewport={"width": 1920, "height": 1080}, device_scale_factor=1)
+    page = ctx.new_page()
+    page.on("pageerror", lambda e: ERRORS.append(f"v12 pageerror: {e}"))
+    page.on("console", lambda m: ERRORS.append(f"v12 console.error: {m.text}") if m.type == "error" else None)
+
+    page.goto(f"{base}/?tv=1", wait_until="networkidle")
+    page.wait_for_function("window.__CRA__ && document.fonts.status === 'loaded'", timeout=15000)
+    page.wait_for_timeout(300)
+
+    # ---- 16:9 TV mode: layout pass at 1920×1080
+    tv = page.evaluate("""() => { const a = document.querySelector('.attract-main'); const t = document.querySelector('.title');
+      return { on: document.body.classList.contains('tv-mode'), saved: window.__CRA__.getSettings().tvMode,
+        docH: document.documentElement.scrollHeight, inH: innerHeight,
+        docW: document.documentElement.scrollWidth, inW: innerWidth,
+        mainFits: a.scrollHeight <= a.clientHeight + 1, titlePx: parseFloat(getComputedStyle(t).fontSize) }; }""")
+    check("v1.2: ?tv=1 turns on the 16:9 TV layout", tv["on"] and tv["saved"] is True and page.evaluate("window.__CRA__.version").startswith("1.2"), str(tv))
+    check("v1.2: TV attract fits 1920×1080 with no scroll", tv["docH"] <= tv["inH"] and tv["docW"] <= tv["inW"] and tv["mainFits"], str(tv))
+    check("v1.2: TV attract headline is scaled up for the booth monitor", tv["titlePx"] >= 180, f"{tv['titlePx']}px")
+    shot(page, "01c-attract-tv-1920x1080.png")
+
+    page.click("#btn-settings")
+    page.wait_for_selector("#modal-settings.open", timeout=3000)
+    check("v1.2: settings shows the 16:9 TV mode toggle ON", page.locator("#set-tv").inner_text().strip() == "ON")
+    page.click("#set-tv")
+    check("v1.2: TV mode toggle switches OFF",
+          page.evaluate("document.body.classList.contains('tv-mode')") is False and page.locator("#set-tv").inner_text().strip() == "OFF")
+    page.click("#set-tv")
+    page.click("#modal-settings .modal-x")
+    page.wait_for_timeout(150)
+    check("v1.2: TV mode toggle switches back ON (footer button agrees)",
+          page.evaluate("document.body.classList.contains('tv-mode')") is True and page.locator("#btn-tv-a").inner_text().strip() == "TV MODE: ON")
+
+    page.fill("#tag-input", "TV1")
+    page.click("#btn-start")
+    wait_for_screen(page, "game")
+    page.wait_for_timeout(500)
+    tv_game = page.evaluate("""() => { const r = document.querySelector('#arena-wrap').getBoundingClientRect();
+      return { w: Math.round(r.width), h: Math.round(r.height), bottom: Math.round(r.bottom), inH: innerHeight,
+        docW: document.documentElement.scrollWidth, inW: innerWidth }; }""")
+    check("v1.2: TV game arena is bigger (>= 900 px) and fits the 1080 px screen",
+          tv_game["w"] >= 900 and tv_game["bottom"] <= tv_game["inH"] and tv_game["docW"] <= tv_game["inW"], str(tv_game))
+    shot(page, "02c-game-tv-1920x1080.png")
+    page.evaluate("window.__CRA__.goAttract()")
+    wait_for_screen(page, "attract")
+    page.wait_for_timeout(200)
+
+    # ---- 2P Hotseat: P1 plays a clean run, then P2 races P1's run
+    check("v1.2: 2P Hotseat starts OFF",
+          page.locator("#hotseat-state").inner_text().strip() == "OFF" and page.evaluate("window.__CRA__.getHotseat().on") is False)
+    page.click("#btn-hotseat")
+    hs = page.evaluate("window.__CRA__.getHotseat()")
+    check("v1.2: 2P Hotseat toggle turns ON and explains the hand-off",
+          hs["on"] and page.locator("#hotseat-info").is_visible() and "P1 PLAYS FIRST" in page.locator("#hotseat-info").inner_text(),
+          page.locator("#hotseat-info").inner_text().replace("\n", " "))
+    shot(page, "01d-attract-tv-hotseat-1920x1080.png")
+
+    page.fill("#tag-input", "ACE")
+    page.click("#btn-start")
+    wait_for_screen(page, "game")
+    page.wait_for_timeout(400)
+    p1_seed = page.evaluate("window.__CRA__.getEngine().seed")
+    check("v1.2: hotseat player 1 runs clean — no ghost on the course",
+          page.evaluate("window.__CRA__.getHotseat().role") == "p1" and page.evaluate("window.__CRA__.getGhost()") is None
+          and not page.locator("#duel-ghost").is_visible())
+
+    log_event("hotseat: player 1 full run with real mouse / keyboard input…")
+    play_full_run(page, mobile=False, flick_delay=255, react_delay=170, shot_prefix="")
+    wait_for_screen(page, "result")
+    page.wait_for_timeout(600)
+    hs = page.evaluate("window.__CRA__.getHotseat()")
+    banner = page.locator("#res-hotseat").inner_text()
+    check("v1.2: P1 result locks player 1 and shows the hand-off banner",
+          hs["stage"] == "p2turn" and hs["p1"] and hs["p1"]["tag"] == "ACE" and hs["p1"]["seed"] == p1_seed
+          and page.locator("#res-hotseat").is_visible() and "PLAYER 1 LOCKED" in banner and f"{hs['p1']['score']:,}" in banner,
+          banner.replace("\n", " ")[:140])
+    check("v1.2: P1 result holds the auto-reset and offers PLAYER 2",
+          page.locator("#btn-p2-run").is_visible() and page.locator("#res-hotseat-wait").is_visible()
+          and page.locator("#res-next-text").is_hidden() and page.locator("#btn-again").inner_text().strip() == "PLAYER 2 ▸ SAME COURSE")
+    page.wait_for_timeout(1200)
+    check("v1.2: hand-off banner holds (no auto-reset while waiting for player 2)",
+          page.evaluate("window.__CRA__.getScreen()") == "result" and page.evaluate("window.__CRA__.getHotseat().stage") == "p2turn")
+    shot(page, "03b-result-hotseat-p1-locked.png")
+
+    page.click("#btn-p2-run")
+    wait_for_screen(page, "game")
+    page.wait_for_timeout(600)
+    p2_seed = page.evaluate("window.__CRA__.getEngine().seed")
+    gh = page.evaluate("window.__CRA__.getGhost()")
+    check("v1.2: PLAYER 2 runs the same seed with P1's run as the ghost",
+          p2_seed == p1_seed and gh is not None and gh["tag"] == "ACE" and gh["label"] == "PLAYER 1"
+          and page.locator("#duel-ghost").is_visible(),
+          f"seed {p2_seed} vs {p1_seed} · ghost {gh}")
+    check("v1.2: the ghost chip is relabelled PLAYER 1 for the duel",
+          page.locator("#duel-ghost-k").inner_text().strip() == "PLAYER 1" and page.locator("#duel-ghost").is_visible(),
+          page.locator("#duel-ghost").inner_text().replace("\n", " "))
+    try:
+        page.wait_for_function("window.__CRA__.getGhost() && window.__CRA__.getGhost().score > 0", timeout=6000)
+    except Exception:
+        pass
+    gh2 = page.evaluate("window.__CRA__.getGhost()")
+    check("v1.2: player 1's ghost replay advances beside player 2",
+          gh2 is not None and gh2["score"] > 0 and gh2["entryScore"] == hs["p1"]["score"], str(gh2))
+    shot(page, "02d-game-hotseat-p2-vs-player1.png")
+
+    log_event("hotseat: player 2 full run with real mouse / keyboard input…")
+    play_full_run(page, mobile=False, flick_delay=255, react_delay=170, shot_prefix="")
+    wait_for_screen(page, "result")
+    page.wait_for_timeout(700)
+    hs = page.evaluate("window.__CRA__.getHotseat()")
+    final = page.locator("#res-hotseat").inner_text()
+    s1, s2 = hs["p1"]["score"], hs["p2"]["score"]
+    expected = "PLAYER 1 WINS" if s1 > s2 else ("PLAYER 2 WINS" if s2 > s1 else "TIED")
+    check("v1.2: final banner compares P1 and P2 and names the winner",
+          hs["stage"] == "done" and hs["last"] and expected in final and "2P HOTSEAT · FINAL" in final
+          and f"{s1:,}" in final and f"{s2:,}" in final,
+          final.replace("\n", " ")[:160])
+    check("v1.2: verdict matches the two stored scores",
+          (hs["last"]["winner"] == "p1" and s1 > s2) or (hs["last"]["winner"] == "p2" and s2 > s1) or (hs["last"]["winner"] == "tie" and s1 == s2),
+          f"P1 {s1} vs P2 {s2} → {hs['last']['verdict']}")
+    check("v1.2: P2 result shows the VS PLAYER 1 line and restores the auto-reset",
+          page.locator("#res-ghost").is_visible() and "PLAYER 1" in page.locator("#res-ghost").inner_text()
+          and page.locator("#res-next-text").is_visible() and page.locator("#res-hotseat-wait").is_hidden()
+          and page.locator("#btn-again").inner_text().strip() == "PLAY AGAIN",
+          page.locator("#res-ghost").inner_text().replace("\n", " "))
+    shot(page, "03c-result-hotseat-final.png")
+
+    # TV board: fits 1920×1080
+    page.evaluate("window.__CRA__.showScreen('board')")
+    page.wait_for_timeout(300)
+    board_tv = page.evaluate("""() => ({ docH: document.documentElement.scrollHeight, inH: innerHeight,
+      docW: document.documentElement.scrollWidth, inW: innerWidth, rows: document.querySelectorAll('#board-list .board-row').length })""")
+    check("v1.2: TV board lists both hotseat runs and fits 1920×1080",
+          board_tv["rows"] >= 2 and board_tv["docH"] <= board_tv["inH"] + 1 and board_tv["docW"] <= board_tv["inW"], str(board_tv))
+    shot(page, "07b-board-tv-1920x1080.png")
+
+    page.evaluate("window.__CRA__.goAttract()")
+    wait_for_screen(page, "attract")
+    page.wait_for_timeout(250)
+    info = page.locator("#hotseat-info").inner_text()
+    check("v1.2: attract keeps the last duel result in the hotseat line", "LAST DUEL" in info and expected in info,
+          info.replace("\n", " ")[:140])
+
+    page.click("#btn-hotseat")
+    check("v1.2: 2P Hotseat toggles back OFF and hides its line",
+          page.evaluate("window.__CRA__.getHotseat().on") is False and page.locator("#hotseat-info").is_hidden())
+
+    # with hotseat OFF the normal daily Ghost Duel is back (today's top run)
+    page.click("#btn-start")
+    wait_for_screen(page, "game")
+    page.wait_for_timeout(400)
+    normal = page.evaluate("window.__CRA__.getHotseat()")
+    gh3 = page.evaluate("window.__CRA__.getGhost()")
+    check("v1.2: hotseat OFF restores the normal daily Ghost Duel",
+          normal["role"] is None and gh3 is not None and gh3["label"] == "GHOST" and page.locator("#duel-ghost-k").inner_text().strip() == "GHOST",
+          str(gh3))
+    page.evaluate("window.__CRA__.goAttract()")
+    ctx.close()
+    return {"p1": s1, "p2": s2, "verdict": hs["last"]["verdict"], "tv_arena": tv_game["w"], "title_px": tv["titlePx"]}
+
+
 # ---------------------------------------------------------------------- main
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--url", default=None, help="test a deployed URL instead of the local files")
     ap.add_argument("--headed", action="store_true")
+    ap.add_argument("--flows", default="desktop,mobile,v11,v12",
+                    help="comma-separated flows to run: desktop,mobile,v11,v12 (default: all)")
     args = ap.parse_args()
+    flows = [f.strip() for f in args.flows.split(",") if f.strip()]
 
     srv = None
     if args.url:
@@ -824,9 +996,14 @@ def main():
         with sync_playwright() as p:
             browser = p.chromium.launch(headless=not args.headed)
             try:
-                report["desktop"] = desktop_flow(browser, base)
-                report["mobile"] = mobile_flow(browser, base)
-                report["v11"] = v11_flow(browser, base)
+                if "desktop" in flows:
+                    report["desktop"] = desktop_flow(browser, base)
+                if "mobile" in flows:
+                    report["mobile"] = mobile_flow(browser, base)
+                if "v11" in flows:
+                    report["v11"] = v11_flow(browser, base)
+                if "v12" in flows:
+                    report["v12"] = v12_flow(browser, base)
             finally:
                 browser.close()
     except Exception as e:
