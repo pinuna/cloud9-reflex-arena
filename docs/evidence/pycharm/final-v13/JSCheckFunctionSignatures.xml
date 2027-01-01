@@ -1,0 +1,203 @@
+<problems is_local_tool="true">
+<problem>
+  <file>file://$PROJECT_DIR$/js/hotseat.js</file>
+  <line>14</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/hotseat.js" />
+  <problem_class id="JSCheckFunctionSignatures" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Signature mismatch</problem_class>
+  <description>Invalid number of arguments, expected 0</description>
+  <highlighted_element>('en-US')</highlighted_element>
+  <language>ECMAScript 6</language>
+  <offset>37</offset>
+  <length>9</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>1199</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSCheckFunctionSignatures" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Signature mismatch</problem_class>
+  <description>&lt;html&gt;Argument type &lt;code&gt;&lt;span style=&quot;color:#000080;&quot;&gt;unknown&lt;/span&gt;&lt;/code&gt; is not assignable to parameter type &lt;code&gt;&lt;span style=&quot;&quot;&gt;Blob&amp;#32;|&amp;#32;MediaSource&lt;/span&gt;&lt;/code&gt;&lt;br/&gt;&amp;nbsp;&amp;nbsp;Type &lt;code&gt;&lt;span style=&quot;color:#000080;&quot;&gt;unknown&lt;/span&gt;&lt;/code&gt; is not assignable to type &lt;code&gt;&lt;span style=&quot;&quot;&gt;MediaSource&lt;/span&gt;&lt;/code&gt;&lt;br/&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Type &lt;code&gt;&lt;span style=&quot;color:#000080;&quot;&gt;unknown&lt;/span&gt;&lt;/code&gt; is not assignable to type &lt;code&gt;&lt;span style=&quot;&quot;&gt;Blob&lt;/span&gt;&lt;/code&gt;&lt;/html&gt;</description>
+  <highlighted_element>blob</highlighted_element>
+  <language>ECMAScript 6</language>
+  <offset>39</offset>
+  <length>4</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>1200</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSCheckFunctionSignatures" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Signature mismatch</problem_class>
+  <description>&lt;html&gt;Argument type &lt;code&gt;&lt;span style=&quot;color:#000080;&quot;&gt;unknown&lt;/span&gt;&lt;span style=&quot;&quot;&gt;[]&lt;/span&gt;&lt;/code&gt; is not assignable to parameter type &lt;code&gt;&lt;span style=&quot;&quot;&gt;BlobPart[]&lt;/span&gt;&lt;/code&gt;&lt;br/&gt;...&lt;br/&gt;&amp;nbsp;&amp;nbsp;Type &lt;code&gt;&lt;span style=&quot;color:#000080;&quot;&gt;unknown&lt;/span&gt;&lt;/code&gt; is not assignable to type &lt;code&gt;&lt;span style=&quot;&quot;&gt;BlobPart&lt;/span&gt;&lt;/code&gt;&lt;br/&gt;&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;Type &lt;code&gt;&lt;span style=&quot;color:#000080;&quot;&gt;unknown&lt;/span&gt;&lt;/code&gt; is not assignable to type &lt;pre&gt;&lt;code&gt;&lt;span style=&quot;&quot;&gt;ArrayBufferView&amp;lt;ArrayBufferLike&amp;gt;&amp;#32;|&amp;#32;ArrayBuffer&amp;#32;|&amp;#32;Blob&amp;#32;|&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;string&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/html&gt;</description>
+  <highlighted_element>[blob]</highlighted_element>
+  <language>ECMAScript 6</language>
+  <offset>29</offset>
+  <length>6</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/tests/unit.js</file>
+  <line>375</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/tests/unit.js" />
+  <problem_class id="JSCheckFunctionSignatures" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Signature mismatch</problem_class>
+  <description>&lt;html&gt;Argument type &lt;pre&gt;&lt;code&gt;&lt;span style=&quot;&quot;&gt;{&lt;br&gt;&lt;/span&gt;&lt;span style=&quot;&quot;&gt;&amp;#32;&amp;#32;&amp;#32;&amp;#32;getItem:&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;function&lt;/span&gt;&lt;span style=&quot;&quot;&gt;(&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;any&lt;/span&gt;&lt;span style=&quot;&quot;&gt;):&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;unknown&lt;/span&gt;&lt;span style=&quot;&quot;&gt;,&lt;br&gt;&lt;/span&gt;&lt;span style=&quot;&quot;&gt;&amp;#32;&amp;#32;&amp;#32;&amp;#32;setItem:&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;function&lt;/span&gt;&lt;span style=&quot;&quot;&gt;(&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;any&lt;/span&gt;&lt;span style=&quot;&quot;&gt;,&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;any&lt;/span&gt;&lt;span style=&quot;&quot;&gt;):&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;void&lt;/span&gt;&lt;span style=&quot;&quot;&gt;,&lt;br&gt;&lt;/span&gt;&lt;span style=&quot;&quot;&gt;&amp;#32;&amp;#32;&amp;#32;&amp;#32;removeItem:&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;function&lt;/span&gt;&lt;span style=&quot;&quot;&gt;(&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;any&lt;/span&gt;&lt;span style=&quot;&quot;&gt;):&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;void&lt;br&gt;&lt;/span&gt;&lt;span style=&quot;&quot;&gt;}&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt; is not assignable to parameter type &lt;code&gt;&lt;span style=&quot;&quot;&gt;Storage&lt;/span&gt;&lt;/code&gt;&lt;br/&gt;&amp;nbsp;&amp;nbsp;Type &lt;code&gt;&lt;span style=&quot;color:#000080;&quot;&gt;number&lt;/span&gt;&lt;/code&gt; is not assignable to type &lt;code&gt;&lt;span style=&quot;color:#000080;&quot;&gt;undefined&lt;/span&gt;&lt;/code&gt;&lt;/html&gt;</description>
+  <highlighted_element>st</highlighted_element>
+  <language>ECMAScript 6</language>
+  <offset>84</offset>
+  <length>2</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/tests/unit.js</file>
+  <line>379</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/tests/unit.js" />
+  <problem_class id="JSCheckFunctionSignatures" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Signature mismatch</problem_class>
+  <description>&lt;html&gt;Argument type &lt;pre&gt;&lt;code&gt;&lt;span style=&quot;&quot;&gt;{&lt;br&gt;&lt;/span&gt;&lt;span style=&quot;&quot;&gt;&amp;#32;&amp;#32;&amp;#32;&amp;#32;getItem:&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;function&lt;/span&gt;&lt;span style=&quot;&quot;&gt;(&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;any&lt;/span&gt;&lt;span style=&quot;&quot;&gt;):&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;unknown&lt;/span&gt;&lt;span style=&quot;&quot;&gt;,&lt;br&gt;&lt;/span&gt;&lt;span style=&quot;&quot;&gt;&amp;#32;&amp;#32;&amp;#32;&amp;#32;setItem:&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;function&lt;/span&gt;&lt;span style=&quot;&quot;&gt;(&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;any&lt;/span&gt;&lt;span style=&quot;&quot;&gt;,&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;any&lt;/span&gt;&lt;span style=&quot;&quot;&gt;):&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;void&lt;/span&gt;&lt;span style=&quot;&quot;&gt;,&lt;br&gt;&lt;/span&gt;&lt;span style=&quot;&quot;&gt;&amp;#32;&amp;#32;&amp;#32;&amp;#32;removeItem:&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;function&lt;/span&gt;&lt;span style=&quot;&quot;&gt;(&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;any&lt;/span&gt;&lt;span style=&quot;&quot;&gt;):&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;void&lt;br&gt;&lt;/span&gt;&lt;span style=&quot;&quot;&gt;}&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt; is not assignable to parameter type &lt;code&gt;&lt;span style=&quot;&quot;&gt;Storage&lt;/span&gt;&lt;/code&gt;&lt;br/&gt;&amp;nbsp;&amp;nbsp;Type &lt;code&gt;&lt;span style=&quot;color:#000080;&quot;&gt;number&lt;/span&gt;&lt;/code&gt; is not assignable to type &lt;code&gt;&lt;span style=&quot;color:#000080;&quot;&gt;undefined&lt;/span&gt;&lt;/code&gt;&lt;/html&gt;</description>
+  <highlighted_element>st</highlighted_element>
+  <language>ECMAScript 6</language>
+  <offset>60</offset>
+  <length>2</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/tests/unit.js</file>
+  <line>382</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/tests/unit.js" />
+  <problem_class id="JSCheckFunctionSignatures" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Signature mismatch</problem_class>
+  <description>&lt;html&gt;Argument type &lt;pre&gt;&lt;code&gt;&lt;span style=&quot;&quot;&gt;{&lt;br&gt;&lt;/span&gt;&lt;span style=&quot;&quot;&gt;&amp;#32;&amp;#32;&amp;#32;&amp;#32;getItem:&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;function&lt;/span&gt;&lt;span style=&quot;&quot;&gt;(&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;any&lt;/span&gt;&lt;span style=&quot;&quot;&gt;):&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;unknown&lt;/span&gt;&lt;span style=&quot;&quot;&gt;,&lt;br&gt;&lt;/span&gt;&lt;span style=&quot;&quot;&gt;&amp;#32;&amp;#32;&amp;#32;&amp;#32;setItem:&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;function&lt;/span&gt;&lt;span style=&quot;&quot;&gt;(&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;any&lt;/span&gt;&lt;span style=&quot;&quot;&gt;,&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;any&lt;/span&gt;&lt;span style=&quot;&quot;&gt;):&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;void&lt;/span&gt;&lt;span style=&quot;&quot;&gt;,&lt;br&gt;&lt;/span&gt;&lt;span style=&quot;&quot;&gt;&amp;#32;&amp;#32;&amp;#32;&amp;#32;removeItem:&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;function&lt;/span&gt;&lt;span style=&quot;&quot;&gt;(&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;any&lt;/span&gt;&lt;span style=&quot;&quot;&gt;):&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;void&lt;br&gt;&lt;/span&gt;&lt;span style=&quot;&quot;&gt;}&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt; is not assignable to parameter type &lt;code&gt;&lt;span style=&quot;&quot;&gt;Storage&lt;/span&gt;&lt;/code&gt;&lt;br/&gt;&amp;nbsp;&amp;nbsp;Type &lt;code&gt;&lt;span style=&quot;color:#000080;&quot;&gt;number&lt;/span&gt;&lt;/code&gt; is not assignable to type &lt;code&gt;&lt;span style=&quot;color:#000080;&quot;&gt;undefined&lt;/span&gt;&lt;/code&gt;&lt;/html&gt;</description>
+  <highlighted_element>st</highlighted_element>
+  <language>ECMAScript 6</language>
+  <offset>56</offset>
+  <length>2</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/tests/unit.js</file>
+  <line>389</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/tests/unit.js" />
+  <problem_class id="JSCheckFunctionSignatures" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Signature mismatch</problem_class>
+  <description>&lt;html&gt;Argument type &lt;pre&gt;&lt;code&gt;&lt;span style=&quot;&quot;&gt;{&lt;br&gt;&lt;/span&gt;&lt;span style=&quot;&quot;&gt;&amp;#32;&amp;#32;&amp;#32;&amp;#32;getItem:&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;function&lt;/span&gt;&lt;span style=&quot;&quot;&gt;(&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;any&lt;/span&gt;&lt;span style=&quot;&quot;&gt;):&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;unknown&lt;/span&gt;&lt;span style=&quot;&quot;&gt;,&lt;br&gt;&lt;/span&gt;&lt;span style=&quot;&quot;&gt;&amp;#32;&amp;#32;&amp;#32;&amp;#32;setItem:&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;function&lt;/span&gt;&lt;span style=&quot;&quot;&gt;(&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;any&lt;/span&gt;&lt;span style=&quot;&quot;&gt;,&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;any&lt;/span&gt;&lt;span style=&quot;&quot;&gt;):&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;void&lt;/span&gt;&lt;span style=&quot;&quot;&gt;,&lt;br&gt;&lt;/span&gt;&lt;span style=&quot;&quot;&gt;&amp;#32;&amp;#32;&amp;#32;&amp;#32;removeItem:&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;function&lt;/span&gt;&lt;span style=&quot;&quot;&gt;(&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;any&lt;/span&gt;&lt;span style=&quot;&quot;&gt;):&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;void&lt;br&gt;&lt;/span&gt;&lt;span style=&quot;&quot;&gt;}&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt; is not assignable to parameter type &lt;code&gt;&lt;span style=&quot;&quot;&gt;Storage&lt;/span&gt;&lt;/code&gt;&lt;br/&gt;&amp;nbsp;&amp;nbsp;Type &lt;code&gt;&lt;span style=&quot;color:#000080;&quot;&gt;number&lt;/span&gt;&lt;/code&gt; is not assignable to type &lt;code&gt;&lt;span style=&quot;color:#000080;&quot;&gt;undefined&lt;/span&gt;&lt;/code&gt;&lt;/html&gt;</description>
+  <highlighted_element>st</highlighted_element>
+  <language>ECMAScript 6</language>
+  <offset>43</offset>
+  <length>2</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/tests/unit.js</file>
+  <line>390</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/tests/unit.js" />
+  <problem_class id="JSCheckFunctionSignatures" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Signature mismatch</problem_class>
+  <description>&lt;html&gt;Argument type &lt;pre&gt;&lt;code&gt;&lt;span style=&quot;&quot;&gt;{&lt;br&gt;&lt;/span&gt;&lt;span style=&quot;&quot;&gt;&amp;#32;&amp;#32;&amp;#32;&amp;#32;getItem:&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;function&lt;/span&gt;&lt;span style=&quot;&quot;&gt;(&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;any&lt;/span&gt;&lt;span style=&quot;&quot;&gt;):&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;unknown&lt;/span&gt;&lt;span style=&quot;&quot;&gt;,&lt;br&gt;&lt;/span&gt;&lt;span style=&quot;&quot;&gt;&amp;#32;&amp;#32;&amp;#32;&amp;#32;setItem:&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;function&lt;/span&gt;&lt;span style=&quot;&quot;&gt;(&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;any&lt;/span&gt;&lt;span style=&quot;&quot;&gt;,&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;any&lt;/span&gt;&lt;span style=&quot;&quot;&gt;):&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;void&lt;/span&gt;&lt;span style=&quot;&quot;&gt;,&lt;br&gt;&lt;/span&gt;&lt;span style=&quot;&quot;&gt;&amp;#32;&amp;#32;&amp;#32;&amp;#32;removeItem:&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;function&lt;/span&gt;&lt;span style=&quot;&quot;&gt;(&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;any&lt;/span&gt;&lt;span style=&quot;&quot;&gt;):&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;void&lt;br&gt;&lt;/span&gt;&lt;span style=&quot;&quot;&gt;}&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt; is not assignable to parameter type &lt;code&gt;&lt;span style=&quot;&quot;&gt;Storage&lt;/span&gt;&lt;/code&gt;&lt;br/&gt;&amp;nbsp;&amp;nbsp;Type &lt;code&gt;&lt;span style=&quot;color:#000080;&quot;&gt;number&lt;/span&gt;&lt;/code&gt; is not assignable to type &lt;code&gt;&lt;span style=&quot;color:#000080;&quot;&gt;undefined&lt;/span&gt;&lt;/code&gt;&lt;/html&gt;</description>
+  <highlighted_element>st</highlighted_element>
+  <language>ECMAScript 6</language>
+  <offset>55</offset>
+  <length>2</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/tests/unit.js</file>
+  <line>398</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/tests/unit.js" />
+  <problem_class id="JSCheckFunctionSignatures" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Signature mismatch</problem_class>
+  <description>&lt;html&gt;Argument type &lt;pre&gt;&lt;code&gt;&lt;span style=&quot;&quot;&gt;{&lt;br&gt;&lt;/span&gt;&lt;span style=&quot;&quot;&gt;&amp;#32;&amp;#32;&amp;#32;&amp;#32;getItem:&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;function&lt;/span&gt;&lt;span style=&quot;&quot;&gt;(&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;any&lt;/span&gt;&lt;span style=&quot;&quot;&gt;):&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;unknown&lt;/span&gt;&lt;span style=&quot;&quot;&gt;,&lt;br&gt;&lt;/span&gt;&lt;span style=&quot;&quot;&gt;&amp;#32;&amp;#32;&amp;#32;&amp;#32;setItem:&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;function&lt;/span&gt;&lt;span style=&quot;&quot;&gt;(&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;any&lt;/span&gt;&lt;span style=&quot;&quot;&gt;,&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;any&lt;/span&gt;&lt;span style=&quot;&quot;&gt;):&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;void&lt;/span&gt;&lt;span style=&quot;&quot;&gt;,&lt;br&gt;&lt;/span&gt;&lt;span style=&quot;&quot;&gt;&amp;#32;&amp;#32;&amp;#32;&amp;#32;removeItem:&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;function&lt;/span&gt;&lt;span style=&quot;&quot;&gt;(&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;any&lt;/span&gt;&lt;span style=&quot;&quot;&gt;):&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;void&lt;br&gt;&lt;/span&gt;&lt;span style=&quot;&quot;&gt;}&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt; is not assignable to parameter type &lt;code&gt;&lt;span style=&quot;&quot;&gt;Storage&lt;/span&gt;&lt;/code&gt;&lt;br/&gt;&amp;nbsp;&amp;nbsp;Type &lt;code&gt;&lt;span style=&quot;color:#000080;&quot;&gt;number&lt;/span&gt;&lt;/code&gt; is not assignable to type &lt;code&gt;&lt;span style=&quot;color:#000080;&quot;&gt;undefined&lt;/span&gt;&lt;/code&gt;&lt;/html&gt;</description>
+  <highlighted_element>st</highlighted_element>
+  <language>ECMAScript 6</language>
+  <offset>55</offset>
+  <length>2</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/tests/unit.js</file>
+  <line>399</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/tests/unit.js" />
+  <problem_class id="JSCheckFunctionSignatures" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Signature mismatch</problem_class>
+  <description>&lt;html&gt;Argument type &lt;pre&gt;&lt;code&gt;&lt;span style=&quot;&quot;&gt;{&lt;br&gt;&lt;/span&gt;&lt;span style=&quot;&quot;&gt;&amp;#32;&amp;#32;&amp;#32;&amp;#32;getItem:&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;function&lt;/span&gt;&lt;span style=&quot;&quot;&gt;(&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;any&lt;/span&gt;&lt;span style=&quot;&quot;&gt;):&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;unknown&lt;/span&gt;&lt;span style=&quot;&quot;&gt;,&lt;br&gt;&lt;/span&gt;&lt;span style=&quot;&quot;&gt;&amp;#32;&amp;#32;&amp;#32;&amp;#32;setItem:&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;function&lt;/span&gt;&lt;span style=&quot;&quot;&gt;(&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;any&lt;/span&gt;&lt;span style=&quot;&quot;&gt;,&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;any&lt;/span&gt;&lt;span style=&quot;&quot;&gt;):&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;void&lt;/span&gt;&lt;span style=&quot;&quot;&gt;,&lt;br&gt;&lt;/span&gt;&lt;span style=&quot;&quot;&gt;&amp;#32;&amp;#32;&amp;#32;&amp;#32;removeItem:&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;function&lt;/span&gt;&lt;span style=&quot;&quot;&gt;(&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;any&lt;/span&gt;&lt;span style=&quot;&quot;&gt;):&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;void&lt;br&gt;&lt;/span&gt;&lt;span style=&quot;&quot;&gt;}&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt; is not assignable to parameter type &lt;code&gt;&lt;span style=&quot;&quot;&gt;Storage&lt;/span&gt;&lt;/code&gt;&lt;br/&gt;&amp;nbsp;&amp;nbsp;Type &lt;code&gt;&lt;span style=&quot;color:#000080;&quot;&gt;number&lt;/span&gt;&lt;/code&gt; is not assignable to type &lt;code&gt;&lt;span style=&quot;color:#000080;&quot;&gt;undefined&lt;/span&gt;&lt;/code&gt;&lt;/html&gt;</description>
+  <highlighted_element>st</highlighted_element>
+  <language>ECMAScript 6</language>
+  <offset>43</offset>
+  <length>2</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/tests/unit.js</file>
+  <line>409</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/tests/unit.js" />
+  <problem_class id="JSCheckFunctionSignatures" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Signature mismatch</problem_class>
+  <description>&lt;html&gt;Argument type &lt;pre&gt;&lt;code&gt;&lt;span style=&quot;&quot;&gt;{&lt;br&gt;&lt;/span&gt;&lt;span style=&quot;&quot;&gt;&amp;#32;&amp;#32;&amp;#32;&amp;#32;getItem:&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;function&lt;/span&gt;&lt;span style=&quot;&quot;&gt;(&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;any&lt;/span&gt;&lt;span style=&quot;&quot;&gt;):&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;unknown&lt;/span&gt;&lt;span style=&quot;&quot;&gt;,&lt;br&gt;&lt;/span&gt;&lt;span style=&quot;&quot;&gt;&amp;#32;&amp;#32;&amp;#32;&amp;#32;setItem:&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;function&lt;/span&gt;&lt;span style=&quot;&quot;&gt;(&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;any&lt;/span&gt;&lt;span style=&quot;&quot;&gt;,&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;any&lt;/span&gt;&lt;span style=&quot;&quot;&gt;):&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;void&lt;/span&gt;&lt;span style=&quot;&quot;&gt;,&lt;br&gt;&lt;/span&gt;&lt;span style=&quot;&quot;&gt;&amp;#32;&amp;#32;&amp;#32;&amp;#32;removeItem:&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;function&lt;/span&gt;&lt;span style=&quot;&quot;&gt;(&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;any&lt;/span&gt;&lt;span style=&quot;&quot;&gt;):&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;void&lt;br&gt;&lt;/span&gt;&lt;span style=&quot;&quot;&gt;}&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt; is not assignable to parameter type &lt;code&gt;&lt;span style=&quot;&quot;&gt;Storage&lt;/span&gt;&lt;/code&gt;&lt;br/&gt;&amp;nbsp;&amp;nbsp;Type &lt;code&gt;&lt;span style=&quot;color:#000080;&quot;&gt;number&lt;/span&gt;&lt;/code&gt; is not assignable to type &lt;code&gt;&lt;span style=&quot;color:#000080;&quot;&gt;undefined&lt;/span&gt;&lt;/code&gt;&lt;/html&gt;</description>
+  <highlighted_element>st</highlighted_element>
+  <language>ECMAScript 6</language>
+  <offset>57</offset>
+  <length>2</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/tests/unit.js</file>
+  <line>416</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/tests/unit.js" />
+  <problem_class id="JSCheckFunctionSignatures" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Signature mismatch</problem_class>
+  <description>&lt;html&gt;Argument type &lt;pre&gt;&lt;code&gt;&lt;span style=&quot;&quot;&gt;{&lt;br&gt;&lt;/span&gt;&lt;span style=&quot;&quot;&gt;&amp;#32;&amp;#32;&amp;#32;&amp;#32;getItem:&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;function&lt;/span&gt;&lt;span style=&quot;&quot;&gt;(&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;any&lt;/span&gt;&lt;span style=&quot;&quot;&gt;):&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;unknown&lt;/span&gt;&lt;span style=&quot;&quot;&gt;,&lt;br&gt;&lt;/span&gt;&lt;span style=&quot;&quot;&gt;&amp;#32;&amp;#32;&amp;#32;&amp;#32;setItem:&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;function&lt;/span&gt;&lt;span style=&quot;&quot;&gt;(&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;any&lt;/span&gt;&lt;span style=&quot;&quot;&gt;,&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;any&lt;/span&gt;&lt;span style=&quot;&quot;&gt;):&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;void&lt;/span&gt;&lt;span style=&quot;&quot;&gt;,&lt;br&gt;&lt;/span&gt;&lt;span style=&quot;&quot;&gt;&amp;#32;&amp;#32;&amp;#32;&amp;#32;removeItem:&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;function&lt;/span&gt;&lt;span style=&quot;&quot;&gt;(&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;any&lt;/span&gt;&lt;span style=&quot;&quot;&gt;):&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;void&lt;br&gt;&lt;/span&gt;&lt;span style=&quot;&quot;&gt;}&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt; is not assignable to parameter type &lt;code&gt;&lt;span style=&quot;&quot;&gt;Storage&lt;/span&gt;&lt;/code&gt;&lt;br/&gt;&amp;nbsp;&amp;nbsp;Type &lt;code&gt;&lt;span style=&quot;color:#000080;&quot;&gt;number&lt;/span&gt;&lt;/code&gt; is not assignable to type &lt;code&gt;&lt;span style=&quot;color:#000080;&quot;&gt;undefined&lt;/span&gt;&lt;/code&gt;&lt;/html&gt;</description>
+  <highlighted_element>st</highlighted_element>
+  <language>ECMAScript 6</language>
+  <offset>55</offset>
+  <length>2</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/tests/unit.js</file>
+  <line>417</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/tests/unit.js" />
+  <problem_class id="JSCheckFunctionSignatures" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Signature mismatch</problem_class>
+  <description>&lt;html&gt;Argument type &lt;pre&gt;&lt;code&gt;&lt;span style=&quot;&quot;&gt;{&lt;br&gt;&lt;/span&gt;&lt;span style=&quot;&quot;&gt;&amp;#32;&amp;#32;&amp;#32;&amp;#32;getItem:&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;function&lt;/span&gt;&lt;span style=&quot;&quot;&gt;(&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;any&lt;/span&gt;&lt;span style=&quot;&quot;&gt;):&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;unknown&lt;/span&gt;&lt;span style=&quot;&quot;&gt;,&lt;br&gt;&lt;/span&gt;&lt;span style=&quot;&quot;&gt;&amp;#32;&amp;#32;&amp;#32;&amp;#32;setItem:&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;function&lt;/span&gt;&lt;span style=&quot;&quot;&gt;(&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;any&lt;/span&gt;&lt;span style=&quot;&quot;&gt;,&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;any&lt;/span&gt;&lt;span style=&quot;&quot;&gt;):&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;void&lt;/span&gt;&lt;span style=&quot;&quot;&gt;,&lt;br&gt;&lt;/span&gt;&lt;span style=&quot;&quot;&gt;&amp;#32;&amp;#32;&amp;#32;&amp;#32;removeItem:&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;function&lt;/span&gt;&lt;span style=&quot;&quot;&gt;(&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;any&lt;/span&gt;&lt;span style=&quot;&quot;&gt;):&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;void&lt;br&gt;&lt;/span&gt;&lt;span style=&quot;&quot;&gt;}&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt; is not assignable to parameter type &lt;code&gt;&lt;span style=&quot;&quot;&gt;Storage&lt;/span&gt;&lt;/code&gt;&lt;br/&gt;&amp;nbsp;&amp;nbsp;Type &lt;code&gt;&lt;span style=&quot;color:#000080;&quot;&gt;number&lt;/span&gt;&lt;/code&gt; is not assignable to type &lt;code&gt;&lt;span style=&quot;color:#000080;&quot;&gt;undefined&lt;/span&gt;&lt;/code&gt;&lt;/html&gt;</description>
+  <highlighted_element>st</highlighted_element>
+  <language>ECMAScript 6</language>
+  <offset>56</offset>
+  <length>2</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/tests/unit.js</file>
+  <line>427</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/tests/unit.js" />
+  <problem_class id="JSCheckFunctionSignatures" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Signature mismatch</problem_class>
+  <description>&lt;html&gt;Argument type &lt;pre&gt;&lt;code&gt;&lt;span style=&quot;&quot;&gt;{&lt;br&gt;&lt;/span&gt;&lt;span style=&quot;&quot;&gt;&amp;#32;&amp;#32;&amp;#32;&amp;#32;getItem:&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;function&lt;/span&gt;&lt;span style=&quot;&quot;&gt;(&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;any&lt;/span&gt;&lt;span style=&quot;&quot;&gt;):&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;unknown&lt;/span&gt;&lt;span style=&quot;&quot;&gt;,&lt;br&gt;&lt;/span&gt;&lt;span style=&quot;&quot;&gt;&amp;#32;&amp;#32;&amp;#32;&amp;#32;setItem:&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;function&lt;/span&gt;&lt;span style=&quot;&quot;&gt;(&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;any&lt;/span&gt;&lt;span style=&quot;&quot;&gt;,&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;any&lt;/span&gt;&lt;span style=&quot;&quot;&gt;):&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;void&lt;/span&gt;&lt;span style=&quot;&quot;&gt;,&lt;br&gt;&lt;/span&gt;&lt;span style=&quot;&quot;&gt;&amp;#32;&amp;#32;&amp;#32;&amp;#32;removeItem:&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;function&lt;/span&gt;&lt;span style=&quot;&quot;&gt;(&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;any&lt;/span&gt;&lt;span style=&quot;&quot;&gt;):&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;void&lt;br&gt;&lt;/span&gt;&lt;span style=&quot;&quot;&gt;}&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt; is not assignable to parameter type &lt;code&gt;&lt;span style=&quot;&quot;&gt;Storage&lt;/span&gt;&lt;/code&gt;&lt;br/&gt;&amp;nbsp;&amp;nbsp;Type &lt;code&gt;&lt;span style=&quot;color:#000080;&quot;&gt;number&lt;/span&gt;&lt;/code&gt; is not assignable to type &lt;code&gt;&lt;span style=&quot;color:#000080;&quot;&gt;undefined&lt;/span&gt;&lt;/code&gt;&lt;/html&gt;</description>
+  <highlighted_element>st</highlighted_element>
+  <language>ECMAScript 6</language>
+  <offset>39</offset>
+  <length>2</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/tests/unit.js</file>
+  <line>450</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/tests/unit.js" />
+  <problem_class id="JSCheckFunctionSignatures" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Signature mismatch</problem_class>
+  <description>&lt;html&gt;Argument type &lt;pre&gt;&lt;code&gt;&lt;span style=&quot;&quot;&gt;{&lt;br&gt;&lt;/span&gt;&lt;span style=&quot;&quot;&gt;&amp;#32;&amp;#32;&amp;#32;&amp;#32;getItem:&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;function&lt;/span&gt;&lt;span style=&quot;&quot;&gt;(&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;any&lt;/span&gt;&lt;span style=&quot;&quot;&gt;):&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;unknown&lt;/span&gt;&lt;span style=&quot;&quot;&gt;,&lt;br&gt;&lt;/span&gt;&lt;span style=&quot;&quot;&gt;&amp;#32;&amp;#32;&amp;#32;&amp;#32;setItem:&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;function&lt;/span&gt;&lt;span style=&quot;&quot;&gt;(&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;any&lt;/span&gt;&lt;span style=&quot;&quot;&gt;,&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;any&lt;/span&gt;&lt;span style=&quot;&quot;&gt;):&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;void&lt;/span&gt;&lt;span style=&quot;&quot;&gt;,&lt;br&gt;&lt;/span&gt;&lt;span style=&quot;&quot;&gt;&amp;#32;&amp;#32;&amp;#32;&amp;#32;removeItem:&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;function&lt;/span&gt;&lt;span style=&quot;&quot;&gt;(&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;any&lt;/span&gt;&lt;span style=&quot;&quot;&gt;):&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;void&lt;br&gt;&lt;/span&gt;&lt;span style=&quot;&quot;&gt;}&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt; is not assignable to parameter type &lt;code&gt;&lt;span style=&quot;&quot;&gt;Storage&lt;/span&gt;&lt;/code&gt;&lt;br/&gt;&amp;nbsp;&amp;nbsp;Type &lt;code&gt;&lt;span style=&quot;color:#000080;&quot;&gt;number&lt;/span&gt;&lt;/code&gt; is not assignable to type &lt;code&gt;&lt;span style=&quot;color:#000080;&quot;&gt;undefined&lt;/span&gt;&lt;/code&gt;&lt;/html&gt;</description>
+  <highlighted_element>st</highlighted_element>
+  <language>ECMAScript 6</language>
+  <offset>60</offset>
+  <length>2</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/tests/unit.js</file>
+  <line>451</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/tests/unit.js" />
+  <problem_class id="JSCheckFunctionSignatures" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Signature mismatch</problem_class>
+  <description>&lt;html&gt;Argument type &lt;pre&gt;&lt;code&gt;&lt;span style=&quot;&quot;&gt;{&lt;br&gt;&lt;/span&gt;&lt;span style=&quot;&quot;&gt;&amp;#32;&amp;#32;&amp;#32;&amp;#32;getItem:&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;function&lt;/span&gt;&lt;span style=&quot;&quot;&gt;(&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;any&lt;/span&gt;&lt;span style=&quot;&quot;&gt;):&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;unknown&lt;/span&gt;&lt;span style=&quot;&quot;&gt;,&lt;br&gt;&lt;/span&gt;&lt;span style=&quot;&quot;&gt;&amp;#32;&amp;#32;&amp;#32;&amp;#32;setItem:&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;function&lt;/span&gt;&lt;span style=&quot;&quot;&gt;(&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;any&lt;/span&gt;&lt;span style=&quot;&quot;&gt;,&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;any&lt;/span&gt;&lt;span style=&quot;&quot;&gt;):&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;void&lt;/span&gt;&lt;span style=&quot;&quot;&gt;,&lt;br&gt;&lt;/span&gt;&lt;span style=&quot;&quot;&gt;&amp;#32;&amp;#32;&amp;#32;&amp;#32;removeItem:&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;function&lt;/span&gt;&lt;span style=&quot;&quot;&gt;(&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;any&lt;/span&gt;&lt;span style=&quot;&quot;&gt;):&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;void&lt;br&gt;&lt;/span&gt;&lt;span style=&quot;&quot;&gt;}&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt; is not assignable to parameter type &lt;code&gt;&lt;span style=&quot;&quot;&gt;Storage&lt;/span&gt;&lt;/code&gt;&lt;br/&gt;&amp;nbsp;&amp;nbsp;Type &lt;code&gt;&lt;span style=&quot;color:#000080;&quot;&gt;number&lt;/span&gt;&lt;/code&gt; is not assignable to type &lt;code&gt;&lt;span style=&quot;color:#000080;&quot;&gt;undefined&lt;/span&gt;&lt;/code&gt;&lt;/html&gt;</description>
+  <highlighted_element>st</highlighted_element>
+  <language>ECMAScript 6</language>
+  <offset>66</offset>
+  <length>2</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/tests/unit.js</file>
+  <line>452</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/tests/unit.js" />
+  <problem_class id="JSCheckFunctionSignatures" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Signature mismatch</problem_class>
+  <description>&lt;html&gt;Argument type &lt;pre&gt;&lt;code&gt;&lt;span style=&quot;&quot;&gt;{&lt;br&gt;&lt;/span&gt;&lt;span style=&quot;&quot;&gt;&amp;#32;&amp;#32;&amp;#32;&amp;#32;getItem:&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;function&lt;/span&gt;&lt;span style=&quot;&quot;&gt;(&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;any&lt;/span&gt;&lt;span style=&quot;&quot;&gt;):&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;unknown&lt;/span&gt;&lt;span style=&quot;&quot;&gt;,&lt;br&gt;&lt;/span&gt;&lt;span style=&quot;&quot;&gt;&amp;#32;&amp;#32;&amp;#32;&amp;#32;setItem:&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;function&lt;/span&gt;&lt;span style=&quot;&quot;&gt;(&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;any&lt;/span&gt;&lt;span style=&quot;&quot;&gt;,&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;any&lt;/span&gt;&lt;span style=&quot;&quot;&gt;):&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;void&lt;/span&gt;&lt;span style=&quot;&quot;&gt;,&lt;br&gt;&lt;/span&gt;&lt;span style=&quot;&quot;&gt;&amp;#32;&amp;#32;&amp;#32;&amp;#32;removeItem:&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;function&lt;/span&gt;&lt;span style=&quot;&quot;&gt;(&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;any&lt;/span&gt;&lt;span style=&quot;&quot;&gt;):&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;void&lt;br&gt;&lt;/span&gt;&lt;span style=&quot;&quot;&gt;}&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt; is not assignable to parameter type &lt;code&gt;&lt;span style=&quot;&quot;&gt;Storage&lt;/span&gt;&lt;/code&gt;&lt;br/&gt;&amp;nbsp;&amp;nbsp;Type &lt;code&gt;&lt;span style=&quot;color:#000080;&quot;&gt;number&lt;/span&gt;&lt;/code&gt; is not assignable to type &lt;code&gt;&lt;span style=&quot;color:#000080;&quot;&gt;undefined&lt;/span&gt;&lt;/code&gt;&lt;/html&gt;</description>
+  <highlighted_element>st</highlighted_element>
+  <language>ECMAScript 6</language>
+  <offset>75</offset>
+  <length>2</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/tests/unit.js</file>
+  <line>453</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/tests/unit.js" />
+  <problem_class id="JSCheckFunctionSignatures" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Signature mismatch</problem_class>
+  <description>&lt;html&gt;Argument type &lt;pre&gt;&lt;code&gt;&lt;span style=&quot;&quot;&gt;{&lt;br&gt;&lt;/span&gt;&lt;span style=&quot;&quot;&gt;&amp;#32;&amp;#32;&amp;#32;&amp;#32;getItem:&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;function&lt;/span&gt;&lt;span style=&quot;&quot;&gt;(&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;any&lt;/span&gt;&lt;span style=&quot;&quot;&gt;):&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;unknown&lt;/span&gt;&lt;span style=&quot;&quot;&gt;,&lt;br&gt;&lt;/span&gt;&lt;span style=&quot;&quot;&gt;&amp;#32;&amp;#32;&amp;#32;&amp;#32;setItem:&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;function&lt;/span&gt;&lt;span style=&quot;&quot;&gt;(&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;any&lt;/span&gt;&lt;span style=&quot;&quot;&gt;,&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;any&lt;/span&gt;&lt;span style=&quot;&quot;&gt;):&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;void&lt;/span&gt;&lt;span style=&quot;&quot;&gt;,&lt;br&gt;&lt;/span&gt;&lt;span style=&quot;&quot;&gt;&amp;#32;&amp;#32;&amp;#32;&amp;#32;removeItem:&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;function&lt;/span&gt;&lt;span style=&quot;&quot;&gt;(&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;any&lt;/span&gt;&lt;span style=&quot;&quot;&gt;):&amp;#32;&lt;/span&gt;&lt;span style=&quot;color:#000080;&quot;&gt;void&lt;br&gt;&lt;/span&gt;&lt;span style=&quot;&quot;&gt;}&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt; is not assignable to parameter type &lt;code&gt;&lt;span style=&quot;&quot;&gt;Storage&lt;/span&gt;&lt;/code&gt;&lt;br/&gt;&amp;nbsp;&amp;nbsp;Type &lt;code&gt;&lt;span style=&quot;color:#000080;&quot;&gt;number&lt;/span&gt;&lt;/code&gt; is not assignable to type &lt;code&gt;&lt;span style=&quot;color:#000080;&quot;&gt;undefined&lt;/span&gt;&lt;/code&gt;&lt;/html&gt;</description>
+  <highlighted_element>st</highlighted_element>
+  <language>ECMAScript 6</language>
+  <offset>61</offset>
+  <length>2</length>
+</problem>
+</problems>

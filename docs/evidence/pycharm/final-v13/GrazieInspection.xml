@@ -1,0 +1,355 @@
+<problems is_local_tool="true">
+<problem>
+  <file>file://$PROJECT_DIR$/video/build_video.py</file>
+  <line>7</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/video/build_video.py" />
+  <problem_class id="GrazieInspection" severity="GRAMMAR_ERROR" attribute_key="GRAMMAR_ERROR">Grammar</problem_class>
+  <description>The standard spelling is 'YouTube'</description>
+  <highlighted_element>youtube</highlighted_element>
+  <language>Python</language>
+  <offset>27</offset>
+  <length>7</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/README.md</file>
+  <line>4</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/README.md" />
+  <problem_class id="GrazieInspection" severity="GRAMMAR_ERROR" attribute_key="GRAMMAR_ERROR">Grammar</problem_class>
+  <description>This word is normally spelled as one.</description>
+  <highlighted_element>auto-play</highlighted_element>
+  <language>Markdown</language>
+  <offset>214</offset>
+  <length>9</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/README.md</file>
+  <line>86</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/README.md" />
+  <problem_class id="GrazieInspection" severity="GRAMMAR_ERROR" attribute_key="GRAMMAR_ERROR">Grammar</problem_class>
+  <description>This word is normally spelled as one.</description>
+  <highlighted_element>auto-play</highlighted_element>
+  <language>Markdown</language>
+  <offset>12</offset>
+  <length>9</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/README.md</file>
+  <line>96</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/README.md" />
+  <problem_class id="GrazieInspection" severity="GRAMMAR_ERROR" attribute_key="GRAMMAR_ERROR">Grammar</problem_class>
+  <description>American English uses '-iz-' in suffixes</description>
+  <highlighted_element>synthesised</highlighted_element>
+  <language>Markdown</language>
+  <offset>149</offset>
+  <length>11</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/README.md</file>
+  <line>147</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/README.md" />
+  <problem_class id="GrazieInspection" severity="GRAMMAR_ERROR" attribute_key="GRAMMAR_ERROR">Grammar</problem_class>
+  <description>This word is normally spelled as one.</description>
+  <highlighted_element>auto-play</highlighted_element>
+  <language>Markdown</language>
+  <offset>335</offset>
+  <length>9</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/README.md</file>
+  <line>197</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/README.md" />
+  <problem_class id="GrazieInspection" severity="GRAMMAR_ERROR" attribute_key="GRAMMAR_ERROR">Grammar</problem_class>
+  <description>American English uses '-iz-' in suffixes</description>
+  <highlighted_element>sanitised</highlighted_element>
+  <language>Markdown</language>
+  <offset>201</offset>
+  <length>9</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/README.md</file>
+  <line>203</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/README.md" />
+  <problem_class id="GrazieInspection" severity="GRAMMAR_ERROR" attribute_key="GRAMMAR_ERROR">Grammar</problem_class>
+  <description>This word is normally spelled as one.</description>
+  <highlighted_element>auto-play</highlighted_element>
+  <language>Markdown</language>
+  <offset>576</offset>
+  <length>9</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/docs/JETBRAINS_EVIDENCE.md</file>
+  <line>99</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/docs/JETBRAINS_EVIDENCE.md" />
+  <problem_class id="GrazieInspection" severity="GRAMMAR_ERROR" attribute_key="GRAMMAR_ERROR">Grammar</problem_class>
+  <description>This word is normally spelled as one.</description>
+  <highlighted_element>auto-play</highlighted_element>
+  <language>Markdown</language>
+  <offset>158</offset>
+  <length>9</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/docs/JETBRAINS_EVIDENCE.md</file>
+  <line>133</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/docs/JETBRAINS_EVIDENCE.md" />
+  <problem_class id="GrazieInspection" severity="GRAMMAR_ERROR" attribute_key="GRAMMAR_ERROR">Grammar</problem_class>
+  <description>American English uses '-yz-' in suffixes</description>
+  <highlighted_element>analysed</highlighted_element>
+  <language>Markdown</language>
+  <offset>46</offset>
+  <length>8</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/docs/AI_SHOWCASE.md</file>
+  <line>7</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/docs/AI_SHOWCASE.md" />
+  <problem_class id="GrazieInspection" severity="GRAMMAR_ERROR" attribute_key="GRAMMAR_ERROR">Grammar</problem_class>
+  <description>This word is normally spelled as one.</description>
+  <highlighted_element>auto-play</highlighted_element>
+  <language>Markdown</language>
+  <offset>209</offset>
+  <length>9</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/docs/AI_SHOWCASE.md</file>
+  <line>14</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/docs/AI_SHOWCASE.md" />
+  <problem_class id="GrazieInspection" severity="GRAMMAR_ERROR" attribute_key="GRAMMAR_ERROR">Grammar</problem_class>
+  <description>This word is normally spelled as one.</description>
+  <highlighted_element>auto-play</highlighted_element>
+  <language>Markdown</language>
+  <offset>351</offset>
+  <length>9</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/docs/AI_SHOWCASE.md</file>
+  <line>29</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/docs/AI_SHOWCASE.md" />
+  <problem_class id="GrazieInspection" severity="GRAMMAR_ERROR" attribute_key="GRAMMAR_ERROR">Grammar</problem_class>
+  <description>American English uses '-iz-' in suffixes</description>
+  <highlighted_element>quantised</highlighted_element>
+  <language>Markdown</language>
+  <offset>57</offset>
+  <length>9</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/js/hotseat.js</file>
+  <line>23</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/hotseat.js" />
+  <problem_class id="GrazieInspection" severity="GRAMMAR_ERROR" attribute_key="GRAMMAR_ERROR">Grammar</problem_class>
+  <description>In American English, 'afterward' is the preferred variant. 'Afterwards' is more commonly used in British English and other dialects.</description>
+  <highlighted_element>afterwards</highlighted_element>
+  <language>ECMAScript 6</language>
+  <offset>40</offset>
+  <length>10</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>1758</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="GrazieInspection" severity="GRAMMAR_ERROR" attribute_key="GRAMMAR_ERROR">Grammar</problem_class>
+  <description>In this context, a noun should not follow 'who'. Maybe a verb is missing?</description>
+  <highlighted_element>who</highlighted_element>
+  <language>HTML</language>
+  <offset>78</offset>
+  <length>1</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>1758</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="GrazieInspection" severity="GRAMMAR_ERROR" attribute_key="GRAMMAR_ERROR">Grammar</problem_class>
+  <description>In this context, a noun should not follow 'who'. Maybe a verb is missing?</description>
+  <highlighted_element>EXTERNAL</highlighted_element>
+  <language>HTML</language>
+  <offset>88</offset>
+  <length>1</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>96</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="GrazieInspection" severity="GRAMMAR_ERROR" attribute_key="GRAMMAR_ERROR">Grammar</problem_class>
+  <description>This word is normally spelled as one.</description>
+  <highlighted_element>auto-play</highlighted_element>
+  <language>JavaScript</language>
+  <offset>35</offset>
+  <length>9</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>363</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="GrazieInspection" severity="GRAMMAR_ERROR" attribute_key="GRAMMAR_ERROR">Grammar</problem_class>
+  <description>Please verify that the plural noun &quot;runs&quot; is in agreement with the quantifier &quot;1&quot;. Did you mean to use the singular form?</description>
+  <highlighted_element>1 runs</highlighted_element>
+  <language>ECMAScript 6</language>
+  <offset>27</offset>
+  <length>6</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>494</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="GrazieInspection" severity="GRAMMAR_ERROR" attribute_key="GRAMMAR_ERROR">Grammar</problem_class>
+  <description>This word is normally spelled as one.</description>
+  <highlighted_element>auto-play</highlighted_element>
+  <language>ECMAScript 6</language>
+  <offset>59</offset>
+  <length>9</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>1530</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="GrazieInspection" severity="GRAMMAR_ERROR" attribute_key="GRAMMAR_ERROR">Grammar</problem_class>
+  <description>This word is normally spelled as one.</description>
+  <highlighted_element>auto-play</highlighted_element>
+  <language>JavaScript</language>
+  <offset>10</offset>
+  <length>9</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/js/config.js</file>
+  <line>37</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/config.js" />
+  <problem_class id="GrazieInspection" severity="GRAMMAR_ERROR" attribute_key="GRAMMAR_ERROR">Grammar</problem_class>
+  <description>Two consecutive dots</description>
+  <highlighted_element>..</highlighted_element>
+  <language>ECMAScript 6</language>
+  <offset>7</offset>
+  <length>2</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/config.js</file>
+  <line>152</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/config.js" />
+  <problem_class id="GrazieInspection" severity="GRAMMAR_ERROR" attribute_key="GRAMMAR_ERROR">Grammar</problem_class>
+  <description>Did you mean television?</description>
+  <highlighted_element>tv</highlighted_element>
+  <language>JavaScript</language>
+  <offset>74</offset>
+  <length>2</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/js/config.js</file>
+  <line>155</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/config.js" />
+  <problem_class id="GrazieInspection" severity="GRAMMAR_ERROR" attribute_key="GRAMMAR_ERROR">Grammar</problem_class>
+  <description>This word is normally spelled as one.</description>
+  <highlighted_element>auto-play</highlighted_element>
+  <language>ECMAScript 6</language>
+  <offset>11</offset>
+  <length>9</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/js/demo.js</file>
+  <line>1</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/demo.js" />
+  <problem_class id="GrazieInspection" severity="GRAMMAR_ERROR" attribute_key="GRAMMAR_ERROR">Grammar</problem_class>
+  <description>This word is normally spelled as one.</description>
+  <highlighted_element>auto-play</highlighted_element>
+  <language>ECMAScript 6</language>
+  <offset>16</offset>
+  <length>9</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/index.html</file>
+  <line>99</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/index.html" />
+  <problem_class id="GrazieInspection" severity="GRAMMAR_ERROR" attribute_key="GRAMMAR_ERROR">Grammar</problem_class>
+  <description>This word is normally spelled as one.</description>
+  <highlighted_element>Auto-play</highlighted_element>
+  <language>XML</language>
+  <offset>11</offset>
+  <length>9</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/tests/e2e.py</file>
+  <line>8</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/tests/e2e.py" />
+  <problem_class id="GrazieInspection" severity="GRAMMAR_ERROR" attribute_key="GRAMMAR_ERROR">Grammar</problem_class>
+  <description>This word is normally spelled as one.</description>
+  <highlighted_element>auto-play</highlighted_element>
+  <language>Python</language>
+  <offset>31</offset>
+  <length>9</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/tests/e2e.py</file>
+  <line>187</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/tests/e2e.py" />
+  <problem_class id="GrazieInspection" severity="GRAMMAR_ERROR" attribute_key="GRAMMAR_ERROR">Grammar</problem_class>
+  <description>A comma is probably missing here.</description>
+  <highlighted_element>playing</highlighted_element>
+  <language>Python</language>
+  <offset>10</offset>
+  <length>7</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/tests/e2e.py</file>
+  <line>644</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/tests/e2e.py" />
+  <problem_class id="GrazieInspection" severity="GRAMMAR_ERROR" attribute_key="GRAMMAR_ERROR">Grammar</problem_class>
+  <description>This word is normally spelled as one.</description>
+  <highlighted_element>auto-play</highlighted_element>
+  <language>Python</language>
+  <offset>17</offset>
+  <length>9</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/tests/e2e.py</file>
+  <line>756</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/tests/e2e.py" />
+  <problem_class id="GrazieInspection" severity="GRAMMAR_ERROR" attribute_key="GRAMMAR_ERROR">Grammar</problem_class>
+  <description>This word is normally spelled as one.</description>
+  <highlighted_element>auto-play</highlighted_element>
+  <language>Python</language>
+  <offset>16</offset>
+  <length>9</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/tests/e2e.py</file>
+  <line>830</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/tests/e2e.py" />
+  <problem_class id="GrazieInspection" severity="GRAMMAR_ERROR" attribute_key="GRAMMAR_ERROR">Grammar</problem_class>
+  <description>Did you mean television?</description>
+  <highlighted_element>tv</highlighted_element>
+  <language>Python</language>
+  <offset>28</offset>
+  <length>2</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/tests/bench.py</file>
+  <line>6</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/tests/bench.py" />
+  <problem_class id="GrazieInspection" severity="GRAMMAR_ERROR" attribute_key="GRAMMAR_ERROR">Grammar</problem_class>
+  <description>Did you mean television?</description>
+  <highlighted_element>tv</highlighted_element>
+  <language>Python</language>
+  <offset>12</offset>
+  <length>2</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/docs/DEMO_VIDEO_SCRIPT.md</file>
+  <line>47</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/docs/DEMO_VIDEO_SCRIPT.md" />
+  <problem_class id="GrazieInspection" severity="GRAMMAR_ERROR" attribute_key="GRAMMAR_ERROR">Grammar</problem_class>
+  <description>This word is normally spelled as one.</description>
+  <highlighted_element>Auto-play</highlighted_element>
+  <language>Markdown</language>
+  <offset>4</offset>
+  <length>9</length>
+</problem>
+</problems>

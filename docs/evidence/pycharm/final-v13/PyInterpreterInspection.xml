@@ -1,0 +1,110 @@
+<problems is_local_tool="true">
+<problem>
+  <file>file://$PROJECT_DIR$/video/vo_lines.py</file>
+  <line>1</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/video/vo_lines.py" />
+  <problem_class id="PyInterpreterInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">An invalid interpreter</problem_class>
+  <description>No Python interpreter configured for the project</description>
+  <highlighted_element>#!/usr/bin/env python3 &quot;&quot;&quot;Generate the English voice-over lines (TTS) for the demo video. Each cue i...</highlighted_element>
+  <language>Python</language>
+  <offset>0</offset>
+  <length>3005</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/video/build_video.py</file>
+  <line>1</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/video/build_video.py" />
+  <problem_class id="PyInterpreterInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">An invalid interpreter</problem_class>
+  <description>No Python interpreter configured for the project</description>
+  <highlighted_element>#!/usr/bin/env python3 &quot;&quot;&quot;Compose the v1.1 demo video: recorded live footage + slides + chapter chip...</highlighted_element>
+  <language>Python</language>
+  <offset>0</offset>
+  <length>21188</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/tools/ux_shots.py</file>
+  <line>1</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/tools/ux_shots.py" />
+  <problem_class id="PyInterpreterInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">An invalid interpreter</problem_class>
+  <description>No Python interpreter configured for the project</description>
+  <highlighted_element>#!/usr/bin/env python3 &quot;&quot;&quot;Capture before/after UX screenshots for the two booth-feedback fixes: 1...</highlighted_element>
+  <language>Python</language>
+  <offset>0</offset>
+  <length>9316</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/tools/make_assets.py</file>
+  <line>1</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/tools/make_assets.py" />
+  <problem_class id="PyInterpreterInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">An invalid interpreter</problem_class>
+  <description>No Python interpreter configured for the project</description>
+  <highlighted_element>#!/usr/bin/env python3 &quot;&quot;&quot;Regenerate the raster assets from the SVG sources. python3 tools/make...</highlighted_element>
+  <language>Python</language>
+  <offset>0</offset>
+  <length>2140</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/video/make_slides.py</file>
+  <line>1</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/video/make_slides.py" />
+  <problem_class id="PyInterpreterInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">An invalid interpreter</problem_class>
+  <description>No Python interpreter configured for the project</description>
+  <highlighted_element>#!/usr/bin/env python3 &quot;&quot;&quot;Render the 1920×1080 title / end / evidence / stage slides for the demo vi...</highlighted_element>
+  <language>Python</language>
+  <offset>0</offset>
+  <length>15968</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/tools/serve.py</file>
+  <line>1</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/tools/serve.py" />
+  <problem_class id="PyInterpreterInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">An invalid interpreter</problem_class>
+  <description>No Python interpreter configured for the project</description>
+  <highlighted_element>#!/usr/bin/env python3 &quot;&quot;&quot;Tiny static server for local playtesting. Usage: python3 tools/serve....</highlighted_element>
+  <language>Python</language>
+  <offset>0</offset>
+  <length>1302</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/tests/e2e.py</file>
+  <line>1</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/tests/e2e.py" />
+  <problem_class id="PyInterpreterInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">An invalid interpreter</problem_class>
+  <description>No Python interpreter configured for the project</description>
+  <highlighted_element>#!/usr/bin/env python3 &quot;&quot;&quot;End-to-end booth test for Cloud9 Reflex Arena. Drives a real Chromium bro...</highlighted_element>
+  <language>Python</language>
+  <offset>0</offset>
+  <length>60238</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/video/record_demo.py</file>
+  <line>1</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/video/record_demo.py" />
+  <problem_class id="PyInterpreterInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">An invalid interpreter</problem_class>
+  <description>No Python interpreter configured for the project</description>
+  <highlighted_element>#!/usr/bin/env python3 &quot;&quot;&quot;Record the v1.1 demo footage from the live site with Playwright. Outputs ...</highlighted_element>
+  <language>Python</language>
+  <offset>0</offset>
+  <length>14848</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/tests/bench.py</file>
+  <line>1</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/tests/bench.py" />
+  <problem_class id="PyInterpreterInspection" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">An invalid interpreter</problem_class>
+  <description>No Python interpreter configured for the project</description>
+  <highlighted_element>#!/usr/bin/env python3 &quot;&quot;&quot;Objective booth bench for Cloud9 Reflex Arena (v1.3). Plays one full inst...</highlighted_element>
+  <language>Python</language>
+  <offset>0</offset>
+  <length>8155</length>
+</problem>
+</problems>

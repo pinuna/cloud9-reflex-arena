@@ -1,0 +1,103 @@
+<problems is_local_tool="true">
+<problem>
+  <file>file://$PROJECT_DIR$/video/build_video.py</file>
+  <line>191</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/video/build_video.py" />
+  <problem_class id="PyUnusedLocalInspection" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused local symbols</problem_class>
+  <description>Parameter 'index' value is not used</description>
+  <highlighted_element>index</highlighted_element>
+  <language>Python</language>
+  <offset>29</offset>
+  <length>5</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/video/build_video.py</file>
+  <line>261</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/video/build_video.py" />
+  <problem_class id="PyUnusedLocalInspection" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused local symbols</problem_class>
+  <description>Parameter 'total' value is not used</description>
+  <highlighted_element>total</highlighted_element>
+  <language>Python</language>
+  <offset>26</offset>
+  <length>5</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/video/build_video.py</file>
+  <line>286</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/video/build_video.py" />
+  <problem_class id="PyUnusedLocalInspection" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused local symbols</problem_class>
+  <description>Local variable 'dd' value is not used</description>
+  <highlighted_element>dd</highlighted_element>
+  <language>Python</language>
+  <offset>20</offset>
+  <length>2</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/video/build_video.py</file>
+  <line>341</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/video/build_video.py" />
+  <problem_class id="PyUnusedLocalInspection" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused local symbols</problem_class>
+  <description>Parameter 'vo_dur' value is not used</description>
+  <highlighted_element>vo_dur</highlighted_element>
+  <language>Python</language>
+  <offset>33</offset>
+  <length>6</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/video/build_video.py</file>
+  <line>394</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/video/build_video.py" />
+  <problem_class id="PyUnusedLocalInspection" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused local symbols</problem_class>
+  <description>Local variable 'm2' value is not used</description>
+  <highlighted_element>m2</highlighted_element>
+  <language>Python</language>
+  <offset>4</offset>
+  <length>2</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/video/build_video.py</file>
+  <line>412</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/video/build_video.py" />
+  <problem_class id="PyUnusedLocalInspection" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused local symbols</problem_class>
+  <description>Parameter 'total' value is not used</description>
+  <highlighted_element>total</highlighted_element>
+  <language>Python</language>
+  <offset>38</offset>
+  <length>5</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/video/build_video.py</file>
+  <line>439</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/video/build_video.py" />
+  <problem_class id="PyUnusedLocalInspection" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused local symbols</problem_class>
+  <description>Local variable 'master' value is not used</description>
+  <highlighted_element>master</highlighted_element>
+  <language>Python</language>
+  <offset>4</offset>
+  <length>6</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/video/build_video.py</file>
+  <line>439</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/video/build_video.py" />
+  <problem_class id="PyUnusedLocalInspection" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused local symbols</problem_class>
+  <description>Local variable 'yt' value is not used</description>
+  <highlighted_element>yt</highlighted_element>
+  <language>Python</language>
+  <offset>12</offset>
+  <length>2</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/video/record_demo.py</file>
+  <line>170</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/video/record_demo.py" />
+  <problem_class id="PyUnusedLocalInspection" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused local symbols</problem_class>
+  <description>Parameter 'storage_state' value is not used</description>
+  <highlighted_element>storage_state=None</highlighted_element>
+  <language>Python</language>
+  <offset>28</offset>
+  <length>18</length>
+</problem>
+</problems>

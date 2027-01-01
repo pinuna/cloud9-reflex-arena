@@ -1,0 +1,25 @@
+<problems is_local_tool="true">
+<problem>
+  <file>file://$PROJECT_DIR$/tests/e2e.py</file>
+  <line>799</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/tests/e2e.py" />
+  <problem_class id="PyUnusedImportsInspection" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unused imports</problem_class>
+  <description>'cv2' in the try block with 'except ImportError' should also be defined in the except block</description>
+  <highlighted_element>cv2</highlighted_element>
+  <language>Python</language>
+  <offset>15</offset>
+  <length>3</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/tests/e2e.py</file>
+  <line>800</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/tests/e2e.py" />
+  <problem_class id="PyUnusedImportsInspection" severity="WARNING" attribute_key="INFO_ATTRIBUTES">Unused imports</problem_class>
+  <description>'np' in the try block with 'except ImportError' should also be defined in the except block</description>
+  <highlighted_element>np</highlighted_element>
+  <language>Python</language>
+  <offset>24</offset>
+  <length>2</length>
+</problem>
+</problems>

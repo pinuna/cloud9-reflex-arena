@@ -1,0 +1,6 @@
+<root>
+<duplicate cost="1" hash="0">
+  <fragment file="file://$PROJECT_DIR$/video/build_video.py" line="34" start="892" end="2875" />
+  <fragment file="file://$PROJECT_DIR$/video/vo_lines.py" line="14" start="343" end="2274" />
+</duplicate>
+</root>

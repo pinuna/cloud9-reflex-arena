@@ -1,0 +1,26 @@
+<problems>
+<problem>
+  <file>file://$PROJECT_DIR$/video/build_video.py</file>
+  <line>34</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/video/build_video.py" />
+  <problem_class id="DuplicatedCode" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Duplicated code fragment</problem_class>
+  <description>Duplicate code: lines 34-50</description>
+  <highlighted_element>VO = { # cue id -&gt; (text, duration measured by vo_lines.py)</highlighted_element>
+  <language>Python</language>
+  <offset>0</offset>
+  <length>60</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/video/vo_lines.py</file>
+  <line>14</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/video/vo_lines.py" />
+  <problem_class id="DuplicatedCode" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Duplicated code fragment</problem_class>
+  <description>Duplicate code: lines 14-30</description>
+  <highlighted_element>CUES = {</highlighted_element>
+  <language>Python</language>
+  <offset>0</offset>
+  <length>8</length>
+</problem>
+</problems>

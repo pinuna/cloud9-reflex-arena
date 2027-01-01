@@ -110,6 +110,17 @@ Run 1 used PyCharm's built-in default profile (which also includes spell-check s
 
 Raw XML: [`docs/evidence/pycharm/final-v11/`](evidence/pycharm/final-v11). The rendered report screenshot (`docs/screenshots/16-pycharm-inspection-report.png`) shows all four runs side by side.
 
+**v1.3 re-audit (run 5, 2027-01-01 14:00 KST):** the same `inspect` command was run again on the v1.3 tree (new `js/telemetry.js`, `tests/bench.py`, result telemetry line, soak panel). Raw XML: [`docs/evidence/pycharm/final-v13/`](evidence/pycharm/final-v13).
+
+| File / class | v1.3 result |
+|---|---|
+| `js/telemetry.js` (new module) | **0 findings** of any kind |
+| `tests/bench.py` (new bench script) | 0 code findings — only a Grazie spelling suggestion on "tv" and the environmental `PyInterpreterInspection` (no Python SDK registered in the headless setup) |
+| `js/app.js` additions | no new findings beyond the known `JSUnresolvedReference` class for runtime-built `els.*` fields; one `JSObjectNullOrUndefined` note (`ghostEntry is possibly null`) on the pre-existing v1.1 ghost-HUD line 377, which is guarded by `if (state.ghost)` (the ghost object only exists when `ghostEntry` is set) |
+| `tests/unit.js` / `tests/e2e.py` additions | the same `JSCheckFunctionSignatures` test-double notes as v1.1, and the pre-existing `cv2`/`np` optional-import note in the OpenCV QR check |
+
+The v1.3 run also scanned the workspace's uncommitted `video/` tooling and Markdown docs (not part of the repository), so its raw total includes those files (Grazie, Markdown, HTML-required-tag and `video/*.py` lint notes) and is **not directly comparable** to the 381-finding v1.1 repository-only count. On the committed game code, the actionable-finding count stays at **0**.
+
 **Like-for-like on the 18 audit-profile inspections:** 843 findings before → 200 after (plus 89 findings from three default-enabled CSS/Python inspections that the profile did not switch off: `CssNoGenericFontName` 83, `CssInvalidPropertyValue` 2, `PyInterpreterInspection` 3, `JSValidateTypes` 1 = 289 total).
 
 > Note: the drop of `JSUnresolvedReference` from 741/762 to 131 happened when the index cache was cleared and PyCharm re-associated its bundled JavaScript libraries on a fresh project scan — the remaining 131 are dynamic `els.*` property names and `webkitAudioContext` that static analysis cannot infer (explained below). The JS/HTML/CSS/Python code was unchanged between run 2 and the fresh-index run except for the final cleanup items listed below.

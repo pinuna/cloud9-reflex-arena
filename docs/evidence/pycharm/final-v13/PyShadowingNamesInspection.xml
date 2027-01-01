@@ -1,0 +1,70 @@
+<problems is_local_tool="true">
+<problem>
+  <file>file://$PROJECT_DIR$/video/build_video.py</file>
+  <line>77</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/video/build_video.py" />
+  <problem_class id="PyShadowingNamesInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Shadowing names from outer scopes</problem_class>
+  <description>Shadows name 'd' from outer scope</description>
+  <highlighted_element>d</highlighted_element>
+  <language>Python</language>
+  <offset>4</offset>
+  <length>1</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/video/build_video.py</file>
+  <line>167</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/video/build_video.py" />
+  <problem_class id="PyShadowingNamesInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Shadowing names from outer scopes</problem_class>
+  <description>Shadows name 'd' from outer scope</description>
+  <highlighted_element>d</highlighted_element>
+  <language>Python</language>
+  <offset>4</offset>
+  <length>1</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/video/build_video.py</file>
+  <line>193</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/video/build_video.py" />
+  <problem_class id="PyShadowingNamesInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Shadowing names from outer scopes</problem_class>
+  <description>Shadows name 'd' from outer scope</description>
+  <highlighted_element>d</highlighted_element>
+  <language>Python</language>
+  <offset>4</offset>
+  <length>1</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/video/build_video.py</file>
+  <line>222</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/video/build_video.py" />
+  <problem_class id="PyShadowingNamesInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Shadowing names from outer scopes</problem_class>
+  <description>Shadows name 'd' from outer scope</description>
+  <highlighted_element>d</highlighted_element>
+  <language>Python</language>
+  <offset>4</offset>
+  <length>1</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/video/build_video.py</file>
+  <line>332</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/video/build_video.py" />
+  <problem_class id="PyShadowingNamesInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Shadowing names from outer scopes</problem_class>
+  <description>Shadows name 'd' from outer scope</description>
+  <highlighted_element>d</highlighted_element>
+  <language>Python</language>
+  <offset>4</offset>
+  <length>1</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/video/make_slides.py</file>
+  <line>205</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/video/make_slides.py" />
+  <problem_class id="PyShadowingNamesInspection" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Shadowing names from outer scopes</problem_class>
+  <description>Shadows name 'f' from outer scope</description>
+  <highlighted_element>f</highlighted_element>
+  <language>Python</language>
+  <offset>12</offset>
+  <length>1</length>
+</problem>
+</problems>

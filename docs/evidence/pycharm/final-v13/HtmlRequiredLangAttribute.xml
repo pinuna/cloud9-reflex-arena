@@ -1,0 +1,74 @@
+<problems is_local_tool="true">
+<problem>
+  <file>file://$PROJECT_DIR$/video/slides/slide_pc.html</file>
+  <line>1</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/video/slides/slide_pc.html" />
+  <problem_class id="HtmlRequiredLangAttribute" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Missing required 'lang' attribute</problem_class>
+  <description>Missing required 'lang' attribute</description>
+  <highlighted_element>html</highlighted_element>
+  <language>XML</language>
+  <offset>16</offset>
+  <length>4</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/video/slides/end.html</file>
+  <line>1</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/video/slides/end.html" />
+  <problem_class id="HtmlRequiredLangAttribute" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Missing required 'lang' attribute</problem_class>
+  <description>Missing required 'lang' attribute</description>
+  <highlighted_element>html</highlighted_element>
+  <language>XML</language>
+  <offset>16</offset>
+  <length>4</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/video/slides/mobile_bg.html</file>
+  <line>1</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/video/slides/mobile_bg.html" />
+  <problem_class id="HtmlRequiredLangAttribute" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Missing required 'lang' attribute</problem_class>
+  <description>Missing required 'lang' attribute</description>
+  <highlighted_element>html</highlighted_element>
+  <language>XML</language>
+  <offset>16</offset>
+  <length>4</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/video/slides/slide_tests.html</file>
+  <line>1</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/video/slides/slide_tests.html" />
+  <problem_class id="HtmlRequiredLangAttribute" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Missing required 'lang' attribute</problem_class>
+  <description>Missing required 'lang' attribute</description>
+  <highlighted_element>html</highlighted_element>
+  <language>XML</language>
+  <offset>16</offset>
+  <length>4</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/video/slides/title.html</file>
+  <line>1</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/video/slides/title.html" />
+  <problem_class id="HtmlRequiredLangAttribute" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Missing required 'lang' attribute</problem_class>
+  <description>Missing required 'lang' attribute</description>
+  <highlighted_element>html</highlighted_element>
+  <language>XML</language>
+  <offset>16</offset>
+  <length>4</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/video/slides/card_stage.html</file>
+  <line>1</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/video/slides/card_stage.html" />
+  <problem_class id="HtmlRequiredLangAttribute" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Missing required 'lang' attribute</problem_class>
+  <description>Missing required 'lang' attribute</description>
+  <highlighted_element>html</highlighted_element>
+  <language>XML</language>
+  <offset>16</offset>
+  <length>4</length>
+</problem>
+</problems>

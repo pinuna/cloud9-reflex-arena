@@ -1,0 +1,26 @@
+<problems is_local_tool="true">
+<problem>
+  <file>file://$PROJECT_DIR$/video/slides/slide_pc.html</file>
+  <line>35</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/video/slides/slide_pc.html" />
+  <problem_class id="HtmlRequiredAltAttribute" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Missing required 'alt' attribute</problem_class>
+  <description>Missing required 'alt' attribute</description>
+  <highlighted_element>img</highlighted_element>
+  <language>XML</language>
+  <offset>3</offset>
+  <length>3</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/video/slides/card_stage.html</file>
+  <line>32</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/video/slides/card_stage.html" />
+  <problem_class id="HtmlRequiredAltAttribute" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Missing required 'alt' attribute</problem_class>
+  <description>Missing required 'alt' attribute</description>
+  <highlighted_element>img</highlighted_element>
+  <language>XML</language>
+  <offset>3</offset>
+  <length>3</length>
+</problem>
+</problems>

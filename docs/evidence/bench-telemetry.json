@@ -1,0 +1,282 @@
+{
+  "base": "https://pinuna.github.io/cloud9-reflex-arena",
+  "when": "2027-01-01 13:55:34",
+  "runs": [
+    {
+      "name": "desktop-1440x900",
+      "env": {
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36",
+        "platform": "Linux x86_64",
+        "cores": 4,
+        "deviceMemoryGb": 4,
+        "dpr": 1,
+        "viewport": [
+          1440,
+          900
+        ],
+        "touch": false,
+        "tvMode": false,
+        "version": "1.3.0",
+        "language": "en-US"
+      },
+      "query": "?seed=424242",
+      "tag": "BENCH",
+      "playedAt": "2027-01-01 13:54:37",
+      "wallSeconds": 51.7,
+      "scriptedPlayer": {
+        "flickDelayMs": 255,
+        "reactDelayMs": 170,
+        "deliberateEmptyClicks": 4
+      },
+      "result": {
+        "telemetry": {
+          "fps": {
+            "frames": 3134,
+            "fpsAvg": 60,
+            "fpsP1": 59.5,
+            "worstMs": 16.8,
+            "jankPct": 0
+          },
+          "latency": {
+            "n": 66,
+            "avgMs": 0.4,
+            "p50Ms": 0.4,
+            "p95Ms": 0.6,
+            "maxMs": 1
+          },
+          "tap": {
+            "n": 61,
+            "hits": 57,
+            "misses": 4,
+            "ratePct": 93.4
+          }
+        },
+        "line": "BOOTH TELEMETRY · 60 FPS AVG · 59.5 FPS P1 · INPUT 0.6 ms p95 · TAP HIT 93.4% (57/61)",
+        "lineVisible": true,
+        "score": 12769,
+        "tier": "ELITE",
+        "durationMs": 51373,
+        "inputs": 66,
+        "breakdown": {
+          "flickHits": 51,
+          "flickMissClicks": 4,
+          "reactHits": 5,
+          "stealHits": 6,
+          "stealMisses": 0
+        }
+      },
+      "playStats": {
+        "flick": 51,
+        "react": 5,
+        "steal": 6,
+        "misses": 0,
+        "empty_clicks": 4
+      },
+      "soak": {
+        "runs": 500,
+        "completed": 500,
+        "deterministic": 500,
+        "errors": 0,
+        "avgMsPerRun": 0.14,
+        "totalMs": 70,
+        "scoreMin": 6078,
+        "scoreMax": 14476,
+        "scoreAvg": 10778,
+        "tiers": {
+          "S": 184,
+          "B": 124,
+          "A": 113,
+          "S+": 79
+        },
+        "pass": true,
+        "inputs": 24844,
+        "steps": 1651936
+      },
+      "pageErrors": []
+    },
+    {
+      "name": "tv-1920x1080",
+      "env": {
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36",
+        "platform": "Linux x86_64",
+        "cores": 4,
+        "deviceMemoryGb": 4,
+        "dpr": 1,
+        "viewport": [
+          1920,
+          1080
+        ],
+        "touch": false,
+        "tvMode": true,
+        "version": "1.3.0",
+        "language": "en-US"
+      },
+      "query": "?tv=1&seed=424242",
+      "tag": "TVB",
+      "playedAt": "2027-01-01 13:55:32",
+      "wallSeconds": 51.7,
+      "scriptedPlayer": {
+        "flickDelayMs": 255,
+        "reactDelayMs": 170,
+        "deliberateEmptyClicks": 0
+      },
+      "result": {
+        "telemetry": {
+          "fps": {
+            "frames": 3133,
+            "fpsAvg": 60,
+            "fpsP1": 59.5,
+            "worstMs": 33.3,
+            "jankPct": 0
+          },
+          "latency": {
+            "n": 62,
+            "avgMs": 0.5,
+            "p50Ms": 0.4,
+            "p95Ms": 0.5,
+            "maxMs": 7
+          },
+          "tap": {
+            "n": 57,
+            "hits": 57,
+            "misses": 0,
+            "ratePct": 100
+          }
+        },
+        "line": "BOOTH TELEMETRY · 60 FPS AVG · 59.5 FPS P1 · INPUT 0.5 ms p95 · TAP HIT 100% (57/57)",
+        "lineVisible": true,
+        "score": 13510,
+        "tier": "ELITE",
+        "durationMs": 51385,
+        "inputs": 62,
+        "breakdown": {
+          "flickHits": 51,
+          "flickMissClicks": 0,
+          "reactHits": 5,
+          "stealHits": 6,
+          "stealMisses": 0
+        }
+      },
+      "playStats": {
+        "flick": 51,
+        "react": 5,
+        "steal": 6,
+        "misses": 0,
+        "empty_clicks": 0
+      },
+      "soak": {
+        "runs": 500,
+        "completed": 500,
+        "deterministic": 500,
+        "errors": 0,
+        "avgMsPerRun": 0.13,
+        "totalMs": 65,
+        "scoreMin": 6078,
+        "scoreMax": 14476,
+        "scoreAvg": 10778,
+        "tiers": {
+          "S": 184,
+          "B": 124,
+          "A": 113,
+          "S+": 79
+        },
+        "pass": true,
+        "inputs": 24844,
+        "steps": 1651936
+      },
+      "pageErrors": []
+    },
+    {
+      "name": "mobile-390x844-touch",
+      "env": {
+        "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/161.0.8219.4 Safari/537.36",
+        "platform": "Linux x86_64",
+        "cores": 4,
+        "deviceMemoryGb": 4,
+        "dpr": 2,
+        "viewport": [
+          390,
+          844
+        ],
+        "touch": true,
+        "tvMode": false,
+        "version": "1.3.0",
+        "language": "en-US"
+      },
+      "query": "?seed=777001",
+      "tag": "MOBB",
+      "playedAt": "2027-01-01 13:56:31",
+      "wallSeconds": 52.5,
+      "scriptedPlayer": {
+        "flickDelayMs": 260,
+        "reactDelayMs": 170,
+        "deliberateEmptyClicks": 0
+      },
+      "result": {
+        "telemetry": {
+          "fps": {
+            "frames": 3184,
+            "fpsAvg": 60,
+            "fpsP1": 59.5,
+            "worstMs": 33.3,
+            "jankPct": 0
+          },
+          "latency": {
+            "n": 58,
+            "avgMs": 32.1,
+            "p50Ms": 32.2,
+            "p95Ms": 33.1,
+            "maxMs": 36.2
+          },
+          "tap": {
+            "n": 53,
+            "hits": 53,
+            "misses": 0,
+            "ratePct": 100
+          }
+        },
+        "line": "BOOTH TELEMETRY · 60 FPS AVG · 59.5 FPS P1 · INPUT 33.1 ms p95 · TAP HIT 100% (53/53)",
+        "lineVisible": true,
+        "score": 11704,
+        "tier": "ELITE",
+        "durationMs": 52209,
+        "inputs": 58,
+        "breakdown": {
+          "flickHits": 47,
+          "flickMissClicks": 0,
+          "reactHits": 5,
+          "stealHits": 6,
+          "stealMisses": 0
+        }
+      },
+      "playStats": {
+        "flick": 47,
+        "react": 5,
+        "steal": 6,
+        "misses": 0,
+        "empty_clicks": 0
+      },
+      "soak": {
+        "runs": 500,
+        "completed": 500,
+        "deterministic": 500,
+        "errors": 0,
+        "avgMsPerRun": 0.15,
+        "totalMs": 73,
+        "scoreMin": 6078,
+        "scoreMax": 14476,
+        "scoreAvg": 10778,
+        "tiers": {
+          "S": 184,
+          "B": 124,
+          "A": 113,
+          "S+": 79
+        },
+        "pass": true,
+        "inputs": 24844,
+        "steps": 1651936
+      },
+      "pageErrors": []
+    }
+  ]
+}

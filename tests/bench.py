@@ -137,7 +137,9 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--url", default=None, help="bench a deployed URL instead of the local files")
     ap.add_argument("--out", default=str(OUT))
+    ap.add_argument("--only", default=None, help="comma-separated bench config names to run (merges into --out)")
     args = ap.parse_args()
+    only = [x.strip() for x in args.only.split(",") if x.strip()] if args.only else None
 
     srv = None
     if args.url:
@@ -148,17 +150,32 @@ def main():
         srv, base = e2e.start_server()
     print(f"Cloud9 Reflex Arena bench — target: {base}")
     report = {"base": base, "when": time.strftime("%Y-%m-%d %H:%M:%S"), "runs": []}
+    prior = {}
+    if only and Path(args.out).exists():
+        try:
+            prev = json.loads(Path(args.out).read_text())
+            if prev.get("base") == base:
+                prior = {r["name"]: r for r in prev.get("runs", [])}
+        except Exception:
+            prior = {}
     try:
         with sync_playwright() as p:
             browser = p.chromium.launch(headless=True)
             try:
                 for cfg in CONFIGS:
+                    if only and cfg["name"] not in only:
+                        continue
                     report["runs"].append(bench_one(browser, base, cfg))
             finally:
                 browser.close()
     finally:
         if srv:
             srv.shutdown()
+    if prior:
+        merged = dict(prior)
+        for r in report["runs"]:
+            merged[r["name"]] = r
+        report["runs"] = [merged[c["name"]] for c in CONFIGS if c["name"] in merged]
     Path(args.out).write_text(json.dumps(report, indent=2, ensure_ascii=False))
     print(f"\nwrote {args.out}")
     ok = all(r["result"]["telemetry"] and not r["pageErrors"] and r["soak"]["pass"] for r in report["runs"])

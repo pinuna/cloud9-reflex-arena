@@ -1,0 +1,458 @@
+<problems>
+<problem>
+  <file>file://$PROJECT_DIR$/css/main.css</file>
+  <line>363</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/css/main.css" />
+  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
+  <hints />
+  <description>Selector mini-row is never used</description>
+  <highlighted_element>.mini-row</highlighted_element>
+  <language>CSS</language>
+  <offset>0</offset>
+  <length>9</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/css/main.css</file>
+  <line>373</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/css/main.css" />
+  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
+  <hints />
+  <description>Selector mini-row is never used</description>
+  <highlighted_element>.mini-row</highlighted_element>
+  <language>CSS</language>
+  <offset>0</offset>
+  <length>9</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/css/main.css</file>
+  <line>494</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/css/main.css" />
+  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
+  <hints />
+  <description>Selector hot is never used</description>
+  <highlighted_element>.hot</highlighted_element>
+  <language>CSS</language>
+  <offset>11</offset>
+  <length>4</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/css/main.css</file>
+  <line>529</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/css/main.css" />
+  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
+  <hints />
+  <description>Selector ahead is never used</description>
+  <highlighted_element>.ahead</highlighted_element>
+  <language>CSS</language>
+  <offset>16</offset>
+  <length>6</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/css/main.css</file>
+  <line>531</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/css/main.css" />
+  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
+  <hints />
+  <description>Selector tied is never used</description>
+  <highlighted_element>.tied</highlighted_element>
+  <language>CSS</language>
+  <offset>16</offset>
+  <length>5</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/css/main.css</file>
+  <line>735</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/css/main.css" />
+  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
+  <hints />
+  <description>Selector gs is never used</description>
+  <highlighted_element>.gs</highlighted_element>
+  <language>CSS</language>
+  <offset>11</offset>
+  <length>3</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/css/main.css</file>
+  <line>737</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/css/main.css" />
+  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
+  <hints />
+  <description>Selector ahead is never used</description>
+  <highlighted_element>.ahead</highlighted_element>
+  <language>CSS</language>
+  <offset>10</offset>
+  <length>6</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/css/main.css</file>
+  <line>741</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/css/main.css" />
+  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
+  <hints />
+  <description>Selector star is never used</description>
+  <highlighted_element>.star</highlighted_element>
+  <language>CSS</language>
+  <offset>11</offset>
+  <length>5</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/css/main.css</file>
+  <line>825</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/css/main.css" />
+  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
+  <hints />
+  <description>Selector me is never used</description>
+  <highlighted_element>.me</highlighted_element>
+  <language>CSS</language>
+  <offset>10</offset>
+  <length>3</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/css/main.css</file>
+  <line>833</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/css/main.css" />
+  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
+  <hints />
+  <description>Selector tier-dot is never used</description>
+  <highlighted_element>.tier-dot</highlighted_element>
+  <language>CSS</language>
+  <offset>11</offset>
+  <length>9</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/css/main.css</file>
+  <line>871</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/css/main.css" />
+  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
+  <hints />
+  <description>Selector d-row is never used</description>
+  <highlighted_element>.d-row</highlighted_element>
+  <language>CSS</language>
+  <offset>0</offset>
+  <length>6</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/css/main.css</file>
+  <line>883</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/css/main.css" />
+  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
+  <hints />
+  <description>Selector d-rank is never used</description>
+  <highlighted_element>.d-rank</highlighted_element>
+  <language>CSS</language>
+  <offset>7</offset>
+  <length>7</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/css/main.css</file>
+  <line>888</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/css/main.css" />
+  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
+  <hints />
+  <description>Selector d-row is never used</description>
+  <highlighted_element>.d-row</highlighted_element>
+  <language>CSS</language>
+  <offset>0</offset>
+  <length>6</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/css/main.css</file>
+  <line>889</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/css/main.css" />
+  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
+  <hints />
+  <description>Selector d-rank is never used</description>
+  <highlighted_element>.d-rank</highlighted_element>
+  <language>CSS</language>
+  <offset>14</offset>
+  <length>7</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/css/main.css</file>
+  <line>890</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/css/main.css" />
+  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
+  <hints />
+  <description>Selector d-row is never used</description>
+  <highlighted_element>.d-row</highlighted_element>
+  <language>CSS</language>
+  <offset>0</offset>
+  <length>6</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/css/main.css</file>
+  <line>935</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/css/main.css" />
+  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
+  <hints />
+  <description>Selector show is never used</description>
+  <highlighted_element>.show</highlighted_element>
+  <language>CSS</language>
+  <offset>14</offset>
+  <length>5</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/css/main.css</file>
+  <line>1006</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/css/main.css" />
+  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
+  <hints />
+  <description>Selector filled is never used</description>
+  <highlighted_element>.filled</highlighted_element>
+  <language>CSS</language>
+  <offset>10</offset>
+  <length>7</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/css/main.css</file>
+  <line>1074</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/css/main.css" />
+  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
+  <hints />
+  <description>Selector show is never used</description>
+  <highlighted_element>.show</highlighted_element>
+  <language>CSS</language>
+  <offset>6</offset>
+  <length>5</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/css/main.css</file>
+  <line>1097</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/css/main.css" />
+  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
+  <hints />
+  <description>Selector d-row is never used</description>
+  <highlighted_element>.d-row</highlighted_element>
+  <language>CSS</language>
+  <offset>2</offset>
+  <length>6</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/css/main.css</file>
+  <line>1155</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/css/main.css" />
+  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
+  <hints />
+  <description>Selector hs-win is never used</description>
+  <highlighted_element>.hs-win</highlighted_element>
+  <language>CSS</language>
+  <offset>15</offset>
+  <length>7</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/css/main.css</file>
+  <line>1172</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/css/main.css" />
+  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
+  <hints />
+  <description>Selector hs-k is never used</description>
+  <highlighted_element>.hs-k</highlighted_element>
+  <language>CSS</language>
+  <offset>16</offset>
+  <length>5</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/css/main.css</file>
+  <line>1173</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/css/main.css" />
+  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
+  <hints />
+  <description>Selector hs-k is never used</description>
+  <highlighted_element>.hs-k</highlighted_element>
+  <language>CSS</language>
+  <offset>19</offset>
+  <length>5</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/css/main.css</file>
+  <line>1174</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/css/main.css" />
+  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
+  <hints />
+  <description>Selector hs-row is never used</description>
+  <highlighted_element>.hs-row</highlighted_element>
+  <language>CSS</language>
+  <offset>16</offset>
+  <length>7</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/css/main.css</file>
+  <line>1175</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/css/main.css" />
+  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
+  <hints />
+  <description>Selector hs-p is never used</description>
+  <highlighted_element>.hs-p</highlighted_element>
+  <language>CSS</language>
+  <offset>16</offset>
+  <length>5</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/css/main.css</file>
+  <line>1177</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/css/main.css" />
+  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
+  <hints />
+  <description>Selector hs-p is never used</description>
+  <highlighted_element>.hs-p</highlighted_element>
+  <language>CSS</language>
+  <offset>16</offset>
+  <length>5</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/css/main.css</file>
+  <line>1177</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/css/main.css" />
+  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
+  <hints />
+  <description>Selector win is never used</description>
+  <highlighted_element>.win</highlighted_element>
+  <language>CSS</language>
+  <offset>21</offset>
+  <length>4</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/css/main.css</file>
+  <line>1178</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/css/main.css" />
+  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
+  <hints />
+  <description>Selector hs-score is never used</description>
+  <highlighted_element>.hs-score</highlighted_element>
+  <language>CSS</language>
+  <offset>16</offset>
+  <length>9</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/css/main.css</file>
+  <line>1179</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/css/main.css" />
+  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
+  <hints />
+  <description>Selector hs-tip is never used</description>
+  <highlighted_element>.hs-tip</highlighted_element>
+  <language>CSS</language>
+  <offset>16</offset>
+  <length>7</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/css/main.css</file>
+  <line>1180</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/css/main.css" />
+  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
+  <hints />
+  <description>Selector hs-btn is never used</description>
+  <highlighted_element>.hs-btn</highlighted_element>
+  <language>CSS</language>
+  <offset>16</offset>
+  <length>7</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/css/main.css</file>
+  <line>1181</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/css/main.css" />
+  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
+  <hints />
+  <description>Selector hs-duel is never used</description>
+  <highlighted_element>.hs-duel</highlighted_element>
+  <language>CSS</language>
+  <offset>16</offset>
+  <length>8</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/css/main.css</file>
+  <line>1182</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/css/main.css" />
+  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
+  <hints />
+  <description>Selector hs-vs is never used</description>
+  <highlighted_element>.hs-vs</highlighted_element>
+  <language>CSS</language>
+  <offset>16</offset>
+  <length>6</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/css/main.css</file>
+  <line>1183</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/css/main.css" />
+  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
+  <hints />
+  <description>Selector hs-verdict is never used</description>
+  <highlighted_element>.hs-verdict</highlighted_element>
+  <language>CSS</language>
+  <offset>16</offset>
+  <length>11</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/video/slides/card_stage.html</file>
+  <line>27</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/video/slides/card_stage.html" />
+  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
+  <hints />
+  <description>Selector green is never used</description>
+  <highlighted_element>.green</highlighted_element>
+  <language>CSS</language>
+  <offset>77</offset>
+  <length>6</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/video/slides/end.html</file>
+  <line>26</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/video/slides/end.html" />
+  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
+  <hints />
+  <description>Selector kicker is never used</description>
+  <highlighted_element>.kicker</highlighted_element>
+  <language>CSS</language>
+  <offset>0</offset>
+  <length>7</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/video/slides/end.html</file>
+  <line>27</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/video/slides/end.html" />
+  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
+  <hints />
+  <description>Selector green is never used</description>
+  <highlighted_element>.green</highlighted_element>
+  <language>CSS</language>
+  <offset>77</offset>
+  <length>6</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/video/slides/mobile_bg.html</file>
+  <line>27</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/video/slides/mobile_bg.html" />
+  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
+  <hints />
+  <description>Selector green is never used</description>
+  <highlighted_element>.green</highlighted_element>
+  <language>CSS</language>
+  <offset>77</offset>
+  <length>6</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/video/slides/title.html</file>
+  <line>27</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/video/slides/title.html" />
+  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
+  <hints />
+  <description>Selector cyan is never used</description>
+  <highlighted_element>.cyan</highlighted_element>
+  <language>CSS</language>
+  <offset>25</offset>
+  <length>5</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/video/slides/title.html</file>
+  <line>27</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/video/slides/title.html" />
+  <problem_class id="CssUnusedSymbol" severity="WARNING" attribute_key="NOT_USED_ELEMENT_ATTRIBUTES">Unused selector</problem_class>
+  <hints />
+  <description>Selector green is never used</description>
+  <highlighted_element>.green</highlighted_element>
+  <language>CSS</language>
+  <offset>77</offset>
+  <length>6</length>
+</problem></problems>

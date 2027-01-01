@@ -1,0 +1,14 @@
+<problems is_local_tool="true">
+<problem>
+  <file>file://$PROJECT_DIR$/js/app.js</file>
+  <line>377</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/js/app.js" />
+  <problem_class id="JSObjectNullOrUndefined" severity="WARNING" attribute_key="WARNING_ATTRIBUTES">Object is 'null' or 'undefined'</problem_class>
+  <description>ghostEntry is possibly null</description>
+  <highlighted_element>ghostEntry</highlighted_element>
+  <language>ECMAScript 6</language>
+  <offset>37</offset>
+  <length>10</length>
+</problem>
+</problems>

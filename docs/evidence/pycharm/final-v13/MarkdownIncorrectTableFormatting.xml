@@ -1,0 +1,394 @@
+<problems is_local_tool="true">
+<problem>
+  <file>file://$PROJECT_DIR$/README.md</file>
+  <line>15</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/README.md" />
+  <problem_class id="MarkdownIncorrectTableFormatting" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Incorrect table formatting</problem_class>
+  <description>Table is not correctly formatted</description>
+  <highlighted_element>| Daily Seed + Ghost Duel (v1.1) | QR take-home share card (v1.1) | Attract auto-play demo (v1.1) | ...</highlighted_element>
+  <language>Markdown</language>
+  <offset>0</offset>
+  <length>279</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/README.md</file>
+  <line>19</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/README.md" />
+  <problem_class id="MarkdownIncorrectTableFormatting" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Incorrect table formatting</problem_class>
+  <description>Table is not correctly formatted</description>
+  <highlighted_element>| 2P Hotseat — P1 locked, pass the device (v1.2) | 2P Hotseat — final verdict (v1.2) | 16:9 TV mode ...</highlighted_element>
+  <language>Markdown</language>
+  <offset>0</offset>
+  <length>340</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/README.md</file>
+  <line>23</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/README.md" />
+  <problem_class id="MarkdownIncorrectTableFormatting" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Incorrect table formatting</problem_class>
+  <description>Table is not correctly formatted</description>
+  <highlighted_element>| Booth soak test — SOAK PASS in Settings (v1.3) | Live telemetry line on the result screen (v1.3) |...</highlighted_element>
+  <language>Markdown</language>
+  <offset>0</offset>
+  <length>226</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/README.md</file>
+  <line>39</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/README.md" />
+  <problem_class id="MarkdownIncorrectTableFormatting" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Incorrect table formatting</problem_class>
+  <description>Table is not correctly formatted</description>
+  <highlighted_element>| File (in the workspace `video/` folder — media files are not committed to Git) | Spec | |---|---| ...</highlighted_element>
+  <language>Markdown</language>
+  <offset>0</offset>
+  <length>470</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/README.md</file>
+  <line>47</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/README.md" />
+  <problem_class id="MarkdownIncorrectTableFormatting" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Incorrect table formatting</problem_class>
+  <description>Table is not correctly formatted</description>
+  <highlighted_element>| FLICK (aim) | REACT (speed) | STEAL (timing) | Result | |---|---|---|---| | ![FLICK](docs/screensh...</highlighted_element>
+  <language>Markdown</language>
+  <offset>0</offset>
+  <length>283</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/README.md</file>
+  <line>59</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/README.md" />
+  <problem_class id="MarkdownIncorrectTableFormatting" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Incorrect table formatting</problem_class>
+  <description>Table is not correctly formatted</description>
+  <highlighted_element>| # | Mode | Skill | Length | How it plays | Max per hit / rep | |---|---|---|---|---|---| | 01 | **...</highlighted_element>
+  <language>Markdown</language>
+  <offset>0</offset>
+  <length>1066</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/README.md</file>
+  <line>71</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/README.md" />
+  <problem_class id="MarkdownIncorrectTableFormatting" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Incorrect table formatting</problem_class>
+  <description>Table is not correctly formatted</description>
+  <highlighted_element>| Tier | Score | Calibrated against (scripted players, 24 seeded runs each) | |---|---|---| | D · RO...</highlighted_element>
+  <language>Markdown</language>
+  <offset>0</offset>
+  <length>541</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/README.md</file>
+  <line>133</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/README.md" />
+  <problem_class id="MarkdownIncorrectTableFormatting" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Incorrect table formatting</problem_class>
+  <description>Table is not correctly formatted</description>
+  <highlighted_element>| Suite | Command | What it covers | Result | |---|---|---|---| | Unit tests (in-browser) | open `/t...</highlighted_element>
+  <language>Markdown</language>
+  <offset>0</offset>
+  <length>3489</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/docs/WIN_ANALYSIS.md</file>
+  <line>31</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/docs/WIN_ANALYSIS.md" />
+  <problem_class id="MarkdownIncorrectTableFormatting" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Incorrect table formatting</problem_class>
+  <description>Table is not correctly formatted</description>
+  <highlighted_element>| # | 기준 | 원문 질문 | |---|---|---| | 1 | **Technological Implementation** | *How thoroughly and skillf...</highlighted_element>
+  <language>Markdown</language>
+  <offset>0</offset>
+  <length>918</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/docs/WIN_ANALYSIS.md</file>
+  <line>49</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/docs/WIN_ANALYSIS.md" />
+  <problem_class id="MarkdownIncorrectTableFormatting" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Incorrect table formatting</problem_class>
+  <description>Table is not correctly formatted</description>
+  <highlighted_element>| 항목 | 값 | |---|---| | 등록·제출 | 2026-11-17 ~ **2027-01-12 11:00 PT = 2027-01-13 04:00 KST** | | 참가자 |...</highlighted_element>
+  <language>Markdown</language>
+  <offset>0</offset>
+  <length>439</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/docs/WIN_ANALYSIS.md</file>
+  <line>63</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/docs/WIN_ANALYSIS.md" />
+  <problem_class id="MarkdownIncorrectTableFormatting" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Incorrect table formatting</problem_class>
+  <description>Table is not correctly formatted</description>
+  <highlighted_element>| # | 출품 | 한 줄 요지 | JetBrains 증빙(자기 서술) | 차별점·부스 기능 | 위협도 | |---|---|---|---|---|---| | 1 | **Skylin...</highlighted_element>
+  <language>Markdown</language>
+  <offset>0</offset>
+  <length>3785</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/docs/WIN_ANALYSIS.md</file>
+  <line>97</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/docs/WIN_ANALYSIS.md" />
+  <problem_class id="MarkdownIncorrectTableFormatting" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Incorrect table formatting</problem_class>
+  <description>Table is not correctly formatted</description>
+  <highlighted_element>| # | 기준 | 현재 점수 | 근거(실측·증빙) | 감점 요인(치명도) | 표본 최상위 추정 | |---|---|---:|---|---|---:| | 1 | **Technolo...</highlighted_element>
+  <language>Markdown</language>
+  <offset>0</offset>
+  <length>2071</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/docs/WIN_ANALYSIS.md</file>
+  <line>117</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/docs/WIN_ANALYSIS.md" />
+  <problem_class id="MarkdownIncorrectTableFormatting" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Incorrect table formatting</problem_class>
+  <description>Table is not correctly formatted</description>
+  <highlighted_element>| | 내용 | |---|---| | **강점** | ① 한 런에 **세 가지 다른 스킬 축**(에임/반응/타이밍) — 단조로움 방지·3막 구조(20초+5시행+6회) ② 점수식이 ...</highlighted_element>
+  <language>Markdown</language>
+  <offset>0</offset>
+  <length>569</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/docs/WIN_ANALYSIS.md</file>
+  <line>124</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/docs/WIN_ANALYSIS.md" />
+  <problem_class id="MarkdownIncorrectTableFormatting" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Incorrect table formatting</problem_class>
+  <description>Table is not correctly formatted</description>
+  <highlighted_element>| | 내용 | |---|---| | **강점** | 파티클·충격파 링·플로팅 점수·스트릭 배율 칩(전용 레인)·화면 흔들림·골드 PERFECT 펄스·GO 플래시·스캔 링·미스 색...</highlighted_element>
+  <language>Markdown</language>
+  <offset>0</offset>
+  <length>510</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/docs/WIN_ANALYSIS.md</file>
+  <line>131</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/docs/WIN_ANALYSIS.md" />
+  <problem_class id="MarkdownIncorrectTableFormatting" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Incorrect table formatting</problem_class>
+  <description>Table is not correctly formatted</description>
+  <highlighted_element>| | 내용 | |---|---| | **강점** | ① **오프라인 100% + PWA 설치** ② **2번째 모니터 부스 디스플레이(?display=1)**: Top10 + &quot;...</highlighted_element>
+  <language>Markdown</language>
+  <offset>0</offset>
+  <length>789</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/docs/WIN_ANALYSIS.md</file>
+  <line>138</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/docs/WIN_ANALYSIS.md" />
+  <problem_class id="MarkdownIncorrectTableFormatting" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Incorrect table formatting</problem_class>
+  <description>Table is not correctly formatted</description>
+  <highlighted_element>| | 내용 | |---|---| | **강점** | 정직하고 구체적: PyCharm Community 2025.3(무료·Apache-2.0) headless inspection ...</highlighted_element>
+  <language>Markdown</language>
+  <offset>0</offset>
+  <length>1527</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/docs/WIN_ANALYSIS.md</file>
+  <line>145</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/docs/WIN_ANALYSIS.md" />
+  <problem_class id="MarkdownIncorrectTableFormatting" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Incorrect table formatting</problem_class>
+  <description>Table is not correctly formatted</description>
+  <highlighted_element>| | 내용 | |---|---| | **강점** | 스토리보드 완성도 높음(타임코드·내레이션·샷리스트·녹화 팁·YouTube 설명문), 라이브 사이트·실기기(데스크톱+390px ...</highlighted_element>
+  <language>Markdown</language>
+  <offset>0</offset>
+  <length>886</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/docs/WIN_ANALYSIS.md</file>
+  <line>158</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/docs/WIN_ANALYSIS.md" />
+  <problem_class id="MarkdownIncorrectTableFormatting" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Incorrect table formatting</problem_class>
+  <description>Table is not correctly formatted</description>
+  <highlighted_element>| 순위 | 작업 | 겨냥 기준 | 구체안 | 비용 | 예상 소요 | 필요 권한/의존 | |---|---|---|---|---|---|---| | P0-1 | **데모 영상 제작·...</highlighted_element>
+  <language>Markdown</language>
+  <offset>0</offset>
+  <length>1421</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/docs/WIN_ANALYSIS.md</file>
+  <line>166</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/docs/WIN_ANALYSIS.md" />
+  <problem_class id="MarkdownIncorrectTableFormatting" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Incorrect table formatting</problem_class>
+  <description>Table is not correctly formatted</description>
+  <highlighted_element>| 작업 | 겨냥 | 효과 | |---|---|---| | **QR 테이크홈 스킬 카드**(오프라인 QR 생성, 카드 결과를 URL fragment로 인코딩) | Design(2)...</highlighted_element>
+  <language>Markdown</language>
+  <offset>0</offset>
+  <length>722</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/docs/WIN_ANALYSIS.md</file>
+  <line>189</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/docs/WIN_ANALYSIS.md" />
+  <problem_class id="MarkdownIncorrectTableFormatting" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Incorrect table formatting</problem_class>
+  <description>Table is not correctly formatted</description>
+  <highlighted_element>| 시나리오 | Tech Impl | Design | Impact | Idea | Presentation | 평균 | 판정 | |---|---:|---:|---:|---:|---:...</highlighted_element>
+  <language>Markdown</language>
+  <offset>0</offset>
+  <length>590</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/docs/JETBRAINS_EVIDENCE.md</file>
+  <line>7</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/docs/JETBRAINS_EVIDENCE.md" />
+  <problem_class id="MarkdownIncorrectTableFormatting" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Incorrect table formatting</problem_class>
+  <description>Table is not correctly formatted</description>
+  <highlighted_element>| Item | Value | |---|---| | Product | **PyCharm Community Edition** (`productCode: PY`, name `PyCha...</highlighted_element>
+  <language>Markdown</language>
+  <offset>0</offset>
+  <length>939</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/docs/JETBRAINS_EVIDENCE.md</file>
+  <line>67</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/docs/JETBRAINS_EVIDENCE.md" />
+  <problem_class id="MarkdownIncorrectTableFormatting" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Incorrect table formatting</problem_class>
+  <description>Table is not correctly formatted</description>
+  <highlighted_element>| Inspection | Run 1 · before (built-in default profile) | Run 2 · after first cleanup (audit profil...</highlighted_element>
+  <language>Markdown</language>
+  <offset>0</offset>
+  <length>1314</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/docs/JETBRAINS_EVIDENCE.md</file>
+  <line>101</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/docs/JETBRAINS_EVIDENCE.md" />
+  <problem_class id="MarkdownIncorrectTableFormatting" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Incorrect table formatting</problem_class>
+  <description>Table is not correctly formatted</description>
+  <highlighted_element>| Inspection | v1.0.1 final | v1.1 final | Why it changed | |---|---:|---:|---| | `CssNoGenericFontN...</highlighted_element>
+  <language>Markdown</language>
+  <offset>0</offset>
+  <length>927</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/docs/JETBRAINS_EVIDENCE.md</file>
+  <line>119</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/docs/JETBRAINS_EVIDENCE.md" />
+  <problem_class id="MarkdownIncorrectTableFormatting" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Incorrect table formatting</problem_class>
+  <description>Table is not correctly formatted</description>
+  <highlighted_element>| Inspection | Finding (before) | Fix | |---|---|---| | `JSUnusedLocalSymbols` (4→0) | unused `near(...</highlighted_element>
+  <language>Markdown</language>
+  <offset>0</offset>
+  <length>1813</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/docs/JETBRAINS_EVIDENCE.md</file>
+  <line>135</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/docs/JETBRAINS_EVIDENCE.md" />
+  <problem_class id="MarkdownIncorrectTableFormatting" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Incorrect table formatting</problem_class>
+  <description>Table is not correctly formatted</description>
+  <highlighted_element>| Finding | Count | Explanation | |---|---:|---| | `JSUnresolvedReference` | 141 | `els.arena_overla...</highlighted_element>
+  <language>Markdown</language>
+  <offset>0</offset>
+  <length>1237</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/docs/JETBRAINS_EVIDENCE.md</file>
+  <line>156</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/docs/JETBRAINS_EVIDENCE.md" />
+  <problem_class id="MarkdownIncorrectTableFormatting" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Incorrect table formatting</problem_class>
+  <description>Table is not correctly formatted</description>
+  <highlighted_element>| Time (KST, 2026-12-30) | Event | |---|---| | 19:27 | PyCharm Community 2025.3 downloaded from JetB...</highlighted_element>
+  <language>Markdown</language>
+  <offset>0</offset>
+  <length>959</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/docs/AI_SHOWCASE.md</file>
+  <line>41</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/docs/AI_SHOWCASE.md" />
+  <problem_class id="MarkdownIncorrectTableFormatting" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Incorrect table formatting</problem_class>
+  <description>Table is not correctly formatted</description>
+  <highlighted_element>| Metric | Value | |---|---:| | Source code + tests + docs | ~7,700 lines across 26 source/test file...</highlighted_element>
+  <language>Markdown</language>
+  <offset>0</offset>
+  <length>540</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/docs/POLISH_20261231_v1.2.md</file>
+  <line>16</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/docs/POLISH_20261231_v1.2.md" />
+  <problem_class id="MarkdownIncorrectTableFormatting" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Incorrect table formatting</problem_class>
+  <description>Table is not correctly formatted</description>
+  <highlighted_element>| | 전 (v1.1) | 후 (v1.2) | |---|---|---| | 2인 대전 | 없음 | **2P HOTSEAT** (js/hotseat.js + app.js 핫시트 상태...</highlighted_element>
+  <language>Markdown</language>
+  <offset>0</offset>
+  <length>657</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/docs/POLISH_20261231_v1.2.md</file>
+  <line>24</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/docs/POLISH_20261231_v1.2.md" />
+  <problem_class id="MarkdownIncorrectTableFormatting" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Incorrect table formatting</problem_class>
+  <description>Table is not correctly formatted</description>
+  <highlighted_element>| 기준 | 전 (v1.1) | 후 (v1.2) | |---|---:|---:| | Technological Implementation | 6.0 | 6.0 (JetBrains 깊...</highlighted_element>
+  <language>Markdown</language>
+  <offset>0</offset>
+  <length>277</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/docs/FIELD_TEST.md</file>
+  <line>24</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/docs/FIELD_TEST.md" />
+  <problem_class id="MarkdownIncorrectTableFormatting" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Incorrect table formatting</problem_class>
+  <description>Table is not correctly formatted</description>
+  <highlighted_element>| Metric | Definition (in `js/telemetry.js`, sampled on every real run) | |---|---| | **FPS AVG** | ...</highlighted_element>
+  <language>Markdown</language>
+  <offset>0</offset>
+  <length>1155</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/docs/FIELD_TEST.md</file>
+  <line>35</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/docs/FIELD_TEST.md" />
+  <problem_class id="MarkdownIncorrectTableFormatting" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Incorrect table formatting</problem_class>
+  <description>Table is not correctly formatted</description>
+  <highlighted_element>| Bench | Viewport | Input | Score (tier) | Run | Frames | FPS avg | FPS p1 | Worst frame | Jank &gt;25...</highlighted_element>
+  <language>Markdown</language>
+  <offset>0</offset>
+  <length>759</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/docs/FIELD_TEST.md</file>
+  <line>63</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/docs/FIELD_TEST.md" />
+  <problem_class id="MarkdownIncorrectTableFormatting" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Incorrect table formatting</problem_class>
+  <description>Table is not correctly formatted</description>
+  <highlighted_element>| Metric | Value | |---|---:| | Runs requested / completed | **500 / 500** | | Replays matching the ...</highlighted_element>
+  <language>Markdown</language>
+  <offset>0</offset>
+  <length>620</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/docs/FIELD_TEST.md</file>
+  <line>81</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/docs/FIELD_TEST.md" />
+  <problem_class id="MarkdownIncorrectTableFormatting" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Incorrect table formatting</problem_class>
+  <description>Table is not correctly formatted</description>
+  <highlighted_element>| Flow | Result | |---|---| | `tests/e2e.py --url https://pinuna.github.io/cloud9-reflex-arena/` (v1...</highlighted_element>
+  <language>Markdown</language>
+  <offset>0</offset>
+  <length>522</length>
+</problem>
+<problem>
+  <file>file://$PROJECT_DIR$/docs/DEMO_VIDEO_SCRIPT.md</file>
+  <line>8</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/docs/DEMO_VIDEO_SCRIPT.md" />
+  <problem_class id="MarkdownIncorrectTableFormatting" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Incorrect table formatting</problem_class>
+  <description>Table is not correctly formatted</description>
+  <highlighted_element>| File | What | Spec | |---|---|---| | `cloud9-reflex-arena-demo-master.mp4` | original master | 192...</highlighted_element>
+  <language>Markdown</language>
+  <offset>0</offset>
+  <length>1108</length>
+</problem><problem>
+  <file>file://$PROJECT_DIR$/docs/DEMO_VIDEO_SCRIPT.md</file>
+  <line>25</line>
+  <module>cloud9-reflex-arena</module>
+  <entry_point TYPE="file" FQNAME="file://$PROJECT_DIR$/docs/DEMO_VIDEO_SCRIPT.md" />
+  <problem_class id="MarkdownIncorrectTableFormatting" severity="WEAK WARNING" attribute_key="INFO_ATTRIBUTES">Incorrect table formatting</problem_class>
+  <description>Table is not correctly formatted</description>
+  <highlighted_element>| Time | Picture (live recording / slide) | Voice-over (English, also on-screen subtitle) | |---|---...</highlighted_element>
+  <language>Markdown</language>
+  <offset>0</offset>
+  <length>3723</length>
+</problem>
+</problems>

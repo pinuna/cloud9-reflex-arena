@@ -1,0 +1,324 @@
+{
+  "base": "https://pinuna.github.io/cloud9-reflex-arena",
+  "when": "2027-01-01 13:51:21",
+  "checks": [
+    {
+      "name": "v1.1: daily seed is shown on the attract screen",
+      "ok": true,
+      "detail": "seed 4195165999"
+    },
+    {
+      "name": "v1.1: no ghost before anyone plays today's course",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "v1.1: daily seed toggle switches OFF",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "v1.1: daily seed toggle switches back ON",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "v1.1: on-screen initials keypad has 26 letter keys",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "v1.1: initials keypad fills the 3 slots",
+      "ok": true,
+      "detail": "['A', 'C', 'E']"
+    },
+    {
+      "name": "v1.1: initials OK sets the player tag",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "v1.1: attract shows today's ghost to beat",
+      "ok": true,
+      "detail": "GHOST RVL · 9,628 TO BEAT"
+    },
+    {
+      "name": "v1.1: default run uses today's daily seed",
+      "ok": true,
+      "detail": "seed 4195165999"
+    },
+    {
+      "name": "v1.1: Ghost Duel HUD shows the ghost tag",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "v1.1: ghost replay advances alongside the live engine",
+      "ok": true,
+      "detail": "{'tag': 'RVL', 'score': 58, 'entryScore': 9628, 'label': 'GHOST'}"
+    },
+    {
+      "name": "v1.1: live delta chip shows ahead/behind",
+      "ok": true,
+      "detail": "-58"
+    },
+    {
+      "name": "v1.1: player hits score while the ghost keeps racing (live delta)",
+      "ok": true,
+      "detail": "hits 3 · you 191 · ghost 119 · delta +72"
+    },
+    {
+      "name": "v1.1: idle attract starts the auto-play demo after ~5 s",
+      "ok": true,
+      "detail": "after 5.0s · {'running': True, 't': 1510.5999999996275, 'phase': 'flick', 'score': 125, 'seed': 4195165999}"
+    },
+    {
+      "name": "v1.1: auto-play demo overlay covers the viewport",
+      "ok": true,
+      "detail": "{'x': 0, 'y': 0, 'width': 1440, 'height': 900}"
+    },
+    {
+      "name": "v1.1: touching the demo returns to the attract menu",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "v1.1: share-card URL carries seed + tag + score",
+      "ok": true,
+      "detail": "https://pinuna.github.io/cloud9-reflex-arena/?seed=2819473021&tag=ACE&score=12500"
+    },
+    {
+      "name": "v1.1: QR code embedded in the share card decodes to the link",
+      "ok": true,
+      "detail": "https://pinuna.github.io/cloud9-reflex-arena/?seed=2819473021&tag=ACE&score=1250"
+    },
+    {
+      "name": "v1.1: challenge link shows the challenge banner on attract",
+      "ok": true,
+      "detail": "CHALLENGE LINK ACE SCORED 12,345 ON THIS COURSE — BEAT IT ▸"
+    },
+    {
+      "name": "v1.1: challenge link starts the challenger's course with its ghost",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "v1.2: ?tv=1 turns on the 16:9 TV layout",
+      "ok": true,
+      "detail": "1.3.0 {'on': True, 'saved': True, 'docH': 1080, 'inH': 1080, 'docW': 1920, 'inW': 1920, 'mainFits': True, 'titlePx': 218.88}"
+    },
+    {
+      "name": "v1.2: TV attract fits 1920×1080 with no scroll",
+      "ok": true,
+      "detail": "{'on': True, 'saved': True, 'docH': 1080, 'inH': 1080, 'docW': 1920, 'inW': 1920, 'mainFits': True, 'titlePx': 218.88}"
+    },
+    {
+      "name": "v1.2: TV attract headline is scaled up for the booth monitor",
+      "ok": true,
+      "detail": "218.88px"
+    },
+    {
+      "name": "v1.2: settings shows the 16:9 TV mode toggle ON",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "v1.2: TV mode toggle switches OFF",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "v1.2: TV mode toggle switches back ON (footer button agrees)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "v1.2: TV game arena is bigger (>= 900 px) and fits the 1080 px screen",
+      "ok": true,
+      "detail": "{'w': 908, 'h': 908, 'bottom': 1027, 'inH': 1080, 'docW': 1920, 'inW': 1920}"
+    },
+    {
+      "name": "v1.2: 2P Hotseat starts OFF",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "v1.2: 2P Hotseat toggle turns ON and explains the hand-off",
+      "ok": true,
+      "detail": "2P HOTSEAT P1 PLAYS FIRST — THEN P2 RACES P1’S RUN ON THE SAME COURSE"
+    },
+    {
+      "name": "v1.2: hotseat player 1 runs clean — no ghost on the course",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "v1.2: P1 result locks player 1 and shows the hand-off banner",
+      "ok": true,
+      "detail": "2P HOTSEAT · PLAYER 1 LOCKED P1 ACE 13,269 PASS THE DEVICE TO PLAYER 2 — SAME COURSE · P1'S RUN BECOMES THE GHOST TO BEAT PLAYER 2 ▸ SAME CO"
+    },
+    {
+      "name": "v1.2: P1 result holds the auto-reset and offers PLAYER 2",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "v1.2: hand-off banner holds (no auto-reset while waiting for player 2)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "v1.2: PLAYER 2 runs the same seed with P1's run as the ghost",
+      "ok": true,
+      "detail": "seed 4195165999 vs 4195165999 · ghost {'tag': 'ACE', 'score': 0, 'entryScore': 13269, 'label': 'PLAYER 1'}"
+    },
+    {
+      "name": "v1.2: the ghost chip is relabelled PLAYER 1 for the duel",
+      "ok": true,
+      "detail": "PLAYER 1 ACE 0"
+    },
+    {
+      "name": "v1.2: player 1's ghost replay advances beside player 2",
+      "ok": true,
+      "detail": "{'tag': 'ACE', 'score': 66, 'entryScore': 13269, 'label': 'PLAYER 1'}"
+    },
+    {
+      "name": "v1.2: final banner compares P1 and P2 and names the winner",
+      "ok": true,
+      "detail": "2P HOTSEAT · FINAL P1 ACE 13,269 VS P2 13,318 PLAYER 2 WINS · +49"
+    },
+    {
+      "name": "v1.2: verdict matches the two stored scores",
+      "ok": true,
+      "detail": "P1 13269 vs P2 13318 → PLAYER 2 WINS · +49"
+    },
+    {
+      "name": "v1.2: P2 result shows the VS PLAYER 1 line and restores the auto-reset",
+      "ok": true,
+      "detail": "VS PLAYER 1 ACE 13,269 → PLAYER 1 BEATEN · +49 ★"
+    },
+    {
+      "name": "v1.2: TV board lists both hotseat runs and fits 1920×1080",
+      "ok": true,
+      "detail": "{'docH': 1080, 'inH': 1080, 'docW': 1920, 'inW': 1920, 'rows': 2}"
+    },
+    {
+      "name": "v1.2: attract keeps the last duel result in the hotseat line",
+      "ok": true,
+      "detail": "LAST DUEL P1 ACE 13,269 · P2 13,318 → PLAYER 2 WINS · +49"
+    },
+    {
+      "name": "v1.2: 2P Hotseat toggles back OFF and hides its line",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "v1.2: hotseat OFF restores the normal daily Ghost Duel",
+      "ok": true,
+      "detail": "{'tag': 'P2', 'score': 0, 'entryScore': 13318, 'label': 'GHOST'}"
+    },
+    {
+      "name": "v1.3: app reports version 1.3.x",
+      "ok": true,
+      "detail": "1.3.0"
+    },
+    {
+      "name": "v1.3: operator settings offers the booth soak test",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "v1.3: no soak report is shown before the first run",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "v1.3: soak test runs 500 consecutive bot runs through the real engine",
+      "ok": true,
+      "detail": "500/500 completed, 0 errors"
+    },
+    {
+      "name": "v1.3: every soak run's replay reproduces its score",
+      "ok": true,
+      "detail": "500/500 replay-verified"
+    },
+    {
+      "name": "v1.3: soak report is shown on screen as SOAK PASS",
+      "ok": true,
+      "detail": "SOAK PASS · 500/500 RUNS COMPLETED · 500/500 REPLAYS MATCH · 0 ERRORS · 0.16 ms/RUN · SCORE 6078–14476 (AVG 10778)"
+    },
+    {
+      "name": "v1.3: soak report includes score range/avg and ms per run",
+      "ok": true,
+      "detail": "score 6078–14476 avg 10778 · 0.16 ms/run · 0.16s wall"
+    },
+    {
+      "name": "v1.3: soak report is persisted in localStorage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "v1.3: the last soak report returns after a reload",
+      "ok": true,
+      "detail": "SOAK PASS · 500/500 RUNS COMPLETED · 500/500 REPLAYS MATCH · 0 ERRORS · 0.16 ms/RUN · SCORE 6078–14476 (AVG 10778)"
+    },
+    {
+      "name": "v1.3: __CRA__.runSoak(opts) returns a verified report",
+      "ok": true,
+      "detail": "{'runs': 6, 'completed': 6, 'deterministic': 6, 'errors': 0, 'pass': True}"
+    }
+  ],
+  "errors": [],
+  "screenshots": [
+    "01b-attract-v11.png",
+    "02b-game-ghost-duel.png",
+    "04b-attract-demo.png",
+    "01c-attract-tv-1920x1080.png",
+    "02c-game-tv-1920x1080.png",
+    "01d-attract-tv-hotseat-1920x1080.png",
+    "03b-result-hotseat-p1-locked.png",
+    "02d-game-hotseat-p2-vs-player1.png",
+    "03c-result-hotseat-final.png",
+    "07b-board-tv-1920x1080.png",
+    "17-settings-soak-test.png"
+  ],
+  "v11": {
+    "ghost": {
+      "seed": 4195165999,
+      "score": 9628,
+      "inputs": 47
+    },
+    "idle_wait": 5.01
+  },
+  "v12": {
+    "p1": 13269,
+    "p2": 13318,
+    "verdict": "PLAYER 2 WINS · +49",
+    "tv_arena": 908,
+    "title_px": 218.88
+  },
+  "v13": {
+    "soak": {
+      "runs": 500,
+      "completed": 500,
+      "deterministic": 500,
+      "errors": 0,
+      "avgMsPerRun": 0.16,
+      "scoreMin": 6078,
+      "scoreMax": 14476,
+      "scoreAvg": 10778,
+      "tiers": {
+        "S": 184,
+        "B": 124,
+        "A": 113,
+        "S+": 79
+      },
+      "wallSecs": 0.16
+    }
+  },
+  "summary": {
+    "passed": 53,
+    "failed": 0,
+    "console_errors": 0
+  }
+}
