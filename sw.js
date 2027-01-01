@@ -2,7 +2,7 @@
    Booth-ready offline play: network-first with a 1.5 s head start, then the
    cached app shell. Bump CACHE_VERSION when shipping new assets. */
 
-const CACHE_VERSION = 'cra-v1.2.0';
+const CACHE_VERSION = 'cra-v1.3.0';
 
 const APP_SHELL = [
   './',
@@ -21,6 +21,7 @@ const APP_SHELL = [
   './js/ghost.js',
   './js/demo.js',
   './js/hotseat.js',
+  './js/telemetry.js',
   './assets/logo.svg',
   './assets/favicon.svg',
   './assets/icon-192.png',

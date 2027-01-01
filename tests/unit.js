@@ -11,6 +11,7 @@ import {
   dailySeed, isDailySeed, ghostForDay, ghostVerdict, shareUrlFor, parseChallenge,
   GhostRunner, encodeQr, qrVersionFor, QR_MAX_BYTES, LiveBot, DEMO_PROFILE,
   duelVerdict, hotseatTag,
+  SOAK_DEFAULT_RUNS, summarizeFrames, summarizeLatency, pointerHitRate, soakSeed, runSoak, soakLine,
 } from './helpers.js';
 import { SIM_PROFILES, runBot } from './bot.js';
 
@@ -582,6 +583,58 @@ test('qr: version grows with the payload and oversized text throws', () => {
   try { encodeQr('x'.repeat(QR_MAX_BYTES + 1)); } catch (e) { threw = true; }
   ok(threw, 'too long text should throw');
   eq(encodeQr('HELLO!').version, 1);
+});
+
+// ------------------------------------------------------- v1.3 booth telemetry
+
+test('telemetry: frame summary computes avg fps, worst-1% fps, jank share', () => {
+  const intervals = Array(60).fill(16.667);            // steady 60 fps
+  intervals.push(40, 55);                               // two slow frames (jank)
+  const f = summarizeFrames(intervals);
+  eq(f.frames, 62);
+  ok(f.fpsAvg > 55 && f.fpsAvg < 62, `avg ${f.fpsAvg}`);
+  ok(f.fpsP1 <= 30, `p1 ${f.fpsP1}`);                  // slowest 1% ≈ 50 ms → ~20 fps
+  eq(f.worstMs, 55);
+  ok(f.jankPct > 0 && f.jankPct < 5, `jank ${f.jankPct}%`);
+  // long pauses (> 1 s, background tab) are ignored
+  eq(summarizeFrames([16, 16, 5000]).frames, 2);
+  eq(summarizeFrames([]).frames, 0);
+});
+
+test('telemetry: latency summary reports p50/p95/max over plausible samples', () => {
+  const s = summarizeLatency([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 900]);
+  eq(s.n, 10);                                          // 900 ms is discarded
+  eq(s.p50Ms, 5.5);
+  ok(s.p95Ms >= 9 && s.p95Ms <= 10, `p95 ${s.p95Ms}`);
+  eq(s.maxMs, 10);
+  eq(summarizeLatency([]).n, 0);
+});
+
+test('telemetry: pointer hit rate handles hits, misses and empty samples', () => {
+  const a = pointerHitRate(17, 3);
+  eq(a.n, 20); eq(a.hits, 17); eq(a.misses, 3); eq(a.ratePct, 85);
+  eq(pointerHitRate(0, 0).ratePct, null);
+  eq(pointerHitRate(4, 0).ratePct, 100);
+});
+
+test('telemetry: soak seeds are deterministic and distinct', () => {
+  eq(soakSeed(0x5ca1ab1e, 0), soakSeed(0x5ca1ab1e, 0));
+  ok(soakSeed(0x5ca1ab1e, 0) !== soakSeed(0x5ca1ab1e, 1));
+  ok(soakSeed(0x5ca1ab1e, 7) > 0);
+});
+
+test('telemetry: built-in soak completes 12 mixed-skill runs with replay-verified scores', () => {
+  const rep = runSoak({ runs: 12, onProgress: null });
+  eq(rep.runs, 12);
+  eq(rep.completed, 12, 'completed');
+  eq(rep.errors, 0, 'errors');
+  eq(rep.deterministic, 12, 'replay determinism');
+  eq(rep.pass, true);
+  ok(rep.scoreMin > 3000 && rep.scoreMax <= 16000, `scores ${rep.scoreMin}–${rep.scoreMax}`);
+  ok(Object.keys(rep.tiers).length >= 2, `tier spread ${JSON.stringify(rep.tiers)}`);
+  ok(rep.avgMsPerRun > 0 && rep.totalMs >= 0);
+  ok(soakLine(rep).startsWith('SOAK PASS'), soakLine(rep));
+  eq(SOAK_DEFAULT_RUNS, 500);
 });
 
 // ------------------------------------------------------------------- done

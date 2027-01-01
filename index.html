@@ -91,7 +91,7 @@
       </main>
 
       <footer class="attract-foot">
-        <span>Fan-made booth game · original artwork &amp; synthesized audio · v1.2.0</span>
+        <span>Fan-made booth game · original artwork &amp; synthesized audio · v1.3.0</span>
         <button id="btn-tv-a" class="link-btn" type="button" aria-pressed="false">TV MODE: OFF</button>
         <button id="btn-display-a" class="link-btn" type="button">BOOTH DISPLAY MODE →</button>
       </footer>
@@ -212,6 +212,8 @@
             <button id="btn-home-r" class="btn btn-ghost" type="button">HOME</button>
           </div>
         </div>
+
+        <div id="res-telemetry" class="res-telemetry" hidden></div>
 
         <div class="auto-next">
           <span id="res-next-label"><span id="res-next-text">Next challenger in <b id="res-countdown">25</b>s</span><span id="res-hotseat-wait" hidden>2P HOTSEAT · P1 LOCKED — PASS THE DEVICE TO PLAYER 2</span></span>
@@ -342,6 +344,10 @@
           <button id="set-tv" class="toggle" type="button" aria-pressed="false">OFF</button>
         </div>
         <div class="setting-row">
+          <div><b>Booth soak test</b><span>Runs 500 consecutive bot runs through the real engine and replay-verifies every score — the booth reliability check</span></div>
+          <button id="set-soak" class="btn btn-s" type="button">RUN SOAK TEST</button>
+        </div>
+        <div class="setting-row">
           <div><b>Export results</b><span>Download every run as CSV for the event report</span></div>
           <button id="set-export" class="btn btn-s" type="button">EXPORT CSV</button>
         </div>
@@ -350,12 +356,13 @@
           <button id="set-reset" class="btn btn-s btn-danger" type="button">RESET…</button>
         </div>
       </div>
+      <div id="soak-status" class="soak-status" hidden aria-live="polite"></div>
       <div class="settings-keys">
         <span><kbd>SPACE</kbd> strike / react</span>
         <span><kbd>M</kbd> mute</span>
         <span><kbd>F</kbd> fullscreen</span>
         <span><kbd>ESC</kbd> back</span>
-        <span class="settings-version">Cloud9 Reflex Arena v1.2.0 · local-first · zero network</span>
+        <span class="settings-version">Cloud9 Reflex Arena v1.3.0 · local-first · zero network</span>
       </div>
     </div>
   </div>

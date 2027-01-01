@@ -14,3 +14,7 @@ export { GhostRunner } from '../js/ghost.js';
 export { duelVerdict, hotseatTag } from '../js/hotseat.js';
 export { encodeQr, qrVersionFor, QR_MAX_BYTES } from '../js/qr.js';
 export { LiveBot, DEMO_PROFILE } from '../js/demo.js';
+export {
+  SOAK_DEFAULT_RUNS, SOAK_PROFILES, percentile, summarizeFrames, summarizeLatency,
+  pointerHitRate, soakSeed, runSoak, soakLine,
+} from '../js/telemetry.js';

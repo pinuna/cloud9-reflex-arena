@@ -19,6 +19,9 @@ import { dailySeed, ghostForDay, isDailySeed, ghostVerdict, shareUrlFor, parseCh
 import { GhostRunner } from './ghost.js';
 import { LiveBot, DEMO_PROFILE } from './demo.js';
 import { duelVerdict, hotseatTag } from './hotseat.js';
+import {
+  summarizeFrames, summarizeLatency, pointerHitRate, runSoak, soakLine, SOAK_DEFAULT_RUNS,
+} from './telemetry.js';
 
 const $ = (id) => document.getElementById(id);
 const fmt = (n) => Number(n || 0).toLocaleString('en-US');
@@ -59,6 +62,7 @@ for (const id of [
   'modal-initials', 'initials-slots', 'initials-grid', 'initials-del', 'initials-clear', 'initials-ok',
   'modal-confirm', 'confirm-title', 'confirm-text', 'confirm-ok', 'confirm-cancel',
   'toast',
+  'res-telemetry', 'set-soak', 'soak-status',
 ]) {
   els[id.replace(/-/g, '_')] = $(id);
 }
@@ -96,6 +100,12 @@ const state = {
   // 2P Hotseat (v1.2): stage 'idle' → 'p1run' → 'p2turn' → 'done'
   hotseat: { on: false, stage: 'idle', p1: null, p2: null, seed: null, last: null },
   runRole: null,        // 'p1' | 'p2' | null — the role of the run in progress
+  // Booth telemetry (v1.3): frame intervals, input latency and pointer hits
+  // for the run in progress; `soak` keeps the last built-in soak-test report.
+  telemetry: null,
+  lastTelemetry: null,
+  soak: null,
+  soakBusy: false,
 };
 
 // ------------------------------------------------------------------- settings
@@ -373,6 +383,7 @@ function startRun(opts = {}) {
 
   showScreen('game');
   state.renderer.resize();
+  state.telemetry = { frames: [], latencies: [], ptrHits: 0, ptrMiss: 0, lastFrame: 0 };
   state.t0 = performance.now();
   cancelAnimationFrame(state.raf);
   state.raf = requestAnimationFrame(tick);
@@ -412,6 +423,11 @@ function updateDuelHud() {
 
 function tick(now) {
   if (state.screen !== 'game' || !state.engine) return;
+  const tm = state.telemetry;
+  if (tm) {
+    if (tm.lastFrame) { const d = now - tm.lastFrame; if (d > 0 && d < 1000) tm.frames.push(d); }
+    tm.lastFrame = now;
+  }
   const t = Math.max(0, now - state.t0);
   const evs = state.engine.step(t);
   if (evs.length) handleGameEvents(evs);
@@ -426,21 +442,46 @@ function tick(now) {
   state.raf = requestAnimationFrame(tick);
 }
 
+// Event timestamp → when the engine has processed the input. `event.timeStamp`
+// shares the performance.now() origin in modern browsers; anything implausible
+// (epoch timestamps, paused tabs) falls back to "now".
+function eventStamp(e) {
+  const now = performance.now();
+  const ts = e && Number(e.timeStamp);
+  if (Number.isFinite(ts) && ts > 0 && ts <= now + 1 && now - ts < 500) return ts;
+  return now;
+}
+
+function recordInputTelemetry(evT, evs) {
+  const tm = state.telemetry;
+  if (!tm) return;
+  const ms = Math.max(0, performance.now() - evT);
+  if (ms < 500) tm.latencies.push(ms);
+  for (const ev of evs) {
+    if (ev.type === 'target_hit' || ev.type === 'steal_hit') tm.ptrHits++;
+    else if (ev.type === 'miss_click' || ev.type === 'steal_miss') tm.ptrMiss++;
+  }
+}
+
 function onArenaPointer(e) {
   if (state.screen !== 'game' || !state.engine || state.engine.completed) return;
   if (e.pointerType === 'mouse' && e.button !== 0) return;
   e.preventDefault();
+  const evT = eventStamp(e);
   const t = Math.max(0, performance.now() - state.t0);
   const pt = state.renderer.clientToLogical(e.clientX, e.clientY);
   const evs = state.engine.input(t, { kind: 'pointer', x: pt.x, y: pt.y });
+  recordInputTelemetry(evT, evs);
   if (evs.length) handleGameEvents(evs);
   vibrate(8);
 }
 
-function gameKeyInput() {
+function gameKeyInput(e) {
   if (state.screen !== 'game' || !state.engine || state.engine.completed) return;
+  const evT = eventStamp(e);
   const t = Math.max(0, performance.now() - state.t0);
   const evs = state.engine.input(t, { kind: 'key' });
+  recordInputTelemetry(evT, evs);
   if (evs.length) handleGameEvents(evs);
   vibrate(8);
 }
@@ -683,7 +724,16 @@ function finishRun() {
     hotseat = { role: 'p2', stage: 'done', p1: hs.p1, p2: entry, verdict };
   }
 
-  state.run = { entry, summary, rank: result.rank, isBest: result.isBest, ts, ghost: ghostResult, isDaily: state.isDaily, hotseat };
+  // Booth telemetry for this run (v1.3): frame pacing, input latency, tap hit rate.
+  const tm = state.telemetry || { frames: [], latencies: [], ptrHits: 0, ptrMiss: 0 };
+  const telemetry = {
+    fps: summarizeFrames(tm.frames),
+    latency: summarizeLatency(tm.latencies),
+    tap: pointerHitRate(tm.ptrHits, tm.ptrMiss),
+  };
+  state.lastTelemetry = telemetry;
+
+  state.run = { entry, summary, rank: result.rank, isBest: result.isBest, ts, ghost: ghostResult, isDaily: state.isDaily, hotseat, telemetry };
   showResult();
 }
 
@@ -760,6 +810,20 @@ function showResult() {
 
   els.res_tag_input.value = entry.tag === 'GUEST' ? '' : entry.tag;
   els.res_course.hidden = !state.run.isDaily;
+
+  // Booth telemetry line: measured on this very run (FPS, input latency, tap hit %).
+  const tl = state.run.telemetry;
+  if (els.res_telemetry) {
+    const show = tl && tl.fps.frames >= 20;
+    els.res_telemetry.hidden = !show;
+    if (show) {
+      const inputTxt = tl.latency.n ? `${tl.latency.p95Ms} ms p95` : '—';
+      const tapTxt = tl.tap.ratePct === null ? '—' : `${tl.tap.ratePct}% (${tl.tap.hits}/${tl.tap.n})`;
+      els.res_telemetry.textContent = `BOOTH TELEMETRY · ${tl.fps.fpsAvg} FPS AVG · ${tl.fps.fpsP1} FPS P1 · INPUT ${inputTxt} · TAP HIT ${tapTxt}`;
+      els.res_telemetry.dataset.fps = String(tl.fps.fpsAvg);
+      els.res_telemetry.dataset.tap = tl.tap.ratePct === null ? '' : String(tl.tap.ratePct);
+    }
+  }
 
   const gh = state.run.ghost;
   if (gh) {
@@ -1209,6 +1273,52 @@ function doExportCsv() {
   toast('CSV EXPORTED');
 }
 
+// ------------------------------------------------- booth soak test (v1.3)
+
+function loadSoak() {
+  try {
+    const r = JSON.parse(localStorage.getItem(STORAGE_KEYS.soak) || 'null');
+    if (r && typeof r.runs === 'number' && typeof r.pass === 'boolean') state.soak = r;
+  } catch (e) { state.soak = null; }
+}
+
+function saveSoak(report) {
+  try { localStorage.setItem(STORAGE_KEYS.soak, JSON.stringify(report)); } catch (e) { /* ignore */ }
+}
+
+function renderSoak() {
+  const r = state.soak;
+  if (!els.soak_status) return;
+  if (!r) { els.soak_status.hidden = true; els.soak_status.textContent = ''; return; }
+  els.soak_status.hidden = false;
+  els.soak_status.dataset.pass = String(!!r.pass);
+  els.soak_status.textContent = soakLine(r);
+}
+
+// Staff button: runs N consecutive full bot runs through the real engine and
+// verifies every replay. 500 runs take well under a second on a laptop, so it
+// runs inline after one paint with a "RUNNING…" state shown first.
+async function runBoothSoak(runs = SOAK_DEFAULT_RUNS) {
+  if (state.soakBusy) return null;
+  state.soakBusy = true;
+  if (els.set_soak) { els.set_soak.disabled = true; els.set_soak.textContent = 'RUNNING…'; }
+  if (els.soak_status) { els.soak_status.hidden = false; els.soak_status.dataset.pass = 'running'; els.soak_status.textContent = `RUNNING ${runs} CONSECUTIVE BOT RUNS THROUGH THE REAL ENGINE…`; }
+  await new Promise((resolve) => setTimeout(resolve, 30));
+  let report = null;
+  try {
+    report = runSoak({ runs });
+    state.soak = report;
+    saveSoak(report);
+  } catch (err) {
+    if (els.soak_status) els.soak_status.textContent = 'SOAK ERROR: ' + String((err && err.message) || err);
+  }
+  state.soakBusy = false;
+  if (els.set_soak) { els.set_soak.disabled = false; els.set_soak.textContent = 'RUN SOAK TEST'; }
+  renderSoak();
+  if (report) state.sfx.ui();
+  return report;
+}
+
 function toggleFullscreen() {
   const doc = document;
   if (!doc.fullscreenElement) {
@@ -1435,13 +1545,13 @@ function bindEvents() {
   els.btn_strike.addEventListener('pointerdown', (e) => {
     e.preventDefault();
     if (els.btn_strike.hidden) return;
-    gameKeyInput();
+    gameKeyInput(e);
   });
   els.btn_strike.addEventListener('click', (e) => {
     e.preventDefault();
     // Keyboard activation (Enter) arrives as a click with detail 0; pointer
     // presses were already handled on pointerdown above.
-    if (e.detail === 0 && !els.btn_strike.hidden) gameKeyInput();
+    if (e.detail === 0 && !els.btn_strike.hidden) gameKeyInput(e);
   });
 
   // result
@@ -1512,6 +1622,7 @@ function bindEvents() {
   els.set_tv.addEventListener('click', toggleTvMode);
   els.set_display.addEventListener('click', () => { closeModal('modal-settings'); openDisplayWindow(); });
   els.set_export.addEventListener('click', doExportCsv);
+  if (els.set_soak) els.set_soak.addEventListener('click', () => runBoothSoak());
   els.set_reset.addEventListener('click', () => {
     closeModal('modal-settings');
     els.btn_clear_board.click();
@@ -1573,7 +1684,7 @@ function bindEvents() {
     if (state.screen === 'game') {
       if (e.code === 'Space' || e.key === ' ') {
         e.preventDefault();
-        if (!e.repeat) gameKeyInput();
+        if (!e.repeat) gameKeyInput(e);
       }
       return;
     }
@@ -1613,6 +1724,7 @@ function registerServiceWorker() {
 function boot() {
   loadSettings();
   state.board = loadBoard();
+  loadSoak();
   state.renderer = new ArenaRenderer(els.arena_canvas);
   state.renderer.reducedMotion = !!state.settings.reducedMotion;
   buildModeCards();
@@ -1620,6 +1732,7 @@ function boot() {
   bindEvents();
   renderAttract();
   applySettings();
+  renderSoak();
 
   const params = new URLSearchParams(location.search);
   // 16:9 TV layout can be requested by link as well as by the settings toggle.
@@ -1669,6 +1782,9 @@ function boot() {
       p2: state.hotseat.p2 ? { tag: state.hotseat.p2.tag, score: state.hotseat.p2.score, seed: state.hotseat.p2.seed } : null,
       last: state.hotseat.last ? { verdict: state.hotseat.last.verdict.text, winner: state.hotseat.last.verdict.winner, delta: state.hotseat.last.verdict.delta } : null,
     }),
+    getTelemetry: () => ({ last: state.lastTelemetry, soak: state.soak }),
+    runSoak: (opts) => runSoak(opts),
+    runBoothSoak: (n) => runBoothSoak(n || SOAK_DEFAULT_RUNS),
     getDemo: () => (state.demo ? { running: true, t: performance.now() - state.demo.t0, phase: state.demo.engine.phase, score: state.demo.score, seed: state.demo.seed } : { running: false }),
     openInitials,
     shareUrlFor,

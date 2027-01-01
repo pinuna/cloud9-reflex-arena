@@ -181,7 +181,7 @@ def no_horizontal_overflow(page):
     return page.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1")
 
 
-def play_full_run(page, *, mobile=False, flick_delay=260, react_delay=170, shot_prefix="", max_seconds=110):
+def play_full_run(page, *, mobile=False, flick_delay=260, react_delay=170, shot_prefix="", max_seconds=110, empty_clicks=0):
     """Play a whole run with real input events, like a skilled booth visitor.
 
     While playing it also records the two booth-feedback UX fixes:
@@ -203,7 +203,9 @@ def play_full_run(page, *, mobile=False, flick_delay=260, react_delay=170, shot_
         "safe_zone_violations": [], "safe_zone_targets": 0,
         "strike_seen": False, "strike_below_arena": None, "strike_thumb_zone": None,
         "strike_box": None, "arena_bottom": None, "steal_gauge_top": None,
+        "empty_clicks": 0,
     }
+    last_empty_t = -1e9
     safe_zone = page.evaluate("async () => { const m = await import('./js/config.js'); return m.FLICK.safeZone; }")
 
     st = None
@@ -237,6 +239,18 @@ def play_full_run(page, *, mobile=False, flick_delay=260, react_delay=170, shot_
             if shot_prefix and "flick-live" not in shots_taken and st["t"] >= tg["spawnT"] + 160:
                 shot(page, f"{shot_prefix}-flick.png")
                 shots_taken.add("flick-live")
+            # Optional deliberate empty clicks (bench: proves the pointer hit-rate
+            # metric really counts misses). Spaced 900 ms apart, away from the target.
+            if empty_clicks and stats["empty_clicks"] < empty_clicks and st["t"] - last_empty_t > 900 and st["t"] > 1600:
+                ar = st["arenaRect"]
+                ex, ey = ar["x"] + 30, ar["y"] + ar["h"] - 30
+                if ((tg["x"] - ex) ** 2 + (tg["y"] - ey) ** 2) ** 0.5 > 140:
+                    if mobile:
+                        page.touchscreen.tap(ex, ey)
+                    else:
+                        page.mouse.click(ex, ey)
+                    stats["empty_clicks"] += 1
+                    last_empty_t = st["t"]
             if tg["id"] not in clicked_targets and st["t"] >= tg["spawnT"] + flick_delay:
                 if mobile:
                     page.touchscreen.tap(tg["x"], tg["y"])
@@ -382,6 +396,14 @@ def desktop_flow(browser, base):
           ("ON THE BOARD" in page.locator("#res-rank").inner_text()))
     check("desktop: no horizontal overflow on result", no_horizontal_overflow(page))
     shot(page, "03-result-desktop.png")
+
+    # ---- v1.3 booth telemetry measured live during this run
+    tel = page.evaluate("window.__CRA__.getTelemetry().last")
+    tel_txt = page.locator("#res-telemetry").inner_text() if page.locator("#res-telemetry").is_visible() else ""
+    check("v1.3: result screen shows the live booth telemetry line", page.locator("#res-telemetry").is_visible() and "BOOTH TELEMETRY" in tel_txt and "FPS AVG" in tel_txt and "TAP HIT" in tel_txt, tel_txt)
+    check("v1.3: frame pacing measured across the whole run (avg >= 40 fps)", tel and tel["fps"]["frames"] >= 500 and tel["fps"]["fpsAvg"] >= 40, f"{tel['fps'] if tel else None}")
+    check("v1.3: input latency measured for real pointer/key inputs (p95 < 100 ms)", tel and tel["latency"]["n"] >= 15 and tel["latency"]["p95Ms"] < 100, f"{tel['latency'] if tel else None}")
+    check("v1.3: pointer tap hit rate measured on FLICK/STEAL (>= 70%)", tel and tel["tap"]["n"] >= 10 and tel["tap"]["ratePct"] >= 70, f"{tel['tap'] if tel else None}")
 
     # ---- booth-feedback UX fixes (FLICK combo/top-right corner, STEAL thumb zone)
     check("desktop: FLICK streak combo chip rendered in its own lane ABOVE the arena",
@@ -826,7 +848,8 @@ def v12_flow(browser, base):
         docH: document.documentElement.scrollHeight, inH: innerHeight,
         docW: document.documentElement.scrollWidth, inW: innerWidth,
         mainFits: a.scrollHeight <= a.clientHeight + 1, titlePx: parseFloat(getComputedStyle(t).fontSize) }; }""")
-    check("v1.2: ?tv=1 turns on the 16:9 TV layout", tv["on"] and tv["saved"] is True and page.evaluate("window.__CRA__.version").startswith("1.2"), str(tv))
+    ver = page.evaluate("window.__CRA__.version")
+    check("v1.2: ?tv=1 turns on the 16:9 TV layout", tv["on"] and tv["saved"] is True and tuple(int(x) for x in ver.split(".")) >= (1, 2), f"{ver} {tv}")
     check("v1.2: TV attract fits 1920×1080 with no scroll", tv["docH"] <= tv["inH"] and tv["docW"] <= tv["inW"] and tv["mainFits"], str(tv))
     check("v1.2: TV attract headline is scaled up for the booth monitor", tv["titlePx"] >= 180, f"{tv['titlePx']}px")
     shot(page, "01c-attract-tv-1920x1080.png")
@@ -971,14 +994,79 @@ def v12_flow(browser, base):
     return {"p1": s1, "p2": s2, "verdict": hs["last"]["verdict"], "tv_arena": tv_game["w"], "title_px": tv["titlePx"]}
 
 
+def v13_flow(browser, base):
+    """v1.3: booth telemetry + the built-in soak test in the operator panel.
+
+    Opens Settings, presses RUN SOAK TEST, checks the 500-run report is shown
+    as SOAK PASS (500/500 completed, 500/500 replay-verified, 0 errors),
+    persisted in localStorage across a reload, and that the automation surface
+    exposes the telemetry summary.
+    """
+    print("\n== v1.3 booth telemetry · built-in soak test ==")
+    ctx = browser.new_context(viewport={"width": 1440, "height": 900}, device_scale_factor=1)
+    page = ctx.new_page()
+    page.on("pageerror", lambda e: ERRORS.append(f"v13 pageerror: {e}"))
+    page.on("console", lambda m: ERRORS.append(f"v13 console.error: {m.text}") if m.type == "error" else None)
+
+    page.goto(f"{base}/", wait_until="networkidle")
+    page.wait_for_function("window.__CRA__ && document.fonts.status === 'loaded'", timeout=15000)
+    page.wait_for_timeout(300)
+    check("v1.3: app reports version 1.3.x", page.evaluate("window.__CRA__.version").startswith("1.3"), page.evaluate("window.__CRA__.version"))
+
+    page.click("#btn-settings")
+    page.wait_for_selector("#modal-settings.open", timeout=3000)
+    check("v1.3: operator settings offers the booth soak test", page.locator("#set-soak").is_visible()
+          and page.locator("#set-soak").inner_text().strip() == "RUN SOAK TEST")
+    check("v1.3: no soak report is shown before the first run", page.locator("#soak-status").is_hidden())
+
+    t0 = time.time()
+    page.click("#set-soak")
+    page.wait_for_function("(() => { const el = document.getElementById('soak-status'); return el && !el.hidden && /SOAK (PASS|FAIL)/.test(el.textContent); })()", timeout=60000)
+    soak_secs = time.time() - t0
+    line = page.locator("#soak-status").inner_text()
+    rep = page.evaluate("window.__CRA__.getTelemetry().soak")
+    check("v1.3: soak test runs 500 consecutive bot runs through the real engine",
+          rep and rep["runs"] == 500 and rep["completed"] == 500 and rep["errors"] == 0,
+          f"{rep['completed'] if rep else None}/{rep['runs'] if rep else None} completed, {rep['errors'] if rep else None} errors")
+    check("v1.3: every soak run's replay reproduces its score",
+          rep and rep["deterministic"] == 500 and rep["mismatch"] == [],
+          f"{rep['deterministic'] if rep else None}/500 replay-verified")
+    check("v1.3: soak report is shown on screen as SOAK PASS", "SOAK PASS" in line and "500/500" in line and "0 ERRORS" in line, line)
+    check("v1.3: soak report includes score range/avg and ms per run",
+          rep and rep["scoreMax"] > rep["scoreMin"] > 0 and rep["avgMsPerRun"] >= 0 and f"AVG {rep['scoreAvg']}" in line,
+          f"score {rep['scoreMin'] if rep else 0}–{rep['scoreMax'] if rep else 0} avg {rep['scoreAvg'] if rep else 0} · {rep['avgMsPerRun'] if rep else 0} ms/run · {soak_secs:.2f}s wall")
+    check("v1.3: soak report is persisted in localStorage", page.evaluate("(() => { try { const r = JSON.parse(localStorage.getItem('cra.soak.v1') || 'null'); return r && r.runs === 500 && r.pass === true; } catch (e) { return false; } })()"))
+    shot(page, "17-settings-soak-test.png")
+
+    # reload: the last soak report comes back in the operator panel
+    page.reload(wait_until="networkidle")
+    page.wait_for_function("window.__CRA__ && document.fonts.status === 'loaded'", timeout=15000)
+    page.click("#btn-settings")
+    page.wait_for_selector("#modal-settings.open", timeout=3000)
+    check("v1.3: the last soak report returns after a reload", page.locator("#soak-status").is_visible()
+          and "SOAK PASS" in page.locator("#soak-status").inner_text(),
+          page.locator("#soak-status").inner_text()[:120])
+    page.click("#modal-settings .modal-x")
+    page.wait_for_timeout(150)
+
+    # telemetry surface for the bench script: small soak call returns a report
+    small = page.evaluate("window.__CRA__.runSoak({ runs: 6 })")
+    check("v1.3: __CRA__.runSoak(opts) returns a verified report", small and small["runs"] == 6 and small["pass"] is True and small["deterministic"] == 6,
+          str({k: small[k] for k in ("runs", "completed", "deterministic", "errors", "pass")} if small else None))
+    ctx.close()
+    return {"soak": {"runs": rep["runs"], "completed": rep["completed"], "deterministic": rep["deterministic"], "errors": rep["errors"],
+                     "avgMsPerRun": rep["avgMsPerRun"], "scoreMin": rep["scoreMin"], "scoreMax": rep["scoreMax"], "scoreAvg": rep["scoreAvg"],
+                     "tiers": rep["tiers"], "wallSecs": round(soak_secs, 2)}}
+
+
 # ---------------------------------------------------------------------- main
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--url", default=None, help="test a deployed URL instead of the local files")
     ap.add_argument("--headed", action="store_true")
-    ap.add_argument("--flows", default="desktop,mobile,v11,v12",
-                    help="comma-separated flows to run: desktop,mobile,v11,v12 (default: all)")
+    ap.add_argument("--flows", default="desktop,mobile,v11,v12,v13",
+                    help="comma-separated flows to run: desktop,mobile,v11,v12,v13 (default: all)")
     ap.add_argument("--report-out", default=str(ROOT / "tests" / "e2e-report.json"),
                     help="where to write the JSON report (default: tests/e2e-report.json)")
     args = ap.parse_args()
@@ -1006,6 +1094,8 @@ def main():
                     report["v11"] = v11_flow(browser, base)
                 if "v12" in flows:
                     report["v12"] = v12_flow(browser, base)
+                if "v13" in flows:
+                    report["v13"] = v13_flow(browser, base)
             finally:
                 browser.close()
     except Exception as e:

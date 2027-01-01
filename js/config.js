@@ -2,13 +2,14 @@
 // All timings are in milliseconds; all spatial values are in the logical
 // 1000 x 1000 arena space (see renderer.js).
 
-export const APP_VERSION = '1.2.0';
+export const APP_VERSION = '1.3.0';
 export const APP_NAME = 'Cloud9 Reflex Arena';
 export const APP_URL = 'https://pinuna.github.io/cloud9-reflex-arena/';
 
 export const STORAGE_KEYS = {
   board: 'cra.leaderboard.v1',
   settings: 'cra.settings.v1',
+  soak: 'cra.soak.v1',       // last built-in soak-test report (v1.3)
 };
 
 export const BOARD_LIMIT = 50;
