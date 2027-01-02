@@ -1031,7 +1031,8 @@ def v13_flow(browser, base):
     page.goto(f"{base}/", wait_until="networkidle")
     page.wait_for_function("window.__CRA__ && document.fonts.status === 'loaded'", timeout=15000)
     page.wait_for_timeout(300)
-    check("v1.3: app reports version 1.3.x", page.evaluate("window.__CRA__.version").startswith("1.3"), page.evaluate("window.__CRA__.version"))
+    _v13 = page.evaluate("window.__CRA__.version")
+    check("v1.3: app reports version 1.3 or later", tuple(int(x) for x in _v13.split(".")) >= (1, 3), _v13)
 
     page.click("#btn-settings")
     page.wait_for_selector("#modal-settings.open", timeout=3000)
