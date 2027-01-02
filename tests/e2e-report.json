@@ -1,6 +1,6 @@
 {
   "base": "https://pinuna.github.io/cloud9-reflex-arena",
-  "when": "2027-01-01 13:51:21",
+  "when": "2027-01-02 13:59:21",
   "checks": [
     {
       "name": "desktop: custom fonts loaded",
@@ -40,7 +40,7 @@
     {
       "name": "desktop: score is positive and matches the per-mode sum",
       "ok": true,
-      "detail": "score=13521 (ELITE)"
+      "detail": "score=13529 (ELITE)"
     },
     {
       "name": "desktop: run length is booth-friendly (< 75 s)",
@@ -70,17 +70,17 @@
     {
       "name": "v1.3: result screen shows the live booth telemetry line",
       "ok": true,
-      "detail": "BOOTH TELEMETRY · 59.9 FPS AVG · 59.5 FPS P1 · INPUT 0.6 ms p95 · TAP HIT 100% (55/55)"
+      "detail": "BOOTH TELEMETRY · 60 FPS AVG · 59.5 FPS P1 · INPUT 0.5 ms p95 · TAP HIT 100% (55/55)"
     },
     {
       "name": "v1.3: frame pacing measured across the whole run (avg >= 40 fps)",
       "ok": true,
-      "detail": "{'frames': 3147, 'fpsAvg': 59.9, 'fpsP1': 59.5, 'worstMs': 66.6, 'jankPct': 0}"
+      "detail": "{'frames': 3148, 'fpsAvg': 60, 'fpsP1': 59.5, 'worstMs': 50, 'jankPct': 0}"
     },
     {
       "name": "v1.3: input latency measured for real pointer/key inputs (p95 < 100 ms)",
       "ok": true,
-      "detail": "{'n': 60, 'avgMs': 0.4, 'p50Ms': 0.4, 'p95Ms': 0.6, 'maxMs': 1}"
+      "detail": "{'n': 60, 'avgMs': 0.4, 'p50Ms': 0.4, 'p95Ms': 0.5, 'maxMs': 4.6}"
     },
     {
       "name": "v1.3: pointer tap hit rate measured on FLICK/STEAL (>= 70%)",
@@ -110,7 +110,7 @@
     {
       "name": "desktop: STEAL HP gauge/STRIKE WINDOW drawn in the top band of the arena",
       "ok": true,
-      "detail": "gold pixel bands {'topBand': 595, 'midBand': 2320, 'bottomBand': 2891, 'W': 650, 'H': 650}"
+      "detail": "gold pixel bands {'topBand': 633, 'midBand': 2276, 'bottomBand': 2891, 'W': 650, 'H': 650}"
     },
     {
       "name": "desktop: STEAL reps scored via the STRIKE button input",
@@ -140,12 +140,12 @@
     {
       "name": "desktop: replay modal opens and is advancing",
       "ok": true,
-      "detail": "rt=3166.5999999999985"
+      "detail": "rt=3199.800000000003"
     },
     {
       "name": "desktop: replay fast-forward ends verified with the same score",
       "ok": true,
-      "detail": "REPLAY VERIFIED ✓ | 13,521 | ELITE · ACE · SEED 424242"
+      "detail": "REPLAY VERIFIED ✓ | 13,529 | ELITE · ACE · SEED 424242"
     },
     {
       "name": "desktop: replay modal closed",
@@ -155,12 +155,12 @@
     {
       "name": "desktop: share card rendered at 1080x1350",
       "ok": true,
-      "detail": "1351364 bytes"
+      "detail": "1346758 bytes"
     },
     {
       "name": "desktop: share card download starts",
       "ok": true,
-      "detail": "cloud9-reflex-arena-ACE-13521.png"
+      "detail": "cloud9-reflex-arena-ACE-13529.png"
     },
     {
       "name": "desktop: board shows the run",
@@ -200,7 +200,7 @@
     {
       "name": "desktop: CSV export download starts",
       "ok": true,
-      "detail": "cloud9-reflex-arena-results-2027-01-01.csv"
+      "detail": "cloud9-reflex-arena-results-2027-01-02.csv"
     },
     {
       "name": "display: shows top challengers list",
@@ -255,7 +255,7 @@
     {
       "name": "mobile: result screen reached with a completed run",
       "ok": true,
-      "detail": "score=10946 (ELITE)"
+      "detail": "score=10476 (PRO)"
     },
     {
       "name": "mobile: no horizontal overflow on result",
@@ -280,7 +280,7 @@
     {
       "name": "mobile: STEAL HP gauge/STRIKE WINDOW drawn in the top band of the arena (clear of the thumb)",
       "ok": true,
-      "detail": "gold pixel bands {'topBand': 747, 'midBand': 3044, 'bottomBand': 3595, 'W': 733, 'H': 733}"
+      "detail": "gold pixel bands {'topBand': 778, 'midBand': 2941, 'bottomBand': 3595, 'W': 733, 'H': 733}"
     },
     {
       "name": "mobile: STEAL reps scored via STRIKE button touch taps",
@@ -303,9 +303,59 @@
       "detail": ""
     },
     {
+      "name": "v1.3: app reports version 1.3 or later",
+      "ok": true,
+      "detail": "1.4.0"
+    },
+    {
+      "name": "v1.3: operator settings offers the booth soak test",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "v1.3: no soak report is shown before the first run",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "v1.3: soak test runs 500 consecutive bot runs through the real engine",
+      "ok": true,
+      "detail": "500/500 completed, 0 errors"
+    },
+    {
+      "name": "v1.3: every soak run's replay reproduces its score",
+      "ok": true,
+      "detail": "500/500 replay-verified"
+    },
+    {
+      "name": "v1.3: soak report is shown on screen as SOAK PASS",
+      "ok": true,
+      "detail": "SOAK PASS · 500/500 RUNS COMPLETED · 500/500 REPLAYS MATCH · 0 ERRORS · 0.14 ms/RUN · SCORE 6078–14476 (AVG 10778)"
+    },
+    {
+      "name": "v1.3: soak report includes score range/avg and ms per run",
+      "ok": true,
+      "detail": "score 6078–14476 avg 10778 · 0.14 ms/run · 0.14s wall"
+    },
+    {
+      "name": "v1.3: soak report is persisted in localStorage",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "v1.3: the last soak report returns after a reload",
+      "ok": true,
+      "detail": "SOAK PASS · 500/500 RUNS COMPLETED · 500/500 REPLAYS MATCH · 0 ERRORS · 0.14 ms/RUN · SCORE 6078–14476 (AVG 10778)"
+    },
+    {
+      "name": "v1.3: __CRA__.runSoak(opts) returns a verified report",
+      "ok": true,
+      "detail": "{'runs': 6, 'completed': 6, 'deterministic': 6, 'errors': 0, 'pass': True}"
+    },
+    {
       "name": "v1.1: daily seed is shown on the attract screen",
       "ok": true,
-      "detail": "seed 4195165999"
+      "detail": "seed 4211943618"
     },
     {
       "name": "v1.1: no ghost before anyone plays today's course",
@@ -340,12 +390,12 @@
     {
       "name": "v1.1: attract shows today's ghost to beat",
       "ok": true,
-      "detail": "GHOST RVL · 9,628 TO BEAT"
+      "detail": "GHOST RVL · 7,884 TO BEAT"
     },
     {
       "name": "v1.1: default run uses today's daily seed",
       "ok": true,
-      "detail": "seed 4195165999"
+      "detail": "seed 4211943618"
     },
     {
       "name": "v1.1: Ghost Duel HUD shows the ghost tag",
@@ -355,22 +405,22 @@
     {
       "name": "v1.1: ghost replay advances alongside the live engine",
       "ok": true,
-      "detail": "{'tag': 'RVL', 'score': 58, 'entryScore': 9628, 'label': 'GHOST'}"
+      "detail": "{'tag': 'RVL', 'score': 60, 'entryScore': 7884, 'label': 'GHOST'}"
     },
     {
       "name": "v1.1: live delta chip shows ahead/behind",
       "ok": true,
-      "detail": "-58"
+      "detail": "-60"
     },
     {
       "name": "v1.1: player hits score while the ghost keeps racing (live delta)",
       "ok": true,
-      "detail": "hits 3 · you 191 · ghost 119 · delta +72"
+      "detail": "hits 3 · you 193 · ghost 121 · delta +72"
     },
     {
       "name": "v1.1: idle attract starts the auto-play demo after ~5 s",
       "ok": true,
-      "detail": "after 5.0s · {'running': True, 't': 1510.5999999996275, 'phase': 'flick', 'score': 125, 'seed': 4195165999}"
+      "detail": "after 5.0s · {'running': True, 't': 1516.5, 'phase': 'flick', 'score': 125, 'seed': 4211943618}"
     },
     {
       "name": "v1.1: auto-play demo overlay covers the viewport",
@@ -405,7 +455,7 @@
     {
       "name": "v1.2: ?tv=1 turns on the 16:9 TV layout",
       "ok": true,
-      "detail": "1.3.0 {'on': True, 'saved': True, 'docH': 1080, 'inH': 1080, 'docW': 1920, 'inW': 1920, 'mainFits': True, 'titlePx': 218.88}"
+      "detail": "1.4.0 {'on': True, 'saved': True, 'docH': 1080, 'inH': 1080, 'docW': 1920, 'inW': 1920, 'mainFits': True, 'titlePx': 218.88}"
     },
     {
       "name": "v1.2: TV attract fits 1920×1080 with no scroll",
@@ -455,7 +505,7 @@
     {
       "name": "v1.2: P1 result locks player 1 and shows the hand-off banner",
       "ok": true,
-      "detail": "2P HOTSEAT · PLAYER 1 LOCKED P1 ACE 13,269 PASS THE DEVICE TO PLAYER 2 — SAME COURSE · P1'S RUN BECOMES THE GHOST TO BEAT PLAYER 2 ▸ SAME CO"
+      "detail": "2P HOTSEAT · PLAYER 1 LOCKED P1 ACE 13,434 PASS THE DEVICE TO PLAYER 2 — SAME COURSE · P1'S RUN BECOMES THE GHOST TO BEAT PLAYER 2 ▸ SAME CO"
     },
     {
       "name": "v1.2: P1 result holds the auto-reset and offers PLAYER 2",
@@ -470,7 +520,7 @@
     {
       "name": "v1.2: PLAYER 2 runs the same seed with P1's run as the ghost",
       "ok": true,
-      "detail": "seed 4195165999 vs 4195165999 · ghost {'tag': 'ACE', 'score': 0, 'entryScore': 13269, 'label': 'PLAYER 1'}"
+      "detail": "seed 4211943618 vs 4211943618 · ghost {'tag': 'ACE', 'score': 0, 'entryScore': 13434, 'label': 'PLAYER 1'}"
     },
     {
       "name": "v1.2: the ghost chip is relabelled PLAYER 1 for the duel",
@@ -480,22 +530,22 @@
     {
       "name": "v1.2: player 1's ghost replay advances beside player 2",
       "ok": true,
-      "detail": "{'tag': 'ACE', 'score': 66, 'entryScore': 13269, 'label': 'PLAYER 1'}"
+      "detail": "{'tag': 'ACE', 'score': 66, 'entryScore': 13434, 'label': 'PLAYER 1'}"
     },
     {
       "name": "v1.2: final banner compares P1 and P2 and names the winner",
       "ok": true,
-      "detail": "2P HOTSEAT · FINAL P1 ACE 13,269 VS P2 13,318 PLAYER 2 WINS · +49"
+      "detail": "2P HOTSEAT · FINAL P1 ACE 13,434 VS P2 13,329 PLAYER 1 WINS · +105"
     },
     {
       "name": "v1.2: verdict matches the two stored scores",
       "ok": true,
-      "detail": "P1 13269 vs P2 13318 → PLAYER 2 WINS · +49"
+      "detail": "P1 13434 vs P2 13329 → PLAYER 1 WINS · +105"
     },
     {
       "name": "v1.2: P2 result shows the VS PLAYER 1 line and restores the auto-reset",
       "ok": true,
-      "detail": "VS PLAYER 1 ACE 13,269 → PLAYER 1 BEATEN · +49 ★"
+      "detail": "VS PLAYER 1 ACE 13,434 → 105 BEHIND PLAYER 1"
     },
     {
       "name": "v1.2: TV board lists both hotseat runs and fits 1920×1080",
@@ -505,7 +555,7 @@
     {
       "name": "v1.2: attract keeps the last duel result in the hotseat line",
       "ok": true,
-      "detail": "LAST DUEL P1 ACE 13,269 · P2 13,318 → PLAYER 2 WINS · +49"
+      "detail": "LAST DUEL P1 ACE 13,434 · P2 13,329 → PLAYER 1 WINS · +105"
     },
     {
       "name": "v1.2: 2P Hotseat toggles back OFF and hides its line",
@@ -515,96 +565,152 @@
     {
       "name": "v1.2: hotseat OFF restores the normal daily Ghost Duel",
       "ok": true,
-      "detail": "{'tag': 'P2', 'score': 0, 'entryScore': 13318, 'label': 'GHOST'}"
+      "detail": "{'tag': 'ACE', 'score': 0, 'entryScore': 13434, 'label': 'GHOST'}"
     },
     {
-      "name": "v1.3: app reports version 1.3.x",
+      "name": "v1.4: app reports version 1.4.x",
       "ok": true,
-      "detail": "1.3.0"
+      "detail": "1.4.0"
     },
     {
-      "name": "v1.3: operator settings offers the booth soak test",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "name": "v1.3: no soak report is shown before the first run",
+      "name": "v1.4: colour-blind palette is OFF by default (standard palette)",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "v1.3: soak test runs 500 consecutive bot runs through the real engine",
-      "ok": true,
-      "detail": "500/500 completed, 0 errors"
-    },
-    {
-      "name": "v1.3: every soak run's replay reproduces its score",
-      "ok": true,
-      "detail": "500/500 replay-verified"
-    },
-    {
-      "name": "v1.3: soak report is shown on screen as SOAK PASS",
-      "ok": true,
-      "detail": "SOAK PASS · 500/500 RUNS COMPLETED · 500/500 REPLAYS MATCH · 0 ERRORS · 0.16 ms/RUN · SCORE 6078–14476 (AVG 10778)"
-    },
-    {
-      "name": "v1.3: soak report includes score range/avg and ms per run",
-      "ok": true,
-      "detail": "score 6078–14476 avg 10778 · 0.16 ms/run · 0.16s wall"
-    },
-    {
-      "name": "v1.3: soak report is persisted in localStorage",
+      "name": "v1.4: operator settings offers the colour-blind safe palette toggle",
       "ok": true,
       "detail": ""
     },
     {
-      "name": "v1.3: the last soak report returns after a reload",
+      "name": "v1.4: toggle swaps the renderer to the Okabe–Ito palette (body class + persisted setting)",
       "ok": true,
-      "detail": "SOAK PASS · 500/500 RUNS COMPLETED · 500/500 REPLAYS MATCH · 0 ERRORS · 0.16 ms/RUN · SCORE 6078–14476 (AVG 10778)"
+      "detail": "{'s': True, 'p': 'cb', 'body': True, 'btn': 'ON'}"
     },
     {
-      "name": "v1.3: __CRA__.runSoak(opts) returns a verified report",
+      "name": "v1.4: cb palette enables shape cues and uses Okabe–Ito orange/vermillion/sky blue",
       "ok": true,
-      "detail": "{'runs': 6, 'completed': 6, 'deterministic': 6, 'errors': 0, 'pass': True}"
+      "detail": "{'key': 'cb', 'cues': True, 'ok': '#56B4E9', 'gold': '#E69F00', 'danger': '#D55E00'}"
+    },
+    {
+      "name": "v1.4: colour-blind palette persists across a reload",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "v1.4: a full run completes in the colour-blind palette with a recorded input log",
+      "ok": true,
+      "detail": "{'tag': 'CBP1', 'score': 13406, 'inputs': 61}"
+    },
+    {
+      "name": "v1.4: board integrity re-simulates the stored run and every replay matches",
+      "ok": true,
+      "detail": "checked 1 · verified 1 · tampered 0 · 0.5 ms"
+    },
+    {
+      "name": "v1.4: the leaderboard shows the replay-verified board banner",
+      "ok": true,
+      "detail": "BOARD VERIFIED · 1/1 REPLAYS MATCH · 0 TAMPERED"
+    },
+    {
+      "name": "v1.4: the verified run is listed on the board",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "v1.4: settings shows the integrity report (re-simulated in ms)",
+      "ok": true,
+      "detail": "BOARD VERIFIED · 1/1 REPLAYS MATCH · 0 TAMPERED · 1 RUNS RE-SIMULATED IN 0.5 ms"
+    },
+    {
+      "name": "v1.4: settings shows today's booth stats (runs · players · avg · runs/hr)",
+      "ok": true,
+      "detail": "TODAY · 1 RUN · 1 PLAYER · AVG 13,406 · BEST 13,406 (S) · 1 RUNS/PLAYER · ~4/HR"
+    },
+    {
+      "name": "v1.4: __CRA__.getBoothStats() reports the day's run",
+      "ok": true,
+      "detail": "{'day': '2027-01-02', 'runs': 1, 'players': 1, 'retries': 0, 'runsPerPlayer': 1, 'avg': 13406, 'best': 13406, 'tiers': {'S': 1}, 'top': {'tag': 'CBP1', 'score': 13406, 'tier': 'S'}, 'spanMin': 0, 'runsPerHour': 4}"
+    },
+    {
+      "name": "v1.4: an edited score fails the replay check on the next load (flagged, not verified)",
+      "ok": true,
+      "detail": "tampered 1 · replay 13406 vs stored 18406"
+    },
+    {
+      "name": "v1.4: the tampered entry is hidden from the rankings and the banner says TAMPERED HIDDEN",
+      "ok": true,
+      "detail": "BOARD CHECK · 0/1 REPLAYS MATCH · 1 TAMPERED HIDDEN"
+    },
+    {
+      "name": "v1.4: the booth display reports the verification state too",
+      "ok": true,
+      "detail": "· 0 RUNS TODAY · 0/1 VERIFIED"
+    },
+    {
+      "name": "v1.4: palette toggle switches back to the standard palette",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "v1.4: service worker is active and controlling the page",
+      "ok": true,
+      "detail": "{'ok': True, 'active': True, 'controller': True}"
+    },
+    {
+      "name": "v1.4: offline reload boots the app shell from the service-worker cache",
+      "ok": true,
+      "detail": "{'v': '1.4.0', 'screen': 'attract', 'title': 'Cloud9 Reflex Arena — Booth Mini-Game', 'online': False}"
     }
   ],
   "errors": [],
   "screenshots": [
     "01-attract-desktop.png",
-    "01b-attract-v11.png",
-    "01c-attract-tv-1920x1080.png",
-    "01d-attract-tv-hotseat-1920x1080.png",
+    "02-desktop-flick.png",
     "02-desktop-flick-hit.png",
     "02-desktop-flick-streak.png",
-    "02-desktop-flick.png",
     "02-desktop-react.png",
     "02-desktop-steal.png",
-    "02b-game-ghost-duel.png",
-    "02c-game-tv-1920x1080.png",
-    "02d-game-hotseat-p2-vs-player1.png",
     "03-result-desktop.png",
-    "03b-result-hotseat-p1-locked.png",
-    "03c-result-hotseat-final.png",
     "04-replay-desktop.png",
-    "04b-attract-demo.png",
     "05-replay-verified-desktop.png",
     "06-sharecard-modal-desktop.png",
+    "share-card.png",
     "07-board-desktop.png",
-    "07b-board-tv-1920x1080.png",
     "08-attract-with-score-desktop.png",
     "09-settings-desktop.png",
     "10-display-mode.png",
     "11-display-new-entry.png",
     "12-attract-mobile.png",
+    "13-mobile-flick.png",
     "13-mobile-flick-hit.png",
     "13-mobile-flick-streak.png",
-    "13-mobile-flick.png",
     "13-mobile-react.png",
     "13-mobile-steal.png",
     "14-result-mobile.png",
     "15-board-mobile.png",
     "17-settings-soak-test.png",
-    "share-card.png"
+    "01b-attract-v11.png",
+    "02b-game-ghost-duel.png",
+    "04b-attract-demo.png",
+    "01c-attract-tv-1920x1080.png",
+    "02c-game-tv-1920x1080.png",
+    "01d-attract-tv-hotseat-1920x1080.png",
+    "03b-result-hotseat-p1-locked.png",
+    "02d-game-hotseat-p2-vs-player1.png",
+    "03c-result-hotseat-final.png",
+    "07b-board-tv-1920x1080.png",
+    "18-settings-v14-colourblind.png",
+    "18-cb-flick.png",
+    "18-cb-flick-hit.png",
+    "18-cb-flick-streak.png",
+    "18-cb-react.png",
+    "18-cb-steal.png",
+    "18-cb-result.png",
+    "19-board-verified.png",
+    "20-settings-v14-integrity-stats.png",
+    "21-board-tamper-hidden.png",
+    "22-offline-boot.png"
   ],
   "desktop": {
     "stats": {
@@ -631,8 +737,8 @@
       "steal_gauge_top": true,
       "empty_clicks": 0,
       "gauge_bands": {
-        "topBand": 595,
-        "midBand": 2320,
+        "topBand": 633,
+        "midBand": 2276,
         "bottomBand": 2891,
         "W": 650,
         "H": 650
@@ -640,7 +746,7 @@
     },
     "run": {
       "tag": "ACE",
-      "score": 13521,
+      "score": 13529,
       "seed": 424242,
       "tier": {
         "key": "S",
@@ -648,7 +754,7 @@
         "min": 10500,
         "color": "#ffb03a"
       },
-      "duration": 51629.3,
+      "duration": 51633.6,
       "inputs": 60
     }
   },
@@ -677,8 +783,8 @@
       "steal_gauge_top": true,
       "empty_clicks": 0,
       "gauge_bands": {
-        "topBand": 747,
-        "midBand": 3044,
+        "topBand": 778,
+        "midBand": 2941,
         "bottomBand": 3595,
         "W": 733,
         "H": 733
@@ -686,32 +792,17 @@
     },
     "run": {
       "tag": "MOB1",
-      "score": 10946,
+      "score": 10476,
       "seed": 777001,
       "tier": {
-        "key": "S",
-        "name": "ELITE",
-        "min": 10500,
-        "color": "#ffb03a"
+        "key": "A",
+        "name": "PRO",
+        "min": 8000,
+        "color": "#35c8ff"
       },
-      "duration": 53531.7,
+      "duration": 53618.4,
       "inputs": 50
     }
-  },
-  "v11": {
-    "ghost": {
-      "seed": 4195165999,
-      "score": 9628,
-      "inputs": 47
-    },
-    "idle_wait": 5.01
-  },
-  "v12": {
-    "p1": 13269,
-    "p2": 13318,
-    "verdict": "PLAYER 2 WINS · +49",
-    "tv_arena": 908,
-    "title_px": 218.88
   },
   "v13": {
     "soak": {
@@ -719,7 +810,7 @@
       "completed": 500,
       "deterministic": 500,
       "errors": 0,
-      "avgMsPerRun": 0.16,
+      "avgMsPerRun": 0.14,
       "scoreMin": 6078,
       "scoreMax": 14476,
       "scoreAvg": 10778,
@@ -729,12 +820,51 @@
         "A": 113,
         "S+": 79
       },
-      "wallSecs": 0.16
+      "wallSecs": 0.14
     }
   },
   "summary": {
-    "passed": 113,
+    "passed": 132,
     "failed": 0,
     "console_errors": 0
-  }
+  },
+  "v11": {
+    "ghost": {
+      "seed": 4211943618,
+      "score": 7884,
+      "inputs": 42
+    },
+    "idle_wait": 5.01
+  },
+  "v12": {
+    "p1": 13434,
+    "p2": 13329,
+    "verdict": "PLAYER 1 WINS · +105",
+    "tv_arena": 908,
+    "title_px": 218.88
+  },
+  "v14": {
+    "integrity": {
+      "checked": 1,
+      "verified": 1,
+      "tampered": 0,
+      "ms": 0.5
+    },
+    "tamperCapture": {
+      "flagged": 1,
+      "replayScore": 13406
+    },
+    "offline": {
+      "v": "1.4.0",
+      "screen": "attract",
+      "title": "Cloud9 Reflex Arena — Booth Mini-Game",
+      "online": false
+    }
+  },
+  "merged_from": [
+    "e2e-live-v14-part1.json",
+    "e2e-live-v14-part2.json",
+    "e2e-live-v14-part3.json",
+    "e2e-live-v14-part4.json"
+  ]
 }

@@ -1,0 +1,138 @@
+{
+  "base": "https://pinuna.github.io/cloud9-reflex-arena",
+  "when": "2027-01-02 13:59:21",
+  "checks": [
+    {
+      "name": "v1.4: app reports version 1.4.x",
+      "ok": true,
+      "detail": "1.4.0"
+    },
+    {
+      "name": "v1.4: colour-blind palette is OFF by default (standard palette)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "v1.4: operator settings offers the colour-blind safe palette toggle",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "v1.4: toggle swaps the renderer to the Okabe–Ito palette (body class + persisted setting)",
+      "ok": true,
+      "detail": "{'s': True, 'p': 'cb', 'body': True, 'btn': 'ON'}"
+    },
+    {
+      "name": "v1.4: cb palette enables shape cues and uses Okabe–Ito orange/vermillion/sky blue",
+      "ok": true,
+      "detail": "{'key': 'cb', 'cues': True, 'ok': '#56B4E9', 'gold': '#E69F00', 'danger': '#D55E00'}"
+    },
+    {
+      "name": "v1.4: colour-blind palette persists across a reload",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "v1.4: a full run completes in the colour-blind palette with a recorded input log",
+      "ok": true,
+      "detail": "{'tag': 'CBP1', 'score': 13406, 'inputs': 61}"
+    },
+    {
+      "name": "v1.4: board integrity re-simulates the stored run and every replay matches",
+      "ok": true,
+      "detail": "checked 1 · verified 1 · tampered 0 · 0.5 ms"
+    },
+    {
+      "name": "v1.4: the leaderboard shows the replay-verified board banner",
+      "ok": true,
+      "detail": "BOARD VERIFIED · 1/1 REPLAYS MATCH · 0 TAMPERED"
+    },
+    {
+      "name": "v1.4: the verified run is listed on the board",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "v1.4: settings shows the integrity report (re-simulated in ms)",
+      "ok": true,
+      "detail": "BOARD VERIFIED · 1/1 REPLAYS MATCH · 0 TAMPERED · 1 RUNS RE-SIMULATED IN 0.5 ms"
+    },
+    {
+      "name": "v1.4: settings shows today's booth stats (runs · players · avg · runs/hr)",
+      "ok": true,
+      "detail": "TODAY · 1 RUN · 1 PLAYER · AVG 13,406 · BEST 13,406 (S) · 1 RUNS/PLAYER · ~4/HR"
+    },
+    {
+      "name": "v1.4: __CRA__.getBoothStats() reports the day's run",
+      "ok": true,
+      "detail": "{'day': '2027-01-02', 'runs': 1, 'players': 1, 'retries': 0, 'runsPerPlayer': 1, 'avg': 13406, 'best': 13406, 'tiers': {'S': 1}, 'top': {'tag': 'CBP1', 'score': 13406, 'tier': 'S'}, 'spanMin': 0, 'runsPerHour': 4}"
+    },
+    {
+      "name": "v1.4: an edited score fails the replay check on the next load (flagged, not verified)",
+      "ok": true,
+      "detail": "tampered 1 · replay 13406 vs stored 18406"
+    },
+    {
+      "name": "v1.4: the tampered entry is hidden from the rankings and the banner says TAMPERED HIDDEN",
+      "ok": true,
+      "detail": "BOARD CHECK · 0/1 REPLAYS MATCH · 1 TAMPERED HIDDEN"
+    },
+    {
+      "name": "v1.4: the booth display reports the verification state too",
+      "ok": true,
+      "detail": "· 0 RUNS TODAY · 0/1 VERIFIED"
+    },
+    {
+      "name": "v1.4: palette toggle switches back to the standard palette",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "v1.4: service worker is active and controlling the page",
+      "ok": true,
+      "detail": "{'ok': True, 'active': True, 'controller': True}"
+    },
+    {
+      "name": "v1.4: offline reload boots the app shell from the service-worker cache",
+      "ok": true,
+      "detail": "{'v': '1.4.0', 'screen': 'attract', 'title': 'Cloud9 Reflex Arena — Booth Mini-Game', 'online': False}"
+    }
+  ],
+  "errors": [],
+  "screenshots": [
+    "18-settings-v14-colourblind.png",
+    "18-cb-flick.png",
+    "18-cb-flick-hit.png",
+    "18-cb-flick-streak.png",
+    "18-cb-react.png",
+    "18-cb-steal.png",
+    "18-cb-result.png",
+    "19-board-verified.png",
+    "20-settings-v14-integrity-stats.png",
+    "21-board-tamper-hidden.png",
+    "22-offline-boot.png"
+  ],
+  "v14": {
+    "integrity": {
+      "checked": 1,
+      "verified": 1,
+      "tampered": 0,
+      "ms": 0.5
+    },
+    "tamperCapture": {
+      "flagged": 1,
+      "replayScore": 13406
+    },
+    "offline": {
+      "v": "1.4.0",
+      "screen": "attract",
+      "title": "Cloud9 Reflex Arena — Booth Mini-Game",
+      "online": false
+    }
+  },
+  "summary": {
+    "passed": 19,
+    "failed": 0,
+    "console_errors": 0
+  }
+}

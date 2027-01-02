@@ -1,0 +1,143 @@
+{
+  "base": "https://pinuna.github.io/cloud9-reflex-arena",
+  "when": "2027-01-02 13:54:54",
+  "checks": [
+    {
+      "name": "v1.2: ?tv=1 turns on the 16:9 TV layout",
+      "ok": true,
+      "detail": "1.4.0 {'on': True, 'saved': True, 'docH': 1080, 'inH': 1080, 'docW': 1920, 'inW': 1920, 'mainFits': True, 'titlePx': 218.88}"
+    },
+    {
+      "name": "v1.2: TV attract fits 1920×1080 with no scroll",
+      "ok": true,
+      "detail": "{'on': True, 'saved': True, 'docH': 1080, 'inH': 1080, 'docW': 1920, 'inW': 1920, 'mainFits': True, 'titlePx': 218.88}"
+    },
+    {
+      "name": "v1.2: TV attract headline is scaled up for the booth monitor",
+      "ok": true,
+      "detail": "218.88px"
+    },
+    {
+      "name": "v1.2: settings shows the 16:9 TV mode toggle ON",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "v1.2: TV mode toggle switches OFF",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "v1.2: TV mode toggle switches back ON (footer button agrees)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "v1.2: TV game arena is bigger (>= 900 px) and fits the 1080 px screen",
+      "ok": true,
+      "detail": "{'w': 908, 'h': 908, 'bottom': 1027, 'inH': 1080, 'docW': 1920, 'inW': 1920}"
+    },
+    {
+      "name": "v1.2: 2P Hotseat starts OFF",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "v1.2: 2P Hotseat toggle turns ON and explains the hand-off",
+      "ok": true,
+      "detail": "2P HOTSEAT P1 PLAYS FIRST — THEN P2 RACES P1’S RUN ON THE SAME COURSE"
+    },
+    {
+      "name": "v1.2: hotseat player 1 runs clean — no ghost on the course",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "v1.2: P1 result locks player 1 and shows the hand-off banner",
+      "ok": true,
+      "detail": "2P HOTSEAT · PLAYER 1 LOCKED P1 ACE 13,434 PASS THE DEVICE TO PLAYER 2 — SAME COURSE · P1'S RUN BECOMES THE GHOST TO BEAT PLAYER 2 ▸ SAME CO"
+    },
+    {
+      "name": "v1.2: P1 result holds the auto-reset and offers PLAYER 2",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "v1.2: hand-off banner holds (no auto-reset while waiting for player 2)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "v1.2: PLAYER 2 runs the same seed with P1's run as the ghost",
+      "ok": true,
+      "detail": "seed 4211943618 vs 4211943618 · ghost {'tag': 'ACE', 'score': 0, 'entryScore': 13434, 'label': 'PLAYER 1'}"
+    },
+    {
+      "name": "v1.2: the ghost chip is relabelled PLAYER 1 for the duel",
+      "ok": true,
+      "detail": "PLAYER 1 ACE 0"
+    },
+    {
+      "name": "v1.2: player 1's ghost replay advances beside player 2",
+      "ok": true,
+      "detail": "{'tag': 'ACE', 'score': 66, 'entryScore': 13434, 'label': 'PLAYER 1'}"
+    },
+    {
+      "name": "v1.2: final banner compares P1 and P2 and names the winner",
+      "ok": true,
+      "detail": "2P HOTSEAT · FINAL P1 ACE 13,434 VS P2 13,329 PLAYER 1 WINS · +105"
+    },
+    {
+      "name": "v1.2: verdict matches the two stored scores",
+      "ok": true,
+      "detail": "P1 13434 vs P2 13329 → PLAYER 1 WINS · +105"
+    },
+    {
+      "name": "v1.2: P2 result shows the VS PLAYER 1 line and restores the auto-reset",
+      "ok": true,
+      "detail": "VS PLAYER 1 ACE 13,434 → 105 BEHIND PLAYER 1"
+    },
+    {
+      "name": "v1.2: TV board lists both hotseat runs and fits 1920×1080",
+      "ok": true,
+      "detail": "{'docH': 1080, 'inH': 1080, 'docW': 1920, 'inW': 1920, 'rows': 2}"
+    },
+    {
+      "name": "v1.2: attract keeps the last duel result in the hotseat line",
+      "ok": true,
+      "detail": "LAST DUEL P1 ACE 13,434 · P2 13,329 → PLAYER 1 WINS · +105"
+    },
+    {
+      "name": "v1.2: 2P Hotseat toggles back OFF and hides its line",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "v1.2: hotseat OFF restores the normal daily Ghost Duel",
+      "ok": true,
+      "detail": "{'tag': 'ACE', 'score': 0, 'entryScore': 13434, 'label': 'GHOST'}"
+    }
+  ],
+  "errors": [],
+  "screenshots": [
+    "01c-attract-tv-1920x1080.png",
+    "02c-game-tv-1920x1080.png",
+    "01d-attract-tv-hotseat-1920x1080.png",
+    "03b-result-hotseat-p1-locked.png",
+    "02d-game-hotseat-p2-vs-player1.png",
+    "03c-result-hotseat-final.png",
+    "07b-board-tv-1920x1080.png"
+  ],
+  "v12": {
+    "p1": 13434,
+    "p2": 13329,
+    "verdict": "PLAYER 1 WINS · +105",
+    "tv_arena": 908,
+    "title_px": 218.88
+  },
+  "summary": {
+    "passed": 23,
+    "failed": 0,
+    "console_errors": 0
+  }
+}

@@ -108,3 +108,23 @@ python3 tests/e2e.py --url https://pinuna.github.io/cloud9-reflex-arena/ --flows
   does not include display scan-out / photon latency.
 - The 500-run soak exercises the engine and replay verification headlessly,
   not the renderer; the three rendered runs above are the rendering evidence.
+
+## 6) v1.4 add-on — verified board, booth stats and offline boot (2027-01-02)
+
+Measured live on the v1.4.0 build (`https://pinuna.github.io/cloud9-reflex-arena`,
+2027-01-02 13:52–13:59 KST, `tests/e2e-report.json` merged from
+`docs/evidence/e2e-live-v14-part{1..4}.json`):
+
+| Check | Live result |
+|---|---|
+| Board integrity (load-time re-simulation of saved runs) | `BOARD VERIFIED · 1/1 REPLAYS MATCH · 0 TAMPERED` · 1 run re-simulated in **0.5 ms** (v1.4 flow) |
+| Tamper detection | stored score edited +5,000 in `localStorage` → reload → `tampered 1` · replay **13,406** vs stored **18,406** → hidden from the board (`BOARD CHECK · 0/1 REPLAYS MATCH · 1 TAMPERED HIDDEN`), display `0/1 VERIFIED` |
+| Colour-blind palette | `?cb=1` / Settings toggle → renderer palette `cb` (Okabe–Ito: `#56B4E9` / `#E69F00` / `#D55E00`, cues on); one full run in it: **13,406** (S), 62 inputs |
+| Booth stats (operator panel) | `TODAY · 1 RUN · 1 PLAYER · AVG 13,406 · BEST 13,406 (S) · 1 RUNS/PLAYER · ~4/HR` |
+| Offline boot | service worker active + controlling → `set_offline(True)` → reload → **v1.4.0 attract screen from cache** (`navigator.onLine === false`) |
+| Full live e2e (v1.4) | **132/132 checks, 0 page errors** — desktop ACE 13,529 (ELITE) 51.6 s · mobile MOB1 10,476 (PRO) 53.6 s · P1 13,434 vs P2 13,329 · soak 500/500 |
+
+Limits unchanged: these are automated checks in headless Chromium (plus synthetic
+touch for mobile), not human booth visitors. The offline check covers the app
+shell booting from the cache in one Chromium session; physical tablets and
+guest Wi-Fi remain the next field measurement.

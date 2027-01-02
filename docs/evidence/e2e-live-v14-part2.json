@@ -1,0 +1,125 @@
+{
+  "base": "https://pinuna.github.io/cloud9-reflex-arena",
+  "when": "2027-01-02 13:54:37",
+  "checks": [
+    {
+      "name": "v1.1: daily seed is shown on the attract screen",
+      "ok": true,
+      "detail": "seed 4211943618"
+    },
+    {
+      "name": "v1.1: no ghost before anyone plays today's course",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "v1.1: daily seed toggle switches OFF",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "v1.1: daily seed toggle switches back ON",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "v1.1: on-screen initials keypad has 26 letter keys",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "v1.1: initials keypad fills the 3 slots",
+      "ok": true,
+      "detail": "['A', 'C', 'E']"
+    },
+    {
+      "name": "v1.1: initials OK sets the player tag",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "v1.1: attract shows today's ghost to beat",
+      "ok": true,
+      "detail": "GHOST RVL · 7,884 TO BEAT"
+    },
+    {
+      "name": "v1.1: default run uses today's daily seed",
+      "ok": true,
+      "detail": "seed 4211943618"
+    },
+    {
+      "name": "v1.1: Ghost Duel HUD shows the ghost tag",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "v1.1: ghost replay advances alongside the live engine",
+      "ok": true,
+      "detail": "{'tag': 'RVL', 'score': 60, 'entryScore': 7884, 'label': 'GHOST'}"
+    },
+    {
+      "name": "v1.1: live delta chip shows ahead/behind",
+      "ok": true,
+      "detail": "-60"
+    },
+    {
+      "name": "v1.1: player hits score while the ghost keeps racing (live delta)",
+      "ok": true,
+      "detail": "hits 3 · you 193 · ghost 121 · delta +72"
+    },
+    {
+      "name": "v1.1: idle attract starts the auto-play demo after ~5 s",
+      "ok": true,
+      "detail": "after 5.0s · {'running': True, 't': 1516.5, 'phase': 'flick', 'score': 125, 'seed': 4211943618}"
+    },
+    {
+      "name": "v1.1: auto-play demo overlay covers the viewport",
+      "ok": true,
+      "detail": "{'x': 0, 'y': 0, 'width': 1440, 'height': 900}"
+    },
+    {
+      "name": "v1.1: touching the demo returns to the attract menu",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "v1.1: share-card URL carries seed + tag + score",
+      "ok": true,
+      "detail": "https://pinuna.github.io/cloud9-reflex-arena/?seed=2819473021&tag=ACE&score=12500"
+    },
+    {
+      "name": "v1.1: QR code embedded in the share card decodes to the link",
+      "ok": true,
+      "detail": "https://pinuna.github.io/cloud9-reflex-arena/?seed=2819473021&tag=ACE&score=1250"
+    },
+    {
+      "name": "v1.1: challenge link shows the challenge banner on attract",
+      "ok": true,
+      "detail": "CHALLENGE LINK ACE SCORED 12,345 ON THIS COURSE — BEAT IT ▸"
+    },
+    {
+      "name": "v1.1: challenge link starts the challenger's course with its ghost",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "errors": [],
+  "screenshots": [
+    "01b-attract-v11.png",
+    "02b-game-ghost-duel.png",
+    "04b-attract-demo.png"
+  ],
+  "v11": {
+    "ghost": {
+      "seed": 4211943618,
+      "score": 7884,
+      "inputs": 42
+    },
+    "idle_wait": 5.01
+  },
+  "summary": {
+    "passed": 20,
+    "failed": 0,
+    "console_errors": 0
+  }
+}
