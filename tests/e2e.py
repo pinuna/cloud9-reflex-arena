@@ -532,17 +532,37 @@ def desktop_flow(browser, base):
     check("display: hero shows the leader", dpage.locator("#display-hero-tag").inner_text().strip() == "ACE")
     shot(dpage, "10-display-mode.png")
 
-    # live sync: another tab writes a new top entry -> display updates without reload
-    page.evaluate("""async () => {
-      const m = await import('./js/leaderboard.js');
-      m.addEntry({
-        id: 'live-bolt-1', tag: 'BOLT', score: 15432, tier: 'S+', seed: 99, ts: Date.now(),
-        inputs: [[0, 1, 0, 0]],
-        breakdown: { flick: { score: 5000, accuracy: 0.95, avgMs: 260, hits: 30, bestStreak: 12 },
-                     react: { score: 5300, avgMs: 200, bestMs: 185, hits: 5, early: 0, timeouts: 0, trials: 5 },
-                     steal: { score: 5132, perfects: 5, goods: 1, misses: 0, hits: 6, reps: 6 } }
+    # live sync: another tab writes a new top entry -> display updates without reload.
+    # v1.4: the entry is a genuine bot run (real input log) so the replay-verified
+    # board integrity check accepts it — a dummy input log is exactly what the
+    # tamper check is meant to reject.
+    bolt = page.evaluate("""async () => {
+      const eng = await import('./js/engine.js');
+      const lb = await import('./js/leaderboard.js');
+      const bot = await import('./tests/bot.js');
+      const cfg = await import('./js/config.js');
+      const cur = lb.loadBoard();
+      const top = cur.entries.reduce((m, e) => Math.max(m, e.score), 0);
+      let best = null;
+      for (let k = 0; k < 6; k++) {
+        const seed = 9900 + k;
+        const run = bot.runBot(seed, bot.SIM_PROFILES[5]);
+        if (!best || run.summary.score > best.run.summary.score) best = { seed, run };
+        if (best.run.summary.score > top) break;
+      }
+      const run = best.run, s = run.summary;
+      lb.addEntry({
+        id: 'live-bolt-1', tag: 'BOLT', score: s.score, tier: cfg.tierFor(s.score).key, seed: best.seed, ts: Date.now(),
+        inputs: run.inputs.map(eng.encodeInput),
+        breakdown: {
+          flick: { score: s.flick.score, hits: s.flick.hits, missClicks: s.flick.missClicks, expires: s.flick.expires, bestStreak: s.flick.bestStreak, avgMs: s.flick.avgMs, accuracy: Number(s.flick.accuracy.toFixed(3)) },
+          react: { score: s.react.score, avgMs: s.react.avgMs, bestMs: s.react.bestMs, hits: s.react.hits, early: s.react.early, timeouts: s.react.timeouts, trials: s.react.trials },
+          steal: { score: s.steal.score, perfects: s.steal.perfects, goods: s.steal.goods, misses: s.steal.misses, hits: s.steal.hits, reps: s.steal.reps },
+        },
       });
+      return { seed: best.seed, score: s.score, inputs: run.inputs.length, prevTop: top };
     }""")
+    log_event(f"injected real bot run BOLT {bolt['score']:,} (seed {bolt['seed']}, {bolt['inputs']} inputs) above previous top {bolt['prevTop']:,}")
     dpage.wait_for_function("document.getElementById('display-list').textContent.includes('BOLT')", timeout=5000)
     dpage.wait_for_timeout(500)
     check("display: live-updates from another tab (BroadcastChannel, no network)",
