@@ -1170,6 +1170,8 @@ def v14_flow(browser, base):
           "BOARD VERIFIED" in integ_txt and "RE-SIMULATED IN" in integ_txt, integ_txt[:140])
     check("v1.4: settings shows today's booth stats (runs · players · avg · runs/hr)",
           stats_txt.startswith("TODAY · 1 RUN · 1 PLAYER") and "AVG " in stats_txt and "/HR" in stats_txt, stats_txt[:140])
+    page.evaluate("document.querySelector('#modal-settings .modal-card').scrollTop = 99999")
+    page.wait_for_timeout(150)
     shot(page, "20-settings-v14-integrity-stats.png")
     page.click("#modal-settings .modal-x")
     page.wait_for_timeout(150)
