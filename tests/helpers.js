@@ -18,3 +18,6 @@ export {
   SOAK_DEFAULT_RUNS, SOAK_PROFILES, percentile, summarizeFrames, summarizeLatency,
   pointerHitRate, soakSeed, runSoak, soakLine,
 } from '../js/telemetry.js';
+export { PALETTES, paletteFor, paletteLine } from '../js/a11y.js';
+export { replayEntry, verifyBoard, integrityLine } from '../js/integrity.js';
+export { boothStats, boothStatsLine } from '../js/stats.js';

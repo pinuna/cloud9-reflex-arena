@@ -1242,3 +1242,34 @@ body.tv-mode .board-row .score { font-size: 36px; }
 .soak-status[data-pass="true"] { border-color: rgba(77, 255, 166, 0.5); color: #b6ffdc; }
 .soak-status[data-pass="false"] { border-color: rgba(255, 120, 140, 0.6); color: #ffb3c0; }
 .soak-status[data-pass="running"] { color: var(--cyan-soft); }
+
+/* ---------------------------------------------------- v1.4 verified board + booth stats */
+.board-integrity {
+  margin: -2px auto 10px;
+  padding: 6px 12px;
+  width: fit-content;
+  max-width: 100%;
+  border: 1px solid rgba(110, 170, 235, 0.22);
+  border-radius: 999px;
+  background: rgba(8, 24, 48, 0.55);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: #8fb2d8;
+  text-align: center;
+  line-height: 1.5;
+}
+.board-integrity[data-pass="true"] { border-color: rgba(77, 255, 166, 0.5); color: #b6ffdc; }
+.board-integrity[data-pass="false"] { border-color: rgba(255, 120, 140, 0.6); color: #ffb3c0; }
+.booth-stats {
+  margin-top: 8px;
+  padding: 8px 12px;
+  border: 1px solid rgba(110, 170, 235, 0.22);
+  border-radius: 10px;
+  background: rgba(8, 24, 48, 0.55);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: #8fb2d8;
+  line-height: 1.5;
+}

@@ -237,6 +237,7 @@
           <button type="button" class="tab active" data-tab="all" role="tab" aria-selected="true">ALL-TIME</button>
           <button type="button" class="tab" data-tab="today" role="tab" aria-selected="false">TODAY</button>
         </div>
+        <div id="board-integrity" class="board-integrity" aria-live="polite"></div>
         <ol id="board-list" class="board-list"></ol>
         <div id="board-empty" class="board-empty" hidden>No runs yet. Be the first on the board!</div>
         <div class="board-note">Scores and replays are stored on this device only — no internet needed. Open <b>BOOTH DISPLAY</b> on a second monitor to show the live top 10.</div>
@@ -332,6 +333,10 @@
           <button id="set-motion" class="toggle" type="button" aria-pressed="false">OFF</button>
         </div>
         <div class="setting-row">
+          <div><b>Colour-blind safe palette</b><span>Okabe–Ito colours plus shape cues (diamond target, dashed expiring ring, hatch window, WAIT / NOW! / TOO LATE text) — also <code>?cb=1</code></span></div>
+          <button id="set-cb" class="toggle" type="button" aria-pressed="false">OFF</button>
+        </div>
+        <div class="setting-row">
           <div><b>Fullscreen</b><span>Best for booth kiosks and tablets</span></div>
           <button id="set-fullscreen" class="btn btn-s" type="button">TOGGLE</button>
         </div>
@@ -348,6 +353,10 @@
           <button id="set-soak" class="btn btn-s" type="button">RUN SOAK TEST</button>
         </div>
         <div class="setting-row">
+          <div><b>Board integrity</b><span>Re-simulates every saved run from its input log and hides any score that does not replay</span></div>
+          <button id="set-verify" class="btn btn-s" type="button">RE-VERIFY BOARD</button>
+        </div>
+        <div class="setting-row">
           <div><b>Export results</b><span>Download every run as CSV for the event report</span></div>
           <button id="set-export" class="btn btn-s" type="button">EXPORT CSV</button>
         </div>
@@ -357,12 +366,14 @@
         </div>
       </div>
       <div id="soak-status" class="soak-status" hidden aria-live="polite"></div>
+      <div id="integrity-status" class="soak-status integrity-status" hidden aria-live="polite"></div>
+      <div id="booth-stats" class="booth-stats" hidden aria-live="polite"></div>
       <div class="settings-keys">
         <span><kbd>SPACE</kbd> strike / react</span>
         <span><kbd>M</kbd> mute</span>
         <span><kbd>F</kbd> fullscreen</span>
         <span><kbd>ESC</kbd> back</span>
-        <span class="settings-version">Cloud9 Reflex Arena v1.3.0 · local-first · zero network</span>
+        <span class="settings-version">Cloud9 Reflex Arena v1.4.0 · local-first · zero network</span>
       </div>
     </div>
   </div>

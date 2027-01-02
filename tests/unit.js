@@ -12,6 +12,7 @@ import {
   GhostRunner, encodeQr, qrVersionFor, QR_MAX_BYTES, LiveBot, DEMO_PROFILE,
   duelVerdict, hotseatTag,
   SOAK_DEFAULT_RUNS, summarizeFrames, summarizeLatency, pointerHitRate, soakSeed, runSoak, soakLine,
+  PALETTES, paletteFor, paletteLine, replayEntry, verifyBoard, integrityLine, boothStats, boothStatsLine,
 } from './helpers.js';
 import { SIM_PROFILES, runBot } from './bot.js';
 
@@ -635,6 +636,103 @@ test('telemetry: built-in soak completes 12 mixed-skill runs with replay-verifie
   ok(rep.avgMsPerRun > 0 && rep.totalMs >= 0);
   ok(soakLine(rep).startsWith('SOAK PASS'), soakLine(rep));
   eq(SOAK_DEFAULT_RUNS, 500);
+});
+
+// -------------------------------------------------------- v1.4 a11y palette
+
+test('a11y: colour-blind palette swaps colours and turns on shape cues', () => {
+  const d = paletteFor('default');
+  const cb = paletteFor('cb');
+  eq(d.cues, false);
+  eq(cb.cues, true);
+  ok(cb.gold !== d.gold && cb.danger !== d.danger && cb.ok !== d.ok, 'distinct colour triad');
+  eq(paletteFor('nope').key, 'default', 'unknown key falls back');
+  ok(paletteLine('cb').includes('SHAPE CUES'), paletteLine('cb'));
+  ok(Object.keys(PALETTES).length === 2);
+});
+
+// ----------------------------------------------------- v1.4 verified board
+
+test('integrity: a stored run replays from its input log to the same score', () => {
+  const run = runBot(20261230, BOT_PROFILES[1]);
+  const entry = { id: 'v1', tag: 'BOT', seed: run.summary.seed, score: run.summary.score, inputs: run.inputs.map(encodeInput), ts: Date.now() };
+  const one = replayEntry(entry);
+  eq(one.ok, true, JSON.stringify(one));
+  eq(one.replayScore, run.summary.score, 'replayed score');
+  const rep = verifyBoard({ version: 1, entries: [entry] });
+  eq(rep.checked, 1);
+  eq(rep.verified, 1);
+  eq(rep.tampered, 0);
+  eq(rep.pass, true);
+  ok(integrityLine(rep).startsWith('BOARD VERIFIED · 1/1'), integrityLine(rep));
+});
+
+test('integrity: a hand-edited score fails the replay check and is flagged', () => {
+  const run = runBot(777, BOT_PROFILES[2]);
+  const honest = { id: 'h1', tag: 'ACE', seed: run.summary.seed, score: run.summary.score, inputs: run.inputs.map(encodeInput), ts: Date.now() };
+  const fake = { ...honest, id: 'h2', tag: 'HACK', score: honest.score + 5000 };
+  const rep = verifyBoard({ version: 1, entries: [honest, fake] });
+  eq(rep.checked, 2);
+  eq(rep.verified, 1, 'only the honest run matches');
+  eq(rep.tampered, 1);
+  eq(rep.flagged[0].id, 'h2');
+  eq(rep.flagged[0].replayScore, run.summary.score, 'reported replay score');
+  eq(rep.pass, false);
+  ok(integrityLine(rep).includes('1 TAMPERED HIDDEN'), integrityLine(rep));
+});
+
+test('integrity: entries without an input log are counted as no-log, not flagged', () => {
+  const rep = verifyBoard({ version: 1, entries: [{ id: 'x', tag: 'OLD', seed: 1, score: 9000, inputs: [], ts: 1 }] });
+  eq(rep.checked, 0);
+  eq(rep.noLog, 1);
+  eq(rep.tampered, 0);
+  eq(rep.pass, true);
+  ok(integrityLine(rep).includes('1 NO LOG'), integrityLine(rep));
+});
+
+test('leaderboard: tampered entries are excluded from rankings and CSV export', () => {
+  const day = '2027-01-02';
+  const ts = new Date(2027, 0, 2, 12, 0, 0).getTime();
+  const board = { version: 1, entries: [
+    { id: 'a', tag: 'ACE', score: 9000, ts, seed: 3, breakdown: {} },
+    { id: 'b', tag: 'HACK', score: 15000, ts, seed: 4, tampered: true, breakdown: {} },
+  ] };
+  const top = topEntries(board, 10, day);
+  eq(top.length, 1, 'tampered entry hidden');
+  eq(top[0].id, 'a');
+  eq(rankInBoard(board, 'b', day), null);
+  const csv = exportCsv(board);
+  ok(!csv.includes('HACK') && csv.includes('ACE'), 'csv excludes tampered');
+});
+
+// ------------------------------------------------------- v1.4 booth stats
+
+test('stats: boothStats counts today runs, players, retries and throughput', () => {
+  const d = (h, m) => new Date(2027, 0, 2, h, m, 0).getTime();
+  const y = new Date(2027, 0, 1, 14, 0, 0).getTime();
+  const board = { version: 1, entries: [
+    { id: '1', tag: 'ACE', score: 10000, ts: d(10, 0) },
+    { id: '2', tag: 'ACE', score: 12000, ts: d(10, 20) },
+    { id: '3', tag: 'BOB', score: 5000, ts: d(10, 30) },
+    { id: '4', tag: 'OLD', score: 8000, ts: y },
+    { id: '5', tag: 'HACK', score: 20000, ts: d(10, 10), tampered: true },
+  ] };
+  const s = boothStats(board, '2027-01-02');
+  eq(s.runs, 3, 'runs today (tampered + other day excluded)');
+  eq(s.players, 2, 'unique tags');
+  eq(s.retries, 1);
+  eq(s.runsPerPlayer, 1.5);
+  eq(s.avg, 9000);
+  eq(s.best, 12000);
+  eq(s.top.tag, 'ACE');
+  eq(s.top.tier, 'S');
+  eq(s.spanMin, 30);
+  eq(s.runsPerHour, 6);
+  eq(s.tiers.S, 1);
+  eq(s.tiers.A, 1);
+  eq(s.tiers.C, 1);
+  ok(boothStatsLine(s).startsWith('TODAY · 3 RUNS · 2 PLAYERS'), boothStatsLine(s));
+  ok(boothStatsLine(boothStats({ version: 1, entries: [] }, '2027-01-02')).includes('NO RUNS YET'));
 });
 
 // ------------------------------------------------------------------- done

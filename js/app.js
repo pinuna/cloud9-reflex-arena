@@ -22,6 +22,8 @@ import { duelVerdict, hotseatTag } from './hotseat.js';
 import {
   summarizeFrames, summarizeLatency, pointerHitRate, runSoak, soakLine, SOAK_DEFAULT_RUNS,
 } from './telemetry.js';
+import { verifyBoard, integrityLine } from './integrity.js';
+import { boothStats, boothStatsLine } from './stats.js';
 
 const $ = (id) => document.getElementById(id);
 const fmt = (n) => Number(n || 0).toLocaleString('en-US');
@@ -63,6 +65,7 @@ for (const id of [
   'modal-confirm', 'confirm-title', 'confirm-text', 'confirm-ok', 'confirm-cancel',
   'toast',
   'res-telemetry', 'set-soak', 'soak-status',
+  'set-cb', 'set-verify', 'integrity-status', 'booth-stats', 'board-integrity',
 ]) {
   els[id.replace(/-/g, '_')] = $(id);
 }
@@ -106,6 +109,8 @@ const state = {
   lastTelemetry: null,
   soak: null,
   soakBusy: false,
+  // Verified board (v1.4): last replay re-verification report of the leaderboard
+  integrity: null,
 };
 
 // ------------------------------------------------------------------- settings
@@ -121,6 +126,7 @@ function loadSettings() {
     reducedMotion: stored && typeof stored.reducedMotion === 'boolean' ? stored.reducedMotion : prefersReduced,
     dailySeed: stored && typeof stored.dailySeed === 'boolean' ? stored.dailySeed : true,
     tvMode: !!(stored && stored.tvMode),
+    colorBlind: !!(stored && stored.colorBlind),
   };
   applySettings();
 }
@@ -158,6 +164,23 @@ function applySettings() {
     els.btn_tv_a.textContent = tv ? 'TV MODE: ON' : 'TV MODE: OFF';
     els.btn_tv_a.setAttribute('aria-pressed', String(tv));
   }
+  // Colour-blind safe palette + shape cues (v1.4)
+  const cb = !!state.settings.colorBlind;
+  document.body.classList.toggle('cb-mode', cb);
+  if (els.set_cb) {
+    els.set_cb.textContent = cb ? 'ON' : 'OFF';
+    els.set_cb.setAttribute('aria-pressed', String(cb));
+  }
+  if (state.renderer) state.renderer.setPalette(cb ? 'cb' : 'default');
+  if (state.demoRenderer) state.demoRenderer.setPalette(cb ? 'cb' : 'default');
+}
+
+function toggleColorBlind() {
+  state.settings.colorBlind = !state.settings.colorBlind;
+  applySettings();
+  saveSettings();
+  state.sfx.ui();
+  toast(state.settings.colorBlind ? 'COLOUR-BLIND SAFE PALETTE · ON' : 'COLOUR-BLIND SAFE PALETTE · OFF');
 }
 
 function toggleTvMode() {
@@ -699,6 +722,7 @@ function finishRun() {
     result = { rank: 1, board: state.board, isBest: true };
   }
   state.board = result.board;
+  runBoardIntegrity();
 
   // Ghost Duel verdict: let today's ghost finish its own replay and compare
   // the two verified final scores.
@@ -912,6 +936,7 @@ function saveResultTag() {
   const tag = sanitizeTag(els.res_tag_input.value);
   state.run.entry.tag = tag;
   state.board = updateEntryTag(state.run.entry.id, tag);
+  runBoardIntegrity();
   els.res_tagpill.textContent = tag;
   els.res_tag_input.value = tag === 'GUEST' ? '' : tag;
   toast(`TAG SAVED · ${tag}`);
@@ -921,6 +946,7 @@ function saveResultTag() {
 // -------------------------------------------------------------------- board
 
 function renderBoard() {
+  renderIntegrityUI();
   const day = state.boardTab === 'today' ? dayKey() : null;
   const list = topEntries(state.board, BOARD_SHOW, day);
   els.board_empty.hidden = list.length > 0;
@@ -980,7 +1006,9 @@ function updateClock() {
 function renderDisplay(freshId) {
   const top = topEntries(state.board, 10);
   const todayCount = topEntries(state.board, 999, dayKey()).length;
-  els.display_day.textContent = `· ${todayCount} RUN${todayCount === 1 ? '' : 'S'} TODAY`;
+  const rep = state.integrity;
+  const verifiedNote = rep ? ` · ${rep.verified}/${rep.checked} VERIFIED` : '';
+  els.display_day.textContent = `· ${todayCount} RUN${todayCount === 1 ? '' : 'S'} TODAY${verifiedNote}`;
   els.display_empty.hidden = top.length > 0;
   els.display_list.innerHTML = top.map((e, i) => {
     const tier = tierFor(e.score);
@@ -1063,6 +1091,7 @@ function openReplay(entry) {
   closeAllModals();
 
   const renderer = new ArenaRenderer(els.replay_canvas);
+  renderer.setPalette(state.settings.colorBlind ? 'cb' : 'default');
   renderer.reducedMotion = !!state.settings.reducedMotion;
   const engine = new ArenaEngine(entry.seed);
   const inputs = entry.inputs.map(decodeInput);
@@ -1295,6 +1324,49 @@ function renderSoak() {
   els.soak_status.textContent = soakLine(r);
 }
 
+// ------------------------------------------- verified board + booth stats (v1.4)
+
+// Re-simulate every saved run and flag any score whose replay does not match.
+// Flagged entries get `tampered = true` in memory only (never written back to
+// storage) and are excluded from rankings, ghosts, the display and CSV export.
+function applyIntegrityFlags(report) {
+  const flagged = new Set((report.flagged || []).map(f => f.id));
+  for (const e of state.board.entries) {
+    if (flagged.has(e.id)) e.tampered = true;
+    else if (e.tampered) delete e.tampered;
+  }
+}
+
+function runBoardIntegrity() {
+  const rep = verifyBoard(state.board);
+  state.integrity = rep;
+  applyIntegrityFlags(rep);
+  renderIntegrityUI();
+  return rep;
+}
+
+function renderIntegrityUI() {
+  const rep = state.integrity;
+  if (els.board_integrity) {
+    els.board_integrity.hidden = !rep;
+    if (rep) {
+      els.board_integrity.textContent = integrityLine(rep);
+      els.board_integrity.dataset.pass = String(!!rep.pass);
+    }
+  }
+  if (els.integrity_status) {
+    els.integrity_status.hidden = !rep;
+    if (rep) {
+      els.integrity_status.dataset.pass = String(!!rep.pass);
+      els.integrity_status.textContent = `${integrityLine(rep)} · ${rep.checked} RUNS RE-SIMULATED IN ${rep.ms} ms`;
+    }
+  }
+  if (els.booth_stats) {
+    els.booth_stats.hidden = false;
+    els.booth_stats.textContent = boothStatsLine(boothStats(state.board, dayKey()));
+  }
+}
+
 // Staff button: runs N consecutive full bot runs through the real engine and
 // verifies every replay. 500 runs take well under a second on a laptop, so it
 // runs inline after one paint with a "RUNNING…" state shown first.
@@ -1417,6 +1489,7 @@ function startDemo() {
   if (state.demo) return;
   if (!state.demoRenderer) state.demoRenderer = new ArenaRenderer(els.demo_canvas);
   const renderer = state.demoRenderer;
+  renderer.setPalette(state.settings.colorBlind ? 'cb' : 'default');
   renderer.reset();
   const daily = state.settings.dailySeed !== false;
   const seed = daily ? dailySeed(dayKey()) : randomSeed();
@@ -1510,7 +1583,7 @@ function bindEvents() {
   els.btn_sound.addEventListener('click', toggleSound);
   els.btn_sound_g.addEventListener('click', toggleSound);
   els.btn_fullscreen.addEventListener('click', toggleFullscreen);
-  els.btn_settings.addEventListener('click', () => { state.sfx.ui(); openModal('modal-settings'); });
+  els.btn_settings.addEventListener('click', () => { state.sfx.ui(); renderIntegrityUI(); openModal('modal-settings'); });
   els.btn_board_a.addEventListener('click', () => { state.sfx.ui(); showScreen('board'); });
   els.btn_display_a.addEventListener('click', openDisplayWindow);
   els.btn_display_b.addEventListener('click', openDisplayWindow);
@@ -1582,6 +1655,7 @@ function bindEvents() {
       onOk: () => {
         state.board = clearBoard();
         state.run = null;
+        runBoardIntegrity();
         renderBoard();
         renderAttract();
         toast('LEADERBOARD RESET');
@@ -1620,6 +1694,12 @@ function bindEvents() {
   });
   els.set_fullscreen.addEventListener('click', toggleFullscreen);
   els.set_tv.addEventListener('click', toggleTvMode);
+  if (els.set_cb) els.set_cb.addEventListener('click', toggleColorBlind);
+  if (els.set_verify) els.set_verify.addEventListener('click', () => {
+    const rep = runBoardIntegrity();
+    state.sfx.ui();
+    toast(rep.pass ? `BOARD VERIFIED · ${rep.verified}/${rep.checked}` : `BOARD CHECK · ${rep.tampered} TAMPERED HIDDEN`);
+  });
   els.set_display.addEventListener('click', () => { closeModal('modal-settings'); openDisplayWindow(); });
   els.set_export.addEventListener('click', doExportCsv);
   if (els.set_soak) els.set_soak.addEventListener('click', () => runBoothSoak());
@@ -1703,6 +1783,7 @@ function bindEvents() {
   // keep board in sync across tabs (booth display on a second monitor)
   onBoardChange(() => {
     state.board = loadBoard();
+    runBoardIntegrity();
     if (state.screen === 'attract') renderAttract();
     else if (state.screen === 'board') renderBoard();
     else if (state.screen === 'display') handleDisplayUpdate();
@@ -1733,11 +1814,17 @@ function boot() {
   renderAttract();
   applySettings();
   renderSoak();
+  runBoardIntegrity();
 
   const params = new URLSearchParams(location.search);
   // 16:9 TV layout can be requested by link as well as by the settings toggle.
   if (params.get('tv') === '1' || params.get('tv') === 'true') {
     state.settings.tvMode = true;
+    saveSettings();
+    applySettings();
+  }
+  if (params.get('cb') === '1' || params.get('cb') === 'true') {
+    state.settings.colorBlind = true;
     saveSettings();
     applySettings();
   }
@@ -1783,6 +1870,11 @@ function boot() {
       last: state.hotseat.last ? { verdict: state.hotseat.last.verdict.text, winner: state.hotseat.last.verdict.winner, delta: state.hotseat.last.verdict.delta } : null,
     }),
     getTelemetry: () => ({ last: state.lastTelemetry, soak: state.soak }),
+    getIntegrity: () => state.integrity,
+    verifyBoard: () => runBoardIntegrity(),
+    getBoothStats: () => boothStats(state.board, dayKey()),
+    getPalette: () => (state.renderer ? state.renderer.palette.key : null),
+    toggleColorBlind,
     runSoak: (opts) => runSoak(opts),
     runBoothSoak: (n) => runBoothSoak(n || SOAK_DEFAULT_RUNS),
     getDemo: () => (state.demo ? { running: true, t: performance.now() - state.demo.t0, phase: state.demo.engine.phase, score: state.demo.score, seed: state.demo.seed } : { running: false }),

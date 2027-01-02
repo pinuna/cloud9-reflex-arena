@@ -115,12 +115,14 @@ export function clearBoard(storage) {
 }
 
 export function topEntries(board, n = 10, day = null) {
-  const list = (board?.entries || []).filter(e => (day ? dayKey(e.ts) === day : true));
+  // Entries flagged by the v1.4 board integrity check (a score that does not
+  // replay from its input log) never appear in rankings, ghosts or exports.
+  const list = (board?.entries || []).filter(e => e.tampered !== true && (day ? dayKey(e.ts) === day : true));
   return sortEntries(list.slice()).slice(0, n);
 }
 
 export function rankInBoard(board, id, day = null) {
-  const list = sortEntries((board?.entries || []).filter(e => (day ? dayKey(e.ts) === day : true)).slice());
+  const list = sortEntries((board?.entries || []).filter(e => e.tampered !== true && (day ? dayKey(e.ts) === day : true)).slice());
   const i = list.findIndex(e => e.id === id);
   return i >= 0 ? i + 1 : null;
 }

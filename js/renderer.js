@@ -6,6 +6,7 @@
 // function of engine time, which keeps replays frame-accurate.
 
 import { FLICK, REACT } from './config.js';
+import { PALETTES, paletteFor } from './a11y.js';
 import { mulberry32 } from './rng.js';
 
 const TAU = Math.PI * 2;
@@ -58,6 +59,7 @@ export class ArenaRenderer {
     this.size = 600;          // CSS pixels (square)
     this.dpr = 1;
     this.reducedMotion = false;
+    this.palette = PALETTES.default;   // colour-blind safe palette (v1.4)
     this.particles = [];
     this.floaters = [];
     this.rings = [];
@@ -76,6 +78,10 @@ export class ArenaRenderer {
       this._ro = new ResizeObserver(() => this.resize());
       this._ro.observe(canvas);
     }
+  }
+
+  setPalette(key) {
+    this.palette = paletteFor(key);
   }
 
   resize() {
@@ -152,52 +158,53 @@ export class ArenaRenderer {
   /** Feed an engine event into the visual effects layer. */
   onEvent(ev) {
     const t = ev.t;
+    const p = this.palette;
     switch (ev.type) {
       case 'target_hit': {
         const gold = ev.mult >= 1.5;
-        this._burst(ev.x, ev.y, 14 + Math.min(12, ev.streak), 260, 460, gold ? ['#ffd24a', '#ffffff', '#7fe0ff'] : ['#7fe0ff', '#ffffff', '#35c8ff'], 5, t);
-        this._ring(ev.x, ev.y, ev.r * 0.7, ev.r * 2.6, 320, gold ? '#ffd24a' : '#7fe0ff', 4, t);
-        this._float(ev.x, ev.y - ev.r - 12, `+${ev.points}`, gold ? '#ffd24a' : '#ffffff', 42 + Math.min(16, ev.streak), 780, t);
-        if (ev.mult > 1) this._float(ev.x, ev.y - ev.r - 56, `x${ev.mult}`, '#7fe0ff', 26, 780, t, -46);
+        this._burst(ev.x, ev.y, 14 + Math.min(12, ev.streak), 260, 460, gold ? [p.gold, '#ffffff', p.okBright] : [p.okBright, '#ffffff', p.ok], 5, t);
+        this._ring(ev.x, ev.y, ev.r * 0.7, ev.r * 2.6, 320, gold ? p.gold : p.okBright, 4, t);
+        this._float(ev.x, ev.y - ev.r - 12, `+${ev.points}`, gold ? p.gold : '#ffffff', 42 + Math.min(16, ev.streak), 780, t);
+        if (ev.mult > 1) this._float(ev.x, ev.y - ev.r - 56, `x${ev.mult}`, p.okBright, 26, 780, t, -46);
         if (ev.streak >= 5 && ev.streak % 5 === 0) this._shake(4 + Math.min(6, ev.streak / 4), 180, t);
         break;
       }
       case 'target_expire':
-        this._ring(ev.x, ev.y, ev.r * 0.9, ev.r * 1.5, 260, 'rgba(150,170,200,0.6)', 3, t);
-        this._float(ev.x, ev.y - ev.r - 8, 'MISS', '#8fa3c0', 26, 560, t, -34);
+        this._ring(ev.x, ev.y, ev.r * 0.9, ev.r * 1.5, 260, p.expireRing, 3, t);
+        this._float(ev.x, ev.y - ev.r - 8, 'MISS', p.miss, 26, 560, t, -34);
         break;
       case 'miss_click':
-        this._ring(ev.x, ev.y, 12, 70, 260, '#ff5470', 4, t);
-        this._float(ev.x, ev.y - 20, `-${ev.penalty}`, '#ff5470', 30, 560, t, -40);
+        this._ring(ev.x, ev.y, 12, 70, 260, p.danger, 4, t);
+        this._float(ev.x, ev.y - 20, `-${ev.penalty}`, p.danger, 30, 560, t, -40);
         this._shake(5, 140, t);
         break;
       case 'react_hit': {
         const fast = ev.ms <= 200;
-        this._burst(500, 470, fast ? 28 : 16, 320, 520, fast ? ['#ffd24a', '#ffffff', '#7fe0ff'] : ['#7fe0ff', '#ffffff'], 5, t);
-        this._ring(500, 470, 60, 380, 380, fast ? '#ffd24a' : '#7fe0ff', 6, t);
-        this._float(500, 720, `${ev.ms} ms`, fast ? '#ffd24a' : '#ffffff', 54, 800, t, -40);
-        this._float(500, 790, `+${ev.points}`, '#7fe0ff', 40, 800, t, -30);
+        this._burst(500, 470, fast ? 28 : 16, 320, 520, fast ? [p.gold, '#ffffff', p.okBright] : [p.okBright, '#ffffff'], 5, t);
+        this._ring(500, 470, 60, 380, 380, fast ? p.gold : p.okBright, 6, t);
+        this._float(500, 720, `${ev.ms} ms`, fast ? p.gold : '#ffffff', 54, 800, t, -40);
+        this._float(500, 790, `+${ev.points}`, p.okBright, 40, 800, t, -30);
         break;
       }
       case 'react_early':
       case 'react_timeout':
-        this._ring(500, 470, 40, 300, 320, '#ff5470', 6, t);
+        this._ring(500, 470, 40, 300, 320, p.danger, 6, t);
         this._shake(7, 200, t);
         break;
       case 'steal_hit':
-        this._burst(STEAL_CORE.x, STEAL_CORE.y, ev.perfect ? 30 : 18, 340, 560, ev.perfect ? ['#ffd24a', '#fff4c2', '#ffffff'] : ['#7fe0ff', '#ffffff'], 6, t);
-        this._ring(STEAL_CORE.x, STEAL_CORE.y, 90, 300, 380, ev.perfect ? '#ffd24a' : '#7fe0ff', 5, t);
-        this._float(STEAL_CORE.x, STEAL_FLOAT_Y, `${ev.label} +${ev.points}`, ev.perfect ? '#ffd24a' : '#7fe0ff', ev.perfect ? 46 : 40, 760, t, -30);
+        this._burst(STEAL_CORE.x, STEAL_CORE.y, ev.perfect ? 30 : 18, 340, 560, ev.perfect ? [p.gold, p.goldLight, '#ffffff'] : [p.okBright, '#ffffff'], 6, t);
+        this._ring(STEAL_CORE.x, STEAL_CORE.y, 90, 300, 380, ev.perfect ? p.gold : p.okBright, 5, t);
+        this._float(STEAL_CORE.x, STEAL_FLOAT_Y, `${ev.label} +${ev.points}`, ev.perfect ? p.gold : p.okBright, ev.perfect ? 46 : 40, 760, t, -30);
         if (ev.perfect) this._shake(7, 200, t);
         break;
       case 'steal_miss':
       case 'steal_expire':
-        this._ring(STEAL_CORE.x, STEAL_CORE.y, 60, 260, 300, '#ff5470', 5, t);
-        this._float(STEAL_CORE.x, STEAL_FLOAT_Y, ev.label || 'MISSED', '#ff5470', 38, 700, t, -26);
+        this._ring(STEAL_CORE.x, STEAL_CORE.y, 60, 260, 300, p.danger, 5, t);
+        this._float(STEAL_CORE.x, STEAL_FLOAT_Y, ev.label || 'MISSED', p.danger, 38, 700, t, -26);
         this._shake(6, 170, t);
         break;
       case 'run_end':
-        this._burst(500, 420, 70, 520, 900, ['#7fe0ff', '#ffd24a', '#ffffff', '#35c8ff'], 6, t);
+        this._burst(500, 420, 70, 520, 900, [p.okBright, p.gold, '#ffffff', p.ok], 6, t);
         break;
       default:
         break;
@@ -220,12 +227,13 @@ export class ArenaRenderer {
   /** Live Ghost Duel: faint violet marks for the ghost's own hits. */
   onGhostEvent(ev) {
     const t = ev.t;
+    const p = this.palette;
     if (ev.type === 'target_hit') {
-      this._ring(ev.x, ev.y, ev.r * 0.8, ev.r * 1.7, 280, 'rgba(198,166,255,0.75)', 3, t);
+      this._ring(ev.x, ev.y, ev.r * 0.8, ev.r * 1.7, 280, p.ghostSoft, 3, t);
     } else if (ev.type === 'steal_hit') {
-      this._ring(STEAL_CORE.x, STEAL_CORE.y, 96, 230, 300, 'rgba(198,166,255,0.7)', 4, t);
+      this._ring(STEAL_CORE.x, STEAL_CORE.y, 96, 230, 300, p.ghostSoft, 4, t);
     } else if (ev.type === 'react_hit') {
-      this._ring(500, 470, 70, 250, 300, 'rgba(198,166,255,0.7)', 4, t);
+      this._ring(500, 470, 70, 250, 300, p.ghostSoft, 4, t);
     }
   }
 
@@ -357,12 +365,13 @@ export class ArenaRenderer {
   // --------------------------------------------------------------------- FLICK
 
   _drawFlick(ctx, engine, t) {
+    const p = this.palette;
     const tg = engine.flick.active;
     if (!tg) {
       // spawn-gap: faint crosshair hint at the last position
       ctx.save();
       ctx.globalAlpha = 0.18;
-      ctx.strokeStyle = '#7fe0ff';
+      ctx.strokeStyle = p.okBright;
       ctx.lineWidth = 2;
       ctx.beginPath();
       ctx.arc(500, 500, 26, 0, TAU);
@@ -382,29 +391,42 @@ export class ArenaRenderer {
 
     // soft halo
     const halo = ctx.createRadialGradient(x, y, r * 0.2, x, y, r * 2.6);
-    halo.addColorStop(0, 'rgba(80,210,255,0.30)');
-    halo.addColorStop(1, 'rgba(80,210,255,0)');
+    halo.addColorStop(0, p.okHalo0);
+    halo.addColorStop(1, p.okHalo1);
     ctx.fillStyle = halo;
     ctx.beginPath();
     ctx.arc(x, y, r * 2.6, 0, TAU);
     ctx.fill();
 
     // countdown ring
+    const low = remain <= 0.35;
     ctx.lineWidth = 7;
     ctx.lineCap = 'round';
-    ctx.strokeStyle = remain > 0.35 ? 'rgba(53,200,255,0.95)' : 'rgba(255,92,110,0.95)';
+    ctx.strokeStyle = low ? p.dangerSoft : p.okSoft;
     ctx.beginPath();
     ctx.arc(x, y, r + 16, -Math.PI / 2, -Math.PI / 2 + TAU * remain);
     ctx.stroke();
     ctx.lineCap = 'butt';
+    // non-colour cue for "about to expire": a dashed outer ring (shown in the
+    // colour-blind palette; colour alone never separates states there)
+    if (low && p.cues) {
+      ctx.save();
+      ctx.setLineDash([5, 7]);
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = p.danger;
+      ctx.beginPath();
+      ctx.arc(x, y, r + 24, 0, TAU);
+      ctx.stroke();
+      ctx.restore();
+    }
 
     // disc
     const grad = ctx.createRadialGradient(x - r * 0.32, y - r * 0.36, r * 0.08, x, y, r);
     grad.addColorStop(0, '#ffffff');
-    grad.addColorStop(0.32, '#8fe4ff');
-    grad.addColorStop(0.78, '#1f8fff');
-    grad.addColorStop(1, '#0a58cf');
-    ctx.shadowColor = 'rgba(53,200,255,0.85)';
+    grad.addColorStop(0.32, p.discLight);
+    grad.addColorStop(0.78, p.discMid);
+    grad.addColorStop(1, p.okDeep);
+    ctx.shadowColor = p.okGlow;
     ctx.shadowBlur = 28;
     ctx.fillStyle = grad;
     ctx.beginPath();
@@ -422,12 +444,24 @@ export class ArenaRenderer {
     ctx.beginPath();
     ctx.arc(x, y, r * 0.17, 0, TAU);
     ctx.fill();
+    // colour-blind cue: a diamond inside the target marks it as a live target
+    if (p.cues) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(Math.PI / 4);
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = '#ffffff';
+      const k = r * 0.34;
+      ctx.strokeRect(-k, -k, 2 * k, 2 * k);
+      ctx.restore();
+    }
     ctx.restore();
   }
 
   // ------------------------------------------------------------------ REACT
 
   _drawReact(ctx, engine, t) {
+    const p = this.palette;
     const r = engine.react;
     const cx = 500, cy = 470;
 
@@ -435,15 +469,15 @@ export class ArenaRenderer {
       ctx.save();
       for (let i = 0; i < 3; i++) {
         const rad = 70 + i * 52 + 10 * Math.sin(t / 260 + i * 1.1);
-        ctx.strokeStyle = `rgba(53,200,255,${0.22 - i * 0.055})`;
+        ctx.strokeStyle = `rgba(${p.okRgb},${0.22 - i * 0.055})`;
         ctx.lineWidth = 3;
         ctx.beginPath();
         ctx.arc(cx, cy, rad, 0, TAU);
         ctx.stroke();
       }
       const glow = ctx.createRadialGradient(cx, cy, 5, cx, cy, 130);
-      glow.addColorStop(0, 'rgba(53,200,255,0.16)');
-      glow.addColorStop(1, 'rgba(53,200,255,0)');
+      glow.addColorStop(0, `rgba(${p.okRgb},0.16)`);
+      glow.addColorStop(1, `rgba(${p.okRgb},0)`);
       ctx.fillStyle = glow;
       ctx.beginPath();
       ctx.arc(cx, cy, 130, 0, TAU);
@@ -461,7 +495,7 @@ export class ArenaRenderer {
         const rad = 90 + (age * (0.9 + i * 0.35));
         const a = clamp(1 - age / (420 + i * 200), 0, 1) * 0.75;
         if (a > 0) {
-          ctx.strokeStyle = `rgba(180,240,255,${a})`;
+          ctx.strokeStyle = `rgba(${p.okBrightRgb},${a})`;
           ctx.lineWidth = 10 - i * 4;
           ctx.beginPath();
           ctx.arc(cx, cy, rad, 0, TAU);
@@ -470,12 +504,12 @@ export class ArenaRenderer {
       }
       const glow = ctx.createRadialGradient(cx, cy, 10, cx, cy, 520);
       glow.addColorStop(0, `rgba(255,255,255,${0.15 + flash * 0.45})`);
-      glow.addColorStop(0.45, `rgba(53,200,255,${0.10 + flash * 0.3})`);
-      glow.addColorStop(1, 'rgba(53,200,255,0)');
+      glow.addColorStop(0.45, `rgba(${p.okRgb},${0.10 + flash * 0.3})`);
+      glow.addColorStop(1, `rgba(${p.okRgb},0)`);
       ctx.fillStyle = glow;
       ctx.fillRect(0, 0, 1000, 1000);
       if (flash > 0) {
-        ctx.fillStyle = `rgba(215,245,255,${flash * 0.55})`;
+        ctx.fillStyle = `rgba(${p.okBrightRgb},${flash * 0.55})`;
         ctx.fillRect(0, 0, 1000, 1000);
       }
       ctx.restore();
@@ -487,15 +521,15 @@ export class ArenaRenderer {
       const good = r.feedback.label === 'HIT';
       ctx.save();
       const rad = 120 + easeOutCubic(clamp(age / 420, 0, 1)) * 260;
-      ctx.strokeStyle = good ? `rgba(53,200,255,${clamp(1 - age / 420, 0, 1) * 0.6})` : `rgba(255,84,112,${clamp(1 - age / 420, 0, 1) * 0.6})`;
+      ctx.strokeStyle = good ? `rgba(${p.okRgb},${clamp(1 - age / 420, 0, 1) * 0.6})` : `rgba(${p.dangerRgb},${clamp(1 - age / 420, 0, 1) * 0.6})`;
       ctx.lineWidth = 5;
       ctx.beginPath();
       ctx.arc(cx, cy, rad, 0, TAU);
       ctx.stroke();
       if (!good) {
         const g = ctx.createRadialGradient(500, 500, 100, 500, 500, 700);
-        g.addColorStop(0, 'rgba(255,84,112,0.10)');
-        g.addColorStop(1, 'rgba(255,84,112,0)');
+        g.addColorStop(0, `rgba(${p.dangerRgb},0.10)`);
+        g.addColorStop(1, `rgba(${p.dangerRgb},0)`);
         ctx.fillStyle = g;
         ctx.fillRect(0, 0, 1000, 1000);
       }
@@ -506,6 +540,7 @@ export class ArenaRenderer {
   // ------------------------------------------------------------------ STEAL
 
   _drawSteal(ctx, engine, t) {
+    const p = this.palette;
     const s = engine.steal;
     let hp = 100;
     if (s.status === 'active') hp = engine.stealHp(t);
@@ -519,7 +554,7 @@ export class ArenaRenderer {
 
     // ---- core orb (centre of the arena, below the top gauge)
     const halo = ctx.createRadialGradient(cx, cy, R * 0.5, cx, cy, R * 2.7);
-    halo.addColorStop(0, inWindow ? 'rgba(255,210,74,0.26)' : 'rgba(53,200,255,0.20)');
+    halo.addColorStop(0, inWindow ? `rgba(${p.goldRgb},0.26)` : `rgba(${p.okRgb},0.20)`);
     halo.addColorStop(1, 'rgba(0,0,0,0)');
     ctx.fillStyle = halo;
     ctx.beginPath();
@@ -533,8 +568,8 @@ export class ArenaRenderer {
     ctx.arc(cx, cy, R + 28, 0, TAU);
     ctx.stroke();
     ctx.lineCap = 'round';
-    ctx.strokeStyle = inWindow ? '#ffd24a' : (hp < s.center - s.half ? '#ff6b7f' : '#35c8ff');
-    if (inWindow) { ctx.shadowColor = '#ffd24a'; ctx.shadowBlur = 22; }
+    ctx.strokeStyle = inWindow ? p.gold : (hp < s.center - s.half ? p.dangerHp : p.ok);
+    if (inWindow) { ctx.shadowColor = p.goldGlow; ctx.shadowBlur = 22; }
     ctx.beginPath();
     ctx.arc(cx, cy, R + 28, -Math.PI / 2, -Math.PI / 2 + TAU * (hp / 100));
     ctx.stroke();
@@ -544,15 +579,15 @@ export class ArenaRenderer {
     // orb body
     const body = ctx.createRadialGradient(cx - R * 0.3, cy - R * 0.35, R * 0.1, cx, cy, R);
     if (inWindow) {
-      body.addColorStop(0, '#fff8d8');
-      body.addColorStop(0.45, '#ffc94a');
-      body.addColorStop(1, '#9a5b00');
+      body.addColorStop(0, p.goldLight);
+      body.addColorStop(0.45, p.goldMid);
+      body.addColorStop(1, p.goldDeep);
     } else {
-      body.addColorStop(0, '#d8f6ff');
-      body.addColorStop(0.45, '#1f9bff');
-      body.addColorStop(1, '#062b7a');
+      body.addColorStop(0, p.discLight);
+      body.addColorStop(0.45, p.discMid);
+      body.addColorStop(1, p.okDeep);
     }
-    ctx.shadowColor = inWindow ? 'rgba(255,210,74,0.9)' : 'rgba(53,200,255,0.65)';
+    ctx.shadowColor = inWindow ? p.goldGlow : `rgba(${p.okRgb},0.65)`;
     ctx.shadowBlur = 24;
     ctx.fillStyle = body;
     ctx.beginPath();
@@ -585,8 +620,8 @@ export class ArenaRenderer {
     // filled portion = remaining HP (drains right -> left)
     const edgeX = bx + ((100 - hp) / 100) * bw;
     const fillGrad = ctx.createLinearGradient(bx, 0, bx + bw, 0);
-    fillGrad.addColorStop(0, '#0b84ff');
-    fillGrad.addColorStop(1, '#7fe0ff');
+    fillGrad.addColorStop(0, p.bar0);
+    fillGrad.addColorStop(1, p.bar1);
     ctx.save();
     roundRectPath(ctx, bx, by, bw, bh, 12);
     ctx.clip();
@@ -599,12 +634,27 @@ export class ArenaRenderer {
     const wx1 = bx + ((100 - (s.center + s.half)) / 100) * bw;
     const wx2 = bx + ((100 - (s.center - s.half)) / 100) * bw;
     ctx.save();
-    ctx.shadowColor = 'rgba(255,210,74,0.9)';
+    ctx.shadowColor = p.goldGlow;
     ctx.shadowBlur = inWindow ? 26 : 14;
-    ctx.fillStyle = inWindow ? 'rgba(255,210,74,0.75)' : 'rgba(255,210,74,0.42)';
+    ctx.fillStyle = inWindow ? p.goldSoft : p.goldDim;
     roundRectPath(ctx, wx1, by - 8, wx2 - wx1, bh + 16, 8);
     ctx.fill();
     ctx.restore();
+    // non-colour cue: diagonal hatch inside the window while it is live
+    if (inWindow) {
+      ctx.save();
+      roundRectPath(ctx, wx1, by - 8, wx2 - wx1, bh + 16, 8);
+      ctx.clip();
+      ctx.strokeStyle = 'rgba(0,0,0,0.38)';
+      ctx.lineWidth = 5;
+      for (let hx = wx1 - (bh + 16); hx < wx2 + (bh + 16); hx += 16) {
+        ctx.beginPath();
+        ctx.moveTo(hx, by + bh + 8);
+        ctx.lineTo(hx + bh + 16, by - 8);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
     const wcx = (wx1 + wx2) / 2;
     ctx.strokeStyle = 'rgba(255,255,255,0.85)';
     ctx.lineWidth = 2;
@@ -618,12 +668,24 @@ export class ArenaRenderer {
     // window label
     ctx.font = '700 20px "JetBrains Mono", monospace';
     ctx.textAlign = 'center';
-    ctx.fillStyle = inWindow ? '#ffe08a' : 'rgba(255,210,74,0.75)';
+    ctx.fillStyle = inWindow ? p.goldText : p.goldSoft;
     ctx.fillText('STRIKE WINDOW', wcx, by - 26);
+
+    // text state cue (always on — the gauge state is never colour-only):
+    // WAIT (core still draining) -> NOW! (inside the window) -> TOO LATE
+    const stateText = s.status === 'active'
+      ? (inWindow ? 'NOW!' : (hp > s.center + s.half ? 'WAIT' : 'TOO LATE'))
+      : '';
+    if (stateText) {
+      ctx.textAlign = 'left';
+      ctx.font = '800 26px "Barlow Condensed", "Arial Narrow", sans-serif';
+      ctx.fillStyle = inWindow ? p.goldText : (hp > s.center + s.half ? p.okBright : p.danger);
+      ctx.fillText(stateText, bx + 6, by - 26);
+    }
 
     // HP edge marker
     ctx.fillStyle = '#ffffff';
-    ctx.shadowColor = '#7fe0ff';
+    ctx.shadowColor = p.okBright;
     ctx.shadowBlur = 14;
     ctx.beginPath();
     ctx.moveTo(edgeX, by - 4);
@@ -757,7 +819,7 @@ export class ArenaRenderer {
         if (b.t - a.t > 900) continue;
         const k = clamp(1 - (t - b.t) / 900, 0, 1);
         if (k <= 0) continue;
-        ctx.strokeStyle = `rgba(198,166,255,${0.55 * k})`;
+        ctx.strokeStyle = `rgba(${this.palette.ghostRgb},${0.55 * k})`;
         ctx.beginPath();
         ctx.moveTo(a.x, a.y);
         ctx.lineTo(b.x, b.y);
@@ -770,8 +832,8 @@ export class ArenaRenderer {
     const age = Math.max(0, t - c.born);
     const pulse = age < 260 ? 1 + (1 - age / 260) * 0.6 : 1;
     ctx.save();
-    ctx.strokeStyle = '#c6a6ff';
-    ctx.fillStyle = 'rgba(198,166,255,0.95)';
+    ctx.strokeStyle = this.palette.ghost;
+    ctx.fillStyle = `rgba(${this.palette.ghostRgb},0.95)`;
     ctx.lineWidth = 3;
     ctx.globalAlpha = 0.92;
     ctx.beginPath();

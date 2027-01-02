@@ -1059,14 +1059,183 @@ def v13_flow(browser, base):
                      "tiers": rep["tiers"], "wallSecs": round(soak_secs, 2)}}
 
 
+def v14_flow(browser, base):
+    """v1.4: colour-blind safe palette + shape cues, verified board (tamper
+    detection), booth stats and offline play from the service-worker cache.
+
+    Part A (1440×900): toggle the Okabe–Ito palette (?cb=1 too) and check the
+    renderer palette swaps and persists; play one full run in that palette;
+    the boot-time board integrity pass re-simulates the run and reports
+    VERIFIED; a score edited in localStorage is caught on the next load,
+    flagged and hidden from the board; the operator panel shows booth stats.
+    Part B (separate context): service worker ready → offline → reload boots
+    the app shell from cache.
+    """
+    print("\n== v1.4 colour-blind palette · verified board · booth stats · offline ==")
+    ctx = browser.new_context(viewport={"width": 1440, "height": 900}, device_scale_factor=1)
+    page = ctx.new_page()
+    page.on("pageerror", lambda e: ERRORS.append(f"v14 pageerror: {e}"))
+    page.on("console", lambda m: ERRORS.append(f"v14 console.error: {m.text}") if m.type == "error" else None)
+
+    page.goto(f"{base}/", wait_until="networkidle")
+    page.wait_for_function("window.__CRA__ && document.fonts.status === 'loaded'", timeout=15000)
+    page.wait_for_timeout(300)
+    ver = page.evaluate("window.__CRA__.version")
+    check("v1.4: app reports version 1.4.x", ver.startswith("1.4"), ver)
+    check("v1.4: colour-blind palette is OFF by default (standard palette)",
+          page.evaluate("window.__CRA__.getSettings().colorBlind") is False
+          and page.evaluate("window.__CRA__.getPalette()") == "default")
+
+    # ---- colour-blind safe palette toggle
+    page.click("#btn-settings")
+    page.wait_for_selector("#modal-settings.open", timeout=3000)
+    check("v1.4: operator settings offers the colour-blind safe palette toggle",
+          page.locator("#set-cb").is_visible() and page.locator("#set-cb").inner_text().strip() == "OFF")
+    page.click("#set-cb")
+    cb = page.evaluate("""({ s: window.__CRA__.getSettings().colorBlind, p: window.__CRA__.getPalette(),
+        body: document.body.classList.contains('cb-mode'), btn: document.getElementById('set-cb').textContent.trim(),
+        pal: window.__CRA__.getRenderer().palette })""")
+    check("v1.4: toggle swaps the renderer to the Okabe–Ito palette (body class + persisted setting)",
+          cb["s"] is True and cb["p"] == "cb" and cb["body"] and cb["btn"] == "ON", str({k: cb[k] for k in ("s", "p", "body", "btn")}))
+    check("v1.4: cb palette enables shape cues and uses Okabe–Ito orange/vermillion/sky blue",
+          cb["pal"]["cues"] is True and cb["pal"]["gold"] == "#E69F00" and cb["pal"]["danger"] == "#D55E00" and cb["pal"]["ok"] == "#56B4E9",
+          str({k: cb["pal"][k] for k in ("key", "cues", "ok", "gold", "danger")}))
+    shot(page, "18-settings-v14-colourblind.png")
+    page.click("#modal-settings .modal-x")
+    page.wait_for_timeout(150)
+
+    page.reload(wait_until="networkidle")
+    page.wait_for_function("window.__CRA__ && document.fonts.status === 'loaded'", timeout=15000)
+    check("v1.4: colour-blind palette persists across a reload", page.evaluate("window.__CRA__.getPalette()") == "cb"
+          and page.evaluate("window.__CRA__.getSettings().colorBlind") is True)
+
+    # ---- one full run in the colour-blind palette (screenshots show the cues)
+    page.fill("#tag-input", "CBP1")
+    page.click("#btn-start")
+    wait_for_screen(page, "game")
+    page.wait_for_timeout(400)
+    play_full_run(page, shot_prefix="18-cb")
+    wait_for_screen(page, "result")
+    page.wait_for_timeout(300)
+    run_info = page.evaluate("(() => { const r = window.__CRA__.getRun(); return r ? { tag: r.entry.tag, score: r.entry.score, inputs: r.entry.inputs.length } : null; })()")
+    check("v1.4: a full run completes in the colour-blind palette with a recorded input log",
+          run_info and run_info["tag"] == "CBP1" and run_info["score"] > 0 and run_info["inputs"] > 10, str(run_info))
+    shot(page, "18-cb-result.png")
+
+    # ---- board integrity: the saved run is re-simulated at boot/after the run
+    rep = page.evaluate("window.__CRA__.getIntegrity()")
+    check("v1.4: board integrity re-simulates the stored run and every replay matches",
+          rep and rep["checked"] == 1 and rep["verified"] == 1 and rep["tampered"] == 0 and rep["pass"] is True,
+          f"checked {rep['checked'] if rep else None} · verified {rep['verified'] if rep else None} · tampered {rep['tampered'] if rep else None} · {rep['ms'] if rep else None} ms")
+
+    page.click("#btn-board-r")
+    wait_for_screen(page, "board")
+    page.wait_for_timeout(200)
+    board_txt = page.locator("#board-integrity").inner_text()
+    check("v1.4: the leaderboard shows the replay-verified board banner",
+          "BOARD VERIFIED" in board_txt and "1/1 REPLAYS MATCH" in board_txt and "0 TAMPERED" in board_txt, board_txt)
+    check("v1.4: the verified run is listed on the board", page.locator("#board-list li").count() == 1)
+    shot(page, "19-board-verified.png")
+    page.click("#btn-board-back")
+    wait_for_screen(page, "attract")
+    page.wait_for_timeout(150)
+
+    # ---- booth stats + integrity status in the operator panel
+    page.click("#btn-settings")
+    page.wait_for_selector("#modal-settings.open", timeout=3000)
+    integ_txt = page.locator("#integrity-status").inner_text()
+    stats_txt = page.locator("#booth-stats").inner_text()
+    check("v1.4: settings shows the integrity report (re-simulated in ms)",
+          "BOARD VERIFIED" in integ_txt and "RE-SIMULATED IN" in integ_txt, integ_txt[:140])
+    check("v1.4: settings shows today's booth stats (runs · players · avg · runs/hr)",
+          stats_txt.startswith("TODAY · 1 RUN · 1 PLAYER") and "AVG " in stats_txt and "/HR" in stats_txt, stats_txt[:140])
+    shot(page, "20-settings-v14-integrity-stats.png")
+    page.click("#modal-settings .modal-x")
+    page.wait_for_timeout(150)
+    bs = page.evaluate("window.__CRA__.getBoothStats()")
+    check("v1.4: __CRA__.getBoothStats() reports the day's run", bs and bs["runs"] == 1 and bs["players"] == 1 and bs["best"] == run_info["score"], str(bs))
+
+    # ---- tamper test: edit the stored score, reload → flagged and hidden
+    orig_score = run_info["score"]
+    page.evaluate("""() => { const b = JSON.parse(localStorage.getItem('cra.leaderboard.v1'));
+        b.entries[0].score = b.entries[0].score + 5000;
+        localStorage.setItem('cra.leaderboard.v1', JSON.stringify(b)); return b.entries[0].score; }""")
+    page.reload(wait_until="networkidle")
+    page.wait_for_function("window.__CRA__ && document.fonts.status === 'loaded'", timeout=15000)
+    rep2 = page.evaluate("window.__CRA__.getIntegrity()")
+    check("v1.4: an edited score fails the replay check on the next load (flagged, not verified)",
+          rep2 and rep2["tampered"] == 1 and rep2["verified"] == 0 and rep2["pass"] is False
+          and rep2["flagged"][0]["replayScore"] == orig_score,
+          f"tampered {rep2['tampered'] if rep2 else None} · replay {rep2['flagged'][0]['replayScore'] if rep2 and rep2['flagged'] else None} vs stored {rep2['flagged'][0]['score'] if rep2 and rep2['flagged'] else None}")
+    page.evaluate("window.__CRA__.showScreen('board')")
+    wait_for_screen(page, "board")
+    page.wait_for_timeout(200)
+    tamper_txt = page.locator("#board-integrity").inner_text()
+    check("v1.4: the tampered entry is hidden from the rankings and the banner says TAMPERED HIDDEN",
+          page.locator("#board-list li").count() == 0 and page.locator("#board-empty").is_visible()
+          and "1 TAMPERED HIDDEN" in tamper_txt, tamper_txt)
+    shot(page, "21-board-tamper-hidden.png")
+    page.evaluate("window.__CRA__.showScreen('display')")
+    wait_for_screen(page, "display")
+    page.wait_for_timeout(300)
+    disp_day = page.locator("#display-day").inner_text()
+    check("v1.4: the booth display reports the verification state too", "VERIFIED" in disp_day, disp_day)
+
+    # palette toggles back OFF
+    page.evaluate("window.__CRA__.showScreen('attract')")
+    wait_for_screen(page, "attract")
+    page.wait_for_timeout(150)
+    page.click("#btn-settings")
+    page.wait_for_selector("#modal-settings.open", timeout=3000)
+    page.click("#set-cb")
+    check("v1.4: palette toggle switches back to the standard palette",
+          page.evaluate("window.__CRA__.getPalette()") == "default"
+          and page.evaluate("window.__CRA__.getSettings().colorBlind") is False
+          and page.evaluate("document.body.classList.contains('cb-mode')") is False)
+    ctx.close()
+
+    # ---- Part B: offline boot from the service-worker cache
+    ctx2 = browser.new_context(viewport={"width": 1280, "height": 800}, device_scale_factor=1)
+    p2 = ctx2.new_page()
+    p2.on("pageerror", lambda e: ERRORS.append(f"v14-offline pageerror: {e}"))
+    p2.on("console", lambda m: ERRORS.append(f"v14-offline console.error: {m.text}") if m.type == "error" else None)
+    p2.goto(f"{base}/", wait_until="networkidle")
+    p2.wait_for_function("window.__CRA__ && document.fonts.status === 'loaded'", timeout=15000)
+    sw = p2.evaluate("""async () => { if (!('serviceWorker' in navigator)) return { ok: false };
+        const reg = await navigator.serviceWorker.ready; return { ok: true, active: !!reg.active,
+          controller: !!navigator.serviceWorker.controller }; }""")
+    if sw.get("ok") and not sw.get("controller"):
+        p2.reload(wait_until="networkidle")
+        p2.wait_for_function("window.__CRA__ && document.fonts.status === 'loaded'", timeout=15000)
+        sw = p2.evaluate("""async () => { const reg = await navigator.serviceWorker.ready;
+            return { ok: true, active: !!reg.active, controller: !!navigator.serviceWorker.controller }; }""")
+    check("v1.4: service worker is active and controlling the page", sw.get("ok") and sw.get("active") and sw.get("controller"), str(sw))
+    ctx2.set_offline(True)
+    try:
+        p2.reload(wait_until="domcontentloaded", timeout=20000)
+        p2.wait_for_function("window.__CRA__ && window.__CRA__.version", timeout=15000)
+        off = p2.evaluate("({ v: window.__CRA__.version, screen: window.__CRA__.getScreen(), title: document.title, online: navigator.onLine })")
+        check("v1.4: offline reload boots the app shell from the service-worker cache",
+              off["v"].startswith("1.4") and off["screen"] == "attract" and off["online"] is False, str(off))
+        p2.wait_for_timeout(300)
+        shot(p2, "22-offline-boot.png")
+    finally:
+        ctx2.set_offline(False)
+    ctx2.close()
+
+    return {"integrity": {"checked": rep["checked"], "verified": rep["verified"], "tampered": rep["tampered"], "ms": rep["ms"]},
+            "tamperCapture": {"flagged": rep2["tampered"], "replayScore": rep2["flagged"][0]["replayScore"] if rep2["flagged"] else None},
+            "offline": off if 'off' in dir() else None}
+
+
 # ---------------------------------------------------------------------- main
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--url", default=None, help="test a deployed URL instead of the local files")
     ap.add_argument("--headed", action="store_true")
-    ap.add_argument("--flows", default="desktop,mobile,v11,v12,v13",
-                    help="comma-separated flows to run: desktop,mobile,v11,v12,v13 (default: all)")
+    ap.add_argument("--flows", default="desktop,mobile,v11,v12,v13,v14",
+                    help="comma-separated flows to run: desktop,mobile,v11,v12,v13,v14 (default: all)")
     ap.add_argument("--report-out", default=str(ROOT / "tests" / "e2e-report.json"),
                     help="where to write the JSON report (default: tests/e2e-report.json)")
     args = ap.parse_args()
@@ -1096,6 +1265,8 @@ def main():
                     report["v12"] = v12_flow(browser, base)
                 if "v13" in flows:
                     report["v13"] = v13_flow(browser, base)
+                if "v14" in flows:
+                    report["v14"] = v14_flow(browser, base)
             finally:
                 browser.close()
     except Exception as e:
